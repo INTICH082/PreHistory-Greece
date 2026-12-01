@@ -6,6 +6,7 @@ extends Control
 @onready var countries_list: VBoxContainer = $RootMargin/RootVBox/ContentHBox/CountryListPanel/Margin/VBox/CountriesScroll/CountriesList
 @onready var map_panel: PanelContainer = $RootMargin/RootVBox/ContentHBox/MapPanel
 @onready var map_canvas: TextureRect = $RootMargin/RootVBox/ContentHBox/MapPanel/Margin/VBox/MapAspect/MapCanvas
+@onready var country_names_overlay: Control = $RootMargin/RootVBox/ContentHBox/MapPanel/Margin/VBox/MapAspect/MapCanvas/CountryNamesOverlay
 @onready var capital_marker: PanelContainer = $RootMargin/RootVBox/ContentHBox/MapPanel/Margin/VBox/MapAspect/MapCanvas/MarkerOverlay/CapitalMarker
 @onready var marker_flag: TextureRect = $RootMargin/RootVBox/ContentHBox/MapPanel/Margin/VBox/MapAspect/MapCanvas/MarkerOverlay/CapitalMarker/HBox/Flag
 @onready var marker_name: Label = $RootMargin/RootVBox/ContentHBox/MapPanel/Margin/VBox/MapAspect/MapCanvas/MarkerOverlay/CapitalMarker/HBox/Name
@@ -18,11 +19,14 @@ extends Control
 @onready var pop_label: RichTextLabel = $RootMargin/RootVBox/ContentHBox/DossierPanel/Margin/VBox/StatsScroll/StatsVBox/PopCard/PopLabel
 @onready var deposits_grid: GridContainer = $RootMargin/RootVBox/ContentHBox/DossierPanel/Margin/VBox/StatsScroll/StatsVBox/DepositsCard/VBox/DepositsGrid
 @onready var cities_label: RichTextLabel = $RootMargin/RootVBox/ContentHBox/DossierPanel/Margin/VBox/StatsScroll/StatsVBox/CitiesCard/CitiesLabel
-@onready var terrain_label: RichTextLabel = $RootMargin/RootVBox/ContentHBox/DossierPanel/Margin/VBox/StatsScroll/StatsVBox/TerrainCard/TerrainLabel
+@onready var biome_icon: TextureRect = $RootMargin/RootVBox/ContentHBox/DossierPanel/Margin/VBox/StatsScroll/StatsVBox/TerrainCard/VBox/BiomeRow/BiomeIcon
+@onready var terrain_label: RichTextLabel = $RootMargin/RootVBox/ContentHBox/DossierPanel/Margin/VBox/StatsScroll/StatsVBox/TerrainCard/VBox/BiomeRow/TerrainLabel
+@onready var neighbors_row: HBoxContainer = $RootMargin/RootVBox/ContentHBox/DossierPanel/Margin/VBox/StatsScroll/StatsVBox/TerrainCard/VBox/NeighborsRow
 @onready var start_map_btn: Button = $RootMargin/RootVBox/ContentHBox/DossierPanel/Margin/VBox/StartMapBtn
 
 var _selected_country_id: String = "attica"
 var _country_buttons: Dictionary = {}
+var _map_country_labels: Dictionary = {}
 var _territories_by_id: Dictionary = {}
 var _territories_by_nid: Dictionary = {}
 var _capitals_uv: Dictionary = {}
@@ -127,7 +131,46 @@ func _setup_map_canvas() -> void:
 		if _map_shader_mat != null:
 			_map_shader_mat.set_shader_parameter("hovered_territory_id", 0)
 	)
-	map_canvas.resized.connect(_update_capital_marker_pos)
+	map_canvas.resized.connect(func() -> void:
+		_update_capital_marker_pos()
+		_update_map_country_labels()
+	)
+	_build_map_country_labels()
+
+
+func _build_map_country_labels() -> void:
+	if country_names_overlay == null:
+		return
+	for ch in country_names_overlay.get_children():
+		ch.queue_free()
+	_map_country_labels.clear()
+	for p_var in GameData.provinces:
+		var p: Dictionary = p_var
+		var pid: String = str(p.get("id", ""))
+		var lbl := Label.new()
+		lbl.text = str(p.get("country_name", pid))
+		lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		lbl.add_theme_font_size_override("font_size", 12)
+		lbl.add_theme_color_override("font_outline_color", Color(0.03, 0.03, 0.04, 0.95))
+		lbl.add_theme_constant_override("outline_size", 4)
+		lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		country_names_overlay.add_child(lbl)
+		_map_country_labels[pid] = lbl
+	_update_map_country_labels()
+
+
+func _update_map_country_labels() -> void:
+	if map_canvas == null or map_canvas.size.x <= 1.0:
+		return
+	for pid_var in _map_country_labels.keys():
+		var pid: String = str(pid_var)
+		var lbl: Label = _map_country_labels[pid_var] as Label
+		if lbl == null:
+			continue
+		var uv: Vector2 = _capitals_uv.get(pid, Vector2(0.5, 0.5))
+		lbl.visible = (pid != _selected_country_id)
+		lbl.add_theme_color_override("font_color", Color(0.92, 0.90, 0.84, 0.9))
+		lbl.position = Vector2(uv.x * map_canvas.size.x, uv.y * map_canvas.size.y) - Vector2(lbl.size.x * 0.5, 18.0)
 
 
 func _sample_territory_nid_at_uv(uv: Vector2) -> int:
@@ -247,6 +290,7 @@ func _select_country(country_id: String) -> void:
 		_map_shader_mat.set_shader_parameter("selected_territory_id", nid)
 
 	_update_capital_marker_pos()
+	_update_map_country_labels()
 	_refresh_dossier(country_id)
 
 
@@ -335,18 +379,28 @@ func _refresh_dossier(country_id: String) -> void:
 	var bio_id: String = str(terr.get("dominant_biome", "mediterranean_hills"))
 	var bio: Dictionary = GameData.get_biome(bio_id)
 	var stats: Dictionary = terr.get("terrain_stats", {})
-	var neigh_names: PackedStringArray = PackedStringArray()
-	for n_var in prov.get("neighbors", []):
-		var np: Dictionary = GameData.get_province(str(n_var))
-		neigh_names.append(str(np.get("country_name", str(n_var))))
+	if biome_icon != null:
+		biome_icon.texture = GameAssets.get_biome_icon(bio_id)
+		biome_icon.tooltip_text = GameAssets.format_biome_tooltip(bio_id)
 	terrain_label.text = (
-		"[b]География и окружение[/b]\n"
-		+ "Биом: [color=#e8c97e]%s[/color]  |  Плодородие: %.0f%%\n" % [
-			str(bio.get("name", bio_id)),
-			float(stats.get("fertility", 0.5)) * 100.0
-		]
-		+ "Соседи: %s" % (", ".join(neigh_names) if not neigh_names.is_empty() else "—")
+		"[b]%s[/b]\n" % str(bio.get("name", bio_id))
+		+ "Плодородие: [color=#e8c97e]%.0f%%[/color]" % (float(stats.get("fertility", 0.5)) * 100.0)
 	)
+
+	if neighbors_row != null:
+		for ch in neighbors_row.get_children():
+			ch.queue_free()
+		for n_var in prov.get("neighbors", []):
+			var nid: String = str(n_var)
+			var np: Dictionary = GameData.get_province(nid)
+			var nbtn := TextureButton.new()
+			nbtn.custom_minimum_size = Vector2(36, 36)
+			nbtn.ignore_texture_size = true
+			nbtn.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
+			nbtn.texture_normal = GameAssets.get_country_flag(nid)
+			nbtn.tooltip_text = str(np.get("country_name", nid))
+			nbtn.pressed.connect(_select_country.bind(nid))
+			neighbors_row.add_child(nbtn)
 
 
 func _get_resource_names_map() -> Dictionary:
@@ -362,4 +416,4 @@ func _get_resource_names_map() -> Dictionary:
 
 func _on_start_map_pressed() -> void:
 	GameState.start_new_game(_selected_country_id)
-	get_tree().change_scene_to_file("res://scenes/map/world_map.tscn")
+	get_tree().change_scene_to_file("res://scenes/ui/loading_screen.tscn")

@@ -34,7 +34,7 @@ func setup(map_config: Dictionary, t_mat: ShaderMaterial) -> void:
 		palette_image = Image.create(256, 1, false, Image.FORMAT_RGBA8)
 	palette_texture = ImageTexture.create_from_image(palette_image)
 
-	fog_image = Image.create(256, 1, false, Image.FORMAT_RGBA8)
+	fog_image = Image.create(256, 256, false, Image.FORMAT_RGBA8)
 	fog_image.fill(Color(1.0, 1.0, 1.0, 1.0))
 	fog_texture = ImageTexture.create_from_image(fog_image)
 
@@ -53,17 +53,24 @@ func setup(map_config: Dictionary, t_mat: ShaderMaterial) -> void:
 
 
 func refresh_fog_mask() -> void:
-	if fog_image == null:
+	if fog_image == null or id_image == null:
 		return
 	var player_id: String = GameState.player_country_id
-	for nid_var in provinces_by_numeric_id.keys():
-		var nid: int = int(nid_var)
-		if nid <= 0 or nid >= 256:
-			continue
-		var prov: Dictionary = provinces_by_numeric_id[nid]
-		var pid: String = str(prov.get("id", ""))
-		var explored: bool = player_id.is_empty() or GameState.is_province_explored(player_id, pid)
-		fog_image.set_pixel(nid, 0, Color(1.0, 1.0, 1.0, 1.0) if explored else Color(0.0, 0.0, 0.0, 1.0))
+	var iw: int = id_image.get_width()
+	var ih: int = id_image.get_height()
+	for fy in range(256):
+		var py: int = clampi(int((float(fy) + 0.5) / 256.0 * float(ih)), 0, ih - 1)
+		for fx in range(256):
+			var px: int = clampi(int((float(fx) + 0.5) / 256.0 * float(iw)), 0, iw - 1)
+			var c: Color = id_image.get_pixel(px, py)
+			var val: float = 1.0
+			if c.a >= 0.5:
+				var nid: int = int(round(c.r * 255.0)) + int(round(c.g * 255.0)) * 256
+				if nid > 0 and provinces_by_numeric_id.has(nid):
+					var pid: String = str(provinces_by_numeric_id[nid].get("id", ""))
+					var explored: bool = player_id.is_empty() or GameState.is_province_explored(player_id, pid)
+					val = 1.0 if explored else 0.0
+			fog_image.set_pixel(fx, fy, Color(val, val, val, 1.0))
 	if fog_texture != null:
 		fog_texture.update(fog_image)
 

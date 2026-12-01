@@ -229,8 +229,29 @@ func _build_city_labels(all_cities: Array) -> void:
 			"label": lbl,
 			"world_pos": Vector3(xz.x, wy + (5.2 if is_cap else 3.4), xz.y),
 			"is_capital": is_cap,
+			"is_country": false,
 			"province_id": str(city.get("province_id", ""))
 		})
+
+		if is_cap:
+			var pid: String = str(city.get("province_id", ""))
+			var prov_data: Dictionary = GameData.get_province(pid)
+			var clbl: Label = Label.new()
+			clbl.text = str(prov_data.get("country_name", city.get("country_name", ""))).to_upper()
+			clbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			clbl.add_theme_font_size_override("font_size", 18)
+			clbl.add_theme_color_override("font_color", Color(0.96, 0.89, 0.68, 0.86))
+			clbl.add_theme_color_override("font_outline_color", Color(0.03, 0.03, 0.04, 0.92))
+			clbl.add_theme_constant_override("outline_size", 6)
+			clbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			container.add_child(clbl)
+			_label_entries.append({
+				"label": clbl,
+				"world_pos": Vector3(xz.x, wy + 13.5, xz.y - 6.0),
+				"is_capital": true,
+				"is_country": true,
+				"province_id": pid
+			})
 
 
 func _process(_delta: float) -> void:

@@ -397,7 +397,7 @@
       "id": "argolis",
       "numeric_id": 8,
       "province_name": "Арголида",
-      "country_name": "Микены (Аргос)",
+      "country_name": "Микены",
       "capital": "Микены",
       "color_hex": "#F43F5E",
       "is_coastal_expected": true,

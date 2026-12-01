@@ -34,6 +34,7 @@ extends Node3D
 @onready var side_panel: PanelContainer = $UI/SidePanel
 @onready var province_owner_flag: TextureRect = $UI/SidePanel/Margin/VBox/ProvinceHeaderRow/ProvinceOwnerFlag
 @onready var province_owner_gov: TextureRect = $UI/SidePanel/Margin/VBox/ProvinceHeaderRow/ProvinceOwnerGov
+@onready var province_biome_icon: TextureRect = $UI/SidePanel/Margin/VBox/ProvinceHeaderRow/ProvinceBiomeIcon
 @onready var close_side_btn: Button = $UI/SidePanel/Margin/VBox/ProvinceHeaderRow/CloseSideBtn
 @onready var province_info_label: RichTextLabel = $UI/SidePanel/Margin/VBox/ProvinceInfoLabel
 @onready var deposits_row: HBoxContainer = $UI/SidePanel/Margin/VBox/DepositsRow
@@ -726,6 +727,9 @@ func _on_province_selected(prov: Dictionary) -> void:
 	if province_owner_gov != null:
 		province_owner_gov.texture = GameAssets.get_government_icon(owner_gov_id)
 		province_owner_gov.tooltip_text = str(gov_data.get("name", owner_gov_id))
+	if province_biome_icon != null:
+		province_biome_icon.texture = GameAssets.get_biome_icon(bio_id)
+		province_biome_icon.tooltip_text = GameAssets.format_biome_tooltip(bio_id)
 
 	if deposits_row != null:
 		for ch in deposits_row.get_children():

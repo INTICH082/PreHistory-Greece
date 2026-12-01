@@ -106,6 +106,7 @@ size_flags_horizontal = 3
 theme_override_constants/separation = 6
 
 [node name="MapPanel" type="PanelContainer" parent="RootMargin/RootVBox/ContentHBox"]
+clip_contents = true
 layout_mode = 2
 size_flags_horizontal = 3
 
@@ -135,15 +136,25 @@ theme_type_variation = &"MutedLabel"
 text = "Нажмите на провинцию на карте для выбора"
 
 [node name="MapAspect" type="AspectRatioContainer" parent="RootMargin/RootVBox/ContentHBox/MapPanel/Margin/VBox"]
+clip_contents = true
 layout_mode = 2
 size_flags_vertical = 3
-stretch_mode = 0
+stretch_mode = 2
 
 [node name="MapCanvas" type="TextureRect" parent="RootMargin/RootVBox/ContentHBox/MapPanel/Margin/VBox/MapAspect"]
 layout_mode = 2
 mouse_filter = 0
 expand_mode = 1
 stretch_mode = 5
+
+[node name="CountryNamesOverlay" type="Control" parent="RootMargin/RootVBox/ContentHBox/MapPanel/Margin/VBox/MapAspect/MapCanvas"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 
 [node name="MarkerOverlay" type="Control" parent="RootMargin/RootVBox/ContentHBox/MapPanel/Margin/VBox/MapAspect/MapCanvas"]
 layout_mode = 1
@@ -287,11 +298,35 @@ text = "Города"
 layout_mode = 2
 theme_type_variation = &"CardPanel"
 
-[node name="TerrainLabel" type="RichTextLabel" parent="RootMargin/RootVBox/ContentHBox/DossierPanel/Margin/VBox/StatsScroll/StatsVBox/TerrainCard"]
+[node name="VBox" type="VBoxContainer" parent="RootMargin/RootVBox/ContentHBox/DossierPanel/Margin/VBox/StatsScroll/StatsVBox/TerrainCard"]
 layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="BiomeRow" type="HBoxContainer" parent="RootMargin/RootVBox/ContentHBox/DossierPanel/Margin/VBox/StatsScroll/StatsVBox/TerrainCard/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="BiomeIcon" type="TextureRect" parent="RootMargin/RootVBox/ContentHBox/DossierPanel/Margin/VBox/StatsScroll/StatsVBox/TerrainCard/VBox/BiomeRow"]
+custom_minimum_size = Vector2(64, 44)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TerrainLabel" type="RichTextLabel" parent="RootMargin/RootVBox/ContentHBox/DossierPanel/Margin/VBox/StatsScroll/StatsVBox/TerrainCard/VBox/BiomeRow"]
+layout_mode = 2
+size_flags_horizontal = 3
 bbcode_enabled = true
 fit_content = true
-text = "География и соседи"
+text = "Биом"
+
+[node name="NeighborsTitle" type="Label" parent="RootMargin/RootVBox/ContentHBox/DossierPanel/Margin/VBox/StatsScroll/StatsVBox/TerrainCard/VBox"]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "Соседние государства:"
+
+[node name="NeighborsRow" type="HBoxContainer" parent="RootMargin/RootVBox/ContentHBox/DossierPanel/Margin/VBox/StatsScroll/StatsVBox/TerrainCard/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
 
 [node name="StartMapBtn" type="Button" parent="RootMargin/RootVBox/ContentHBox/DossierPanel/Margin/VBox"]
 custom_minimum_size = Vector2(0, 48)

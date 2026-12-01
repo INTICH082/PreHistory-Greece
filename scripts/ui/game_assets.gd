@@ -101,6 +101,15 @@ const LAW_OPTION_PATHS := {
 	"soft_law": "res://assets/icons/laws/slice_19.png",
 }
 
+const BIOME_PATHS := {
+	"coastal_plain": "res://assets/icons/biomes/slice_01.png",
+	"fertile_valley": "res://assets/icons/biomes/slice_02.png",
+	"mediterranean_hills": "res://assets/icons/biomes/slice_03.png",
+	"forested_highlands": "res://assets/icons/biomes/slice_04.png",
+	"mountain_ridge": "res://assets/icons/biomes/slice_05.png",
+	"island_archipelago": "res://assets/icons/biomes/slice_06.png",
+}
+
 
 static func _load_tex(path: String) -> Texture2D:
 	if path.is_empty():
@@ -142,3 +151,32 @@ static func get_law_category_icon(law_id: String) -> Texture2D:
 
 static func get_law_option_icon(option_id: String) -> Texture2D:
 	return _load_tex(str(LAW_OPTION_PATHS.get(option_id, "")))
+
+
+static func get_biome_icon(biome_id: String) -> Texture2D:
+	return _load_tex(str(BIOME_PATHS.get(biome_id, "")))
+
+
+static func format_biome_tooltip(biome_id: String) -> String:
+	var bio: Dictionary = GameData.get_biome(biome_id)
+	if bio.is_empty():
+		return biome_id
+	var fx: Dictionary = bio.get("effects", {})
+	var mods: PackedStringArray = PackedStringArray()
+	var spd: int = int(round(float(fx.get("movement_speed_mod", 0.0)) * 100.0))
+	var atk: int = int(round(float(fx.get("attacker_mod", 0.0)) * 100.0))
+	var def: int = int(round(float(fx.get("defender_mod", 0.0)) * 100.0))
+	var att: int = int(round(float(fx.get("attrition_per_turn", 0.0)) * 100.0))
+	if spd != 0:
+		mods.append("Марш: %+d%%" % spd)
+	if atk != 0:
+		mods.append("Атака: %+d%%" % atk)
+	if def != 0:
+		mods.append("Оборона: %+d%%" % def)
+	if att > 0:
+		mods.append("Истощение: %d%%" % att)
+	return "%s\n%s\n[%s]" % [
+		str(bio.get("name", biome_id)),
+		str(bio.get("description", "")),
+		", ".join(mods) if not mods.is_empty() else "Без штрафов"
+	]

@@ -1,0 +1,86 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/loading_screen.gd" id="1_load"]
+
+[node name="LoadingScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_load")
+
+[node name="Backdrop" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.04, 0.047, 0.062, 1)
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Card" type="PanelContainer" parent="Center"]
+custom_minimum_size = Vector2(560, 0)
+layout_mode = 2
+
+[node name="Margin" type="MarginContainer" parent="Center/Card"]
+layout_mode = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 28
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 28
+
+[node name="VBox" type="VBoxContainer" parent="Center/Card/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="TopRow" type="HBoxContainer" parent="Center/Card/Margin/VBox"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 14
+
+[node name="Flag" type="TextureRect" parent="Center/Card/Margin/VBox/TopRow"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TitleVBox" type="VBoxContainer" parent="Center/Card/Margin/VBox/TopRow"]
+layout_mode = 2
+alignment = 1
+
+[node name="CountryLabel" type="Label" parent="Center/Card/Margin/VBox/TopRow/TitleVBox"]
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+text = "Афины"
+
+[node name="SubLabel" type="Label" parent="Center/Card/Margin/VBox/TopRow/TitleVBox"]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "800 г. до н.э. • Кампания в Элладе"
+
+[node name="StatusLabel" type="Label" parent="Center/Card/Margin/VBox"]
+layout_mode = 2
+horizontal_alignment = 1
+text = "Загрузка карты Эллады и игровых систем..."
+
+[node name="Progress" type="ProgressBar" parent="Center/Card/Margin/VBox"]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+max_value = 100.0
+
+[node name="TipLabel" type="Label" parent="Center/Card/Margin/VBox"]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+horizontal_alignment = 1
+autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+text = "Совет: перемещение войск открывает неисследованные земли из тумана войны."

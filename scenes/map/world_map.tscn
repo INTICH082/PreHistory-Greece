@@ -285,6 +285,12 @@ layout_mode = 2
 expand_mode = 1
 stretch_mode = 5
 
+[node name="ProvinceBiomeIcon" type="TextureRect" parent="UI/SidePanel/Margin/VBox/ProvinceHeaderRow"]
+custom_minimum_size = Vector2(52, 36)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
 [node name="SideTitleSpacer" type="Control" parent="UI/SidePanel/Margin/VBox/ProvinceHeaderRow"]
 layout_mode = 2
 size_flags_horizontal = 3
@@ -551,6 +557,7 @@ theme_override_constants/h_separation = 4
 theme_override_constants/v_separation = 4
 
 [node name="MinimapPanel" type="PanelContainer" parent="UI/BottomRightDock"]
+clip_contents = true
 layout_mode = 2
 size_flags_vertical = 0
 
@@ -562,10 +569,11 @@ theme_override_constants/margin_right = 6
 theme_override_constants/margin_bottom = 6
 
 [node name="MinimapAspect" type="AspectRatioContainer" parent="UI/BottomRightDock/MinimapPanel/Margin"]
+clip_contents = true
 custom_minimum_size = Vector2(184, 184)
 layout_mode = 2
 size_flags_horizontal = 4
-stretch_mode = 0
+stretch_mode = 2
 
 [node name="MinimapRect" type="TextureRect" parent="UI/BottomRightDock/MinimapPanel/Margin/MinimapAspect"]
 layout_mode = 2

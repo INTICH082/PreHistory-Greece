@@ -132,17 +132,17 @@ func _create_initial_country_state(prov: Dictionary) -> Dictionary:
 			"judiciary": "strict_order"
 		},
 		"resources": {
-			"food": 100,
-			"treasury": 200,
-			"production": 50,
-			"knowledge": 0,
-			"influence": 25
+			"food": 420,
+			"treasury": 550,
+			"production": 160,
+			"knowledge": 15,
+			"influence": 40
 		},
 		"trade_stock": initial_trade_stock,
 		"population": {
-			"citizens": int(pop.get("citizens", 1000)),
-			"senators": int(pop.get("senators", 15)),
-			"slaves_foreigners": int(pop.get("slaves_foreigners", 100))
+			"citizens": int(pop.get("citizens", 20000)),
+			"senators": int(pop.get("senators", 180)),
+			"slaves_foreigners": int(pop.get("slaves_foreigners", 5000))
 		},
 		"researched_techs": [],
 		"current_tech_id": "",
@@ -385,8 +385,8 @@ func get_biome_modifiers(biome_id: String) -> Dictionary:
 func get_province_military_score(province_id: String) -> float:
 	var prov: Dictionary = GameData.get_province(province_id)
 	var pop: Dictionary = prov.get("starting_population", {})
-	var citizens: float = float(pop.get("citizens", 1000))
-	var score: float = citizens / 1000.0
+	var citizens: float = float(pop.get("citizens", 20000))
+	var score: float = citizens / 10000.0
 	for c_var in GameData.get_province_cities(province_id):
 		var c: Dictionary = c_var
 		var cid: String = str(c["id"])
@@ -440,14 +440,14 @@ func get_turn_income_preview(country_id: String) -> Dictionary:
 		return {"food": 0, "treasury": 0, "production": 0, "knowledge": 0, "influence": 0}
 
 	var pop: Dictionary = country.get("population", {})
-	var citizens: float = float(pop.get("citizens", 1000))
-	var senators: float = float(pop.get("senators", 15))
+	var citizens: float = float(pop.get("citizens", 20000))
+	var senators: float = float(pop.get("senators", 180))
 
-	var food: float = 8.0 + citizens * 0.005
-	var treasury: float = 10.0 + citizens * 0.008
-	var production: float = 6.0 + citizens * 0.004
-	var knowledge: float = 4.0 + senators * 0.2
-	var influence: float = 3.0 + senators * 0.15
+	var food: float = 18.0 + citizens * 0.0006
+	var treasury: float = 24.0 + citizens * 0.0009
+	var production: float = 12.0 + citizens * 0.0004
+	var knowledge: float = 6.0 + senators * 0.04
+	var influence: float = 5.0 + senators * 0.03
 
 	for pid in get_owned_provinces(country_id):
 		for c_var in GameData.get_province_cities(pid):
