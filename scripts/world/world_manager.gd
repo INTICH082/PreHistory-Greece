@@ -27,6 +27,7 @@ extends Node3D
 @onready var btn_diplomacy: Button = $UI/LeftNavRail/Margin/NavVBox/BtnDiplomacy
 @onready var btn_stats: Button = $UI/LeftNavRail/Margin/NavVBox/BtnStats
 @onready var btn_layers: Button = $UI/LeftNavRail/Margin/NavVBox/BtnLayers
+@onready var btn_settings: Button = $UI/LeftNavRail/Margin/NavVBox/BtnSettings
 @onready var btn_menu: Button = $UI/LeftNavRail/Margin/NavVBox/BtnMenu
 
 @onready var side_panel: PanelContainer = $UI/SidePanel
@@ -54,6 +55,19 @@ extends Node3D
 @onready var toast_panel: PanelContainer = $UI/ToastPanel
 @onready var toast_label: Label = $UI/ToastPanel/ToastLabel
 @onready var modals_layer: GameModals = $UI/ModalsLayer
+@onready var settings_modal: SettingsModal = $UI/SettingsModal
+
+@onready var foreign_panel: PanelContainer = $UI/ForeignPanel
+@onready var foreign_flag: TextureRect = $UI/ForeignPanel/Margin/VBox/Header/Flag
+@onready var foreign_country_name: Label = $UI/ForeignPanel/Margin/VBox/Header/TitleVBox/CountryName
+@onready var foreign_prov_sub: Label = $UI/ForeignPanel/Margin/VBox/Header/TitleVBox/ProvSub
+@onready var foreign_gov_icon: TextureRect = $UI/ForeignPanel/Margin/VBox/Header/GovIcon
+@onready var close_foreign_btn: Button = $UI/ForeignPanel/Margin/VBox/Header/CloseForeignBtn
+@onready var foreign_info_label: RichTextLabel = $UI/ForeignPanel/Margin/VBox/InfoLabel
+@onready var btn_embassy: Button = $UI/ForeignPanel/Margin/VBox/BtnEmbassy
+@onready var btn_alliance: Button = $UI/ForeignPanel/Margin/VBox/BtnAlliance
+@onready var btn_war: Button = $UI/ForeignPanel/Margin/VBox/BtnWar
+@onready var btn_open_dip: Button = $UI/ForeignPanel/Margin/VBox/BtnOpenDip
 
 @onready var bottom_right_dock: VBoxContainer = $UI/BottomRightDock
 @onready var map_modes_bar: GridContainer = $UI/BottomRightDock/MapModesPanel/Margin/VBox/ModesRow
@@ -76,6 +90,7 @@ var _resource_value_labels: Dictionary = {}
 var _toast_tween: Tween
 var _minimap_mat: ShaderMaterial
 var _minimap_dragging: bool = false
+var _selected_foreign_id: String = ""
 
 
 func _ready() -> void:
@@ -114,6 +129,7 @@ func _ready() -> void:
 	_setup_resources_bar()
 	_setup_nav_rail()
 	_setup_minimap()
+	_setup_foreign_panel()
 	if close_side_btn != null:
 		close_side_btn.pressed.connect(func() -> void:
 			_set_side_panel_open(false)
@@ -297,6 +313,15 @@ func _setup_nav_rail() -> void:
 
 	if btn_province != null:
 		btn_province.pressed.connect(func() -> void:
+			if btn_province.button_pressed:
+				if foreign_panel != null:
+					foreign_panel.visible = false
+				var pid: String = GameState.player_country_id
+				var own_provs: Array[String] = GameState.get_owned_provinces(pid)
+				if not own_provs.is_empty() and (_selected_province_id.is_empty() or str(GameState.province_owners.get(_selected_province_id, "")) != pid):
+					var p: Dictionary = territory_manager.provinces_by_id.get(own_provs[0], {})
+					if not p.is_empty():
+						territory_manager.set_selected_numeric_id(int(p.get("numeric_id", 1)))
 			_set_side_panel_open(btn_province.button_pressed)
 		)
 	if btn_government != null:
@@ -319,10 +344,88 @@ func _setup_nav_rail() -> void:
 			if on:
 				UIAnimator.animate_panel_in.call_deferred(layers_popover, Vector2(-12.0, 0.0), 0.18)
 		)
+	if btn_settings != null and settings_modal != null:
+		btn_settings.pressed.connect(func() -> void:
+			settings_modal.open()
+		)
 	if btn_menu != null:
 		btn_menu.pressed.connect(func() -> void:
-			get_tree().change_scene_to_file("res://scenes/main.tscn")
+			get_tree().change_scene_to_file("res://scenes/menu/title_menu.tscn")
 		)
+
+
+func _setup_foreign_panel() -> void:
+	if close_foreign_btn != null:
+		close_foreign_btn.pressed.connect(func() -> void:
+			if foreign_panel != null:
+				foreign_panel.visible = false
+		)
+	if btn_embassy != null:
+		btn_embassy.pressed.connect(func() -> void:
+			if _selected_foreign_id.is_empty():
+				return
+			var res: Dictionary = GameState.improve_relations(GameState.player_country_id, _selected_foreign_id)
+			_show_toast("Отношения улучшены" if bool(res.get("ok", false)) else str(res.get("reason", "")), not bool(res.get("ok", false)))
+			_refresh_foreign_panel()
+		)
+	if btn_alliance != null:
+		btn_alliance.pressed.connect(func() -> void:
+			if _selected_foreign_id.is_empty():
+				return
+			var res: Dictionary = GameState.toggle_alliance(GameState.player_country_id, _selected_foreign_id)
+			_show_toast("Союз обновлён" if bool(res.get("ok", false)) else str(res.get("reason", "")), not bool(res.get("ok", false)))
+			_refresh_foreign_panel()
+		)
+	if btn_war != null:
+		btn_war.pressed.connect(func() -> void:
+			if _selected_foreign_id.is_empty():
+				return
+			var res: Dictionary = GameState.declare_war(GameState.player_country_id, _selected_foreign_id)
+			_show_toast("Объявлена война!" if bool(res.get("ok", false)) else str(res.get("reason", "")), not bool(res.get("ok", false)))
+			_refresh_foreign_panel()
+		)
+	if btn_open_dip != null:
+		btn_open_dip.pressed.connect(func() -> void:
+			_open_modal("diplomacy")
+		)
+
+
+func _refresh_foreign_panel() -> void:
+	if foreign_panel == null or _selected_foreign_id.is_empty():
+		return
+	var player_id: String = GameState.player_country_id
+	var prov: Dictionary = GameData.get_province(_selected_foreign_id)
+	var oc: Dictionary = GameState.countries.get(_selected_foreign_id, {})
+	var gov_id: String = str(oc.get("government", "monarchy"))
+	var gov: Dictionary = GameData.get_government(gov_id)
+	var rel: int = GameState.get_relation(player_id, _selected_foreign_id)
+	var allied: bool = GameState.are_allied(player_id, _selected_foreign_id)
+	var at_war: bool = GameState.are_at_war(player_id, _selected_foreign_id)
+	var st: Dictionary = GameState.get_country_statistics(_selected_foreign_id)
+
+	if foreign_flag != null:
+		foreign_flag.texture = GameAssets.get_country_flag(_selected_foreign_id)
+	if foreign_gov_icon != null:
+		foreign_gov_icon.texture = GameAssets.get_government_icon(gov_id)
+	if foreign_country_name != null:
+		foreign_country_name.text = str(prov.get("country_name", _selected_foreign_id))
+	if foreign_prov_sub != null:
+		foreign_prov_sub.text = "%s • %s" % [str(prov.get("province_name", "")), str(gov.get("name", ""))]
+
+	var status_str: String = "[color=#d96b64]⚔ Война[/color]" if at_war else ("[color=#5cba86]★ Союзник[/color]" if allied else "Нейтралитет")
+	var rel_col: String = "#5cba86" if rel >= 20 else ("#d96b64" if rel <= -20 else "#e8c97e")
+	if foreign_info_label != null:
+		foreign_info_label.text = (
+			"Статус: %s   |   Отношения: [color=%s]%+d[/color]\n" % [status_str, rel_col, rel]
+			+ "Провинций: %d  |  Городов: %d  |  Военная мощь: %.1f" % [
+				int(st.get("provinces", 1)), int(st.get("cities", 1)), float(st.get("military", 1.0))
+			]
+		)
+	if btn_alliance != null:
+		btn_alliance.text = "Разорвать союз" if allied else "Заключить союз (20 Вл.)"
+		btn_alliance.disabled = at_war
+	if btn_war != null:
+		btn_war.disabled = at_war
 
 
 func _open_modal(modal_id: String) -> void:
@@ -426,6 +529,7 @@ func _load_tex(path: String) -> ImageTexture:
 	var img: Image = Image.load_from_file(ProjectSettings.globalize_path(path))
 	if img == null:
 		return null
+	img.generate_mipmaps()
 	return ImageTexture.create_from_image(img)
 
 
@@ -504,7 +608,11 @@ func _on_province_hovered(prov: Dictionary) -> void:
 func _on_uv_picked(uv: Vector2, _hit_world: Vector3) -> void:
 	if _selected_province_id.is_empty():
 		return
-	# If click is close to a specific city inside the selected province, open City/Construction panel for it!
+	var owner_id: String = str(GameState.province_owners.get(_selected_province_id, _selected_province_id))
+	if owner_id != GameState.player_country_id:
+		return
+
+	# If click is close to a specific city inside the player's province, open City/Construction panel for it!
 	var best_city_id: String = ""
 	var best_dist: float = 0.032
 	for c_var in history_manager.cities:
@@ -546,6 +654,16 @@ func _on_province_selected(prov: Dictionary) -> void:
 		_minimap_mat.set_shader_parameter("selected_territory_id", int(prov.get("numeric_id", 1)))
 	var gp: Dictionary = GameData.get_province(pid)
 	var owner_id: String = str(GameState.province_owners.get(pid, pid))
+	if owner_id != GameState.player_country_id:
+		_set_side_panel_open(false)
+		_selected_foreign_id = owner_id
+		_refresh_foreign_panel()
+		if foreign_panel != null:
+			foreign_panel.visible = true
+			UIAnimator.animate_panel_in.call_deferred(foreign_panel, Vector2(-14.0, 0.0), 0.20)
+		return
+	if foreign_panel != null:
+		foreign_panel.visible = false
 	var owner_gp: Dictionary = GameData.get_province(owner_id)
 	var stats: Dictionary = prov.get("terrain_stats", {})
 	var deposits: Dictionary = gp.get("trade_resource_deposits", {})

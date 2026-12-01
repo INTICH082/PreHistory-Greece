@@ -212,16 +212,16 @@ func _build_city_labels(all_cities: Array) -> void:
 		var lbl: Label = Label.new()
 		if is_cap:
 			lbl.text = "★ %s" % str(city.get("name", ""))
-			lbl.add_theme_font_size_override("font_size", 13)
+			lbl.add_theme_font_size_override("font_size", 15)
 			lbl.add_theme_color_override("font_color", Color(1.0, 0.94, 0.72))
 		else:
 			lbl.text = str(city.get("name", ""))
-			lbl.add_theme_font_size_override("font_size", 11)
+			lbl.add_theme_font_size_override("font_size", 13)
 			lbl.add_theme_color_override("font_color", Color(0.92, 0.92, 0.88))
 
 		lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		lbl.add_theme_color_override("font_outline_color", Color(0.06, 0.05, 0.04, 0.92))
-		lbl.add_theme_constant_override("outline_size", 4)
+		lbl.add_theme_color_override("font_outline_color", Color(0.04, 0.04, 0.04, 0.96))
+		lbl.add_theme_constant_override("outline_size", 5)
 		lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		container.add_child(lbl)
 

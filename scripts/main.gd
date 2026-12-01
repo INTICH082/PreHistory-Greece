@@ -80,6 +80,7 @@ func _load_tex(path: String) -> ImageTexture:
 	var img: Image = Image.load_from_file(ProjectSettings.globalize_path(path))
 	if img == null:
 		return null
+	img.generate_mipmaps()
 	return ImageTexture.create_from_image(img)
 
 

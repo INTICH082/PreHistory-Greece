@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3]
+[gd_scene load_steps=13 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/world_manager.gd" id="1_world"]
 [ext_resource type="Script" path="res://scripts/world/map_camera.gd" id="2_cam"]
@@ -8,6 +8,7 @@
 [ext_resource type="Script" path="res://scripts/history/history_manager.gd" id="6_hist"]
 [ext_resource type="Script" path="res://scripts/territories/territory_selector.gd" id="7_sel"]
 [ext_resource type="Script" path="res://scripts/ui/game_modals.gd" id="8_modals"]
+[ext_resource type="Script" path="res://scripts/ui/settings_modal.gd" id="9_settings"]
 
 [sub_resource type="ProceduralSkyMaterial" id="SkyMat_1"]
 sky_top_color = Color(0.28, 0.48, 0.72, 1)
@@ -227,11 +228,17 @@ theme_type_variation = &"NavButton"
 alignment = 0
 text = "Слои карты"
 
+[node name="BtnSettings" type="Button" parent="UI/LeftNavRail/Margin/NavVBox"]
+layout_mode = 2
+theme_type_variation = &"NavButton"
+alignment = 0
+text = "Настройки"
+
 [node name="BtnMenu" type="Button" parent="UI/LeftNavRail/Margin/NavVBox"]
 layout_mode = 2
 theme_type_variation = &"NavButton"
 alignment = 0
-text = "Выбор страны"
+text = "Главное меню"
 
 [node name="SidePanel" type="PanelContainer" parent="UI"]
 visible = false
@@ -397,6 +404,7 @@ button_pressed = true
 text = "Города"
 
 [node name="OwnerRow" type="HBoxContainer" parent="UI/LayersPopover/Margin/VBox"]
+visible = false
 layout_mode = 2
 
 [node name="OwnerSelect" type="OptionButton" parent="UI/LayersPopover/Margin/VBox/OwnerRow"]
@@ -415,19 +423,95 @@ layout_mode = 2
 size_flags_horizontal = 3
 text = "Сброс камеры"
 
+[node name="ForeignPanel" type="PanelContainer" parent="UI"]
+visible = false
+anchors_preset = 0
+offset_left = 196.0
+offset_top = 64.0
+offset_right = 536.0
+offset_bottom = 420.0
+
+[node name="Margin" type="MarginContainer" parent="UI/ForeignPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 14
+
+[node name="VBox" type="VBoxContainer" parent="UI/ForeignPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Header" type="HBoxContainer" parent="UI/ForeignPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Flag" type="TextureRect" parent="UI/ForeignPanel/Margin/VBox/Header"]
+custom_minimum_size = Vector2(52, 52)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TitleVBox" type="VBoxContainer" parent="UI/ForeignPanel/Margin/VBox/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="CountryName" type="Label" parent="UI/ForeignPanel/Margin/VBox/Header/TitleVBox"]
+layout_mode = 2
+theme_type_variation = &"SectionHeader"
+text = "Спарта"
+
+[node name="ProvSub" type="Label" parent="UI/ForeignPanel/Margin/VBox/Header/TitleVBox"]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "Провинция: Спарта"
+
+[node name="GovIcon" type="TextureRect" parent="UI/ForeignPanel/Margin/VBox/Header"]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CloseForeignBtn" type="Button" parent="UI/ForeignPanel/Margin/VBox/Header"]
+layout_mode = 2
+text = "✕"
+
+[node name="InfoLabel" type="RichTextLabel" parent="UI/ForeignPanel/Margin/VBox"]
+layout_mode = 2
+bbcode_enabled = true
+fit_content = true
+text = "Отношения: 0"
+
+[node name="BtnEmbassy" type="Button" parent="UI/ForeignPanel/Margin/VBox"]
+layout_mode = 2
+text = "Посольство: улучшить отношения (10 Вл.)"
+
+[node name="BtnAlliance" type="Button" parent="UI/ForeignPanel/Margin/VBox"]
+layout_mode = 2
+text = "Заключить союз (20 Вл.)"
+
+[node name="BtnWar" type="Button" parent="UI/ForeignPanel/Margin/VBox"]
+layout_mode = 2
+text = "Объявить войну"
+
+[node name="BtnOpenDip" type="Button" parent="UI/ForeignPanel/Margin/VBox"]
+layout_mode = 2
+text = "Открыть Дипломатию"
+
 [node name="BottomRightDock" type="VBoxContainer" parent="UI"]
 anchors_preset = 3
 anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -356.0
-offset_top = -384.0
+offset_left = -292.0
+offset_top = -318.0
 offset_right = -12.0
-offset_bottom = -44.0
+offset_bottom = -42.0
 grow_horizontal = 0
 grow_vertical = 0
-theme_override_constants/separation = 8
+theme_override_constants/separation = 6
 
 [node name="MapModesPanel" type="PanelContainer" parent="UI/BottomRightDock"]
 layout_mode = 2
@@ -435,17 +519,18 @@ layout_mode = 2
 [node name="Margin" type="MarginContainer" parent="UI/BottomRightDock/MapModesPanel"]
 layout_mode = 2
 theme_override_constants/margin_left = 8
-theme_override_constants/margin_top = 6
+theme_override_constants/margin_top = 5
 theme_override_constants/margin_right = 8
-theme_override_constants/margin_bottom = 6
+theme_override_constants/margin_bottom = 5
 
 [node name="VBox" type="VBoxContainer" parent="UI/BottomRightDock/MapModesPanel/Margin"]
 layout_mode = 2
 theme_override_constants/separation = 4
 
 [node name="LegendLabel" type="RichTextLabel" parent="UI/BottomRightDock/MapModesPanel/Margin/VBox"]
-custom_minimum_size = Vector2(0, 18)
+custom_minimum_size = Vector2(0, 16)
 layout_mode = 2
+theme_override_font_sizes/normal_font_size = 11
 bbcode_enabled = true
 fit_content = true
 text = "Политическая карта"
@@ -458,7 +543,7 @@ theme_override_constants/v_separation = 4
 
 [node name="MinimapPanel" type="PanelContainer" parent="UI/BottomRightDock"]
 layout_mode = 2
-size_flags_vertical = 3
+size_flags_vertical = 0
 
 [node name="Margin" type="MarginContainer" parent="UI/BottomRightDock/MinimapPanel"]
 layout_mode = 2
@@ -468,7 +553,9 @@ theme_override_constants/margin_right = 6
 theme_override_constants/margin_bottom = 6
 
 [node name="MinimapAspect" type="AspectRatioContainer" parent="UI/BottomRightDock/MinimapPanel/Margin"]
+custom_minimum_size = Vector2(184, 184)
 layout_mode = 2
+size_flags_horizontal = 4
 stretch_mode = 0
 
 [node name="MinimapRect" type="TextureRect" parent="UI/BottomRightDock/MinimapPanel/Margin/MinimapAspect"]
@@ -529,3 +616,13 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("8_modals")
+
+[node name="SettingsModal" type="Control" parent="UI"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("9_settings")

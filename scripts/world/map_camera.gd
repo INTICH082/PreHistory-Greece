@@ -24,6 +24,8 @@ var half_bound_x: float = 480.0
 var half_bound_z: float = 480.0
 
 var _is_panning: bool = false
+var _is_left_dragging: bool = false
+var _left_press_pos: Vector2 = Vector2.ZERO
 var _is_orbiting: bool = false
 var _last_mouse_pos: Vector2 = Vector2.ZERO
 
@@ -60,17 +62,31 @@ func _unhandled_input(event: InputEvent) -> void:
 			target_size = clampf(target_size * (1.0 - zoom_factor), min_ortho_size, max_ortho_size)
 		elif mb.button_index == MOUSE_BUTTON_WHEEL_DOWN and mb.pressed:
 			target_size = clampf(target_size * (1.0 + zoom_factor), min_ortho_size, max_ortho_size)
+		elif mb.button_index == MOUSE_BUTTON_LEFT:
+			if mb.pressed:
+				_is_left_dragging = true
+				_left_press_pos = mb.position
+				_last_mouse_pos = mb.position
+			else:
+				_is_left_dragging = false
 		elif mb.button_index == MOUSE_BUTTON_MIDDLE:
 			_is_panning = mb.pressed
 			_last_mouse_pos = mb.position
 		elif mb.button_index == MOUSE_BUTTON_RIGHT:
-			_is_orbiting = mb.pressed
+			if Input.is_key_pressed(KEY_SHIFT):
+				_is_orbiting = mb.pressed
+			else:
+				_is_panning = mb.pressed
 			_last_mouse_pos = mb.position
+			if not mb.pressed:
+				_is_orbiting = false
 	elif event is InputEventMouseMotion:
 		var mm := event as InputEventMouseMotion
 		var delta := mm.position - _last_mouse_pos
 		_last_mouse_pos = mm.position
 		if _is_panning:
+			_pan_by_screen_delta(delta)
+		elif _is_left_dragging and mm.position.distance_to(_left_press_pos) >= 8.0:
 			_pan_by_screen_delta(delta)
 		elif _is_orbiting:
 			target_yaw_deg -= delta.x * 0.28
