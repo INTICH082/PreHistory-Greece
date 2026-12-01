@@ -5,6 +5,8 @@ uniform sampler2D water_depth_tex : filter_linear_mipmap;
 uniform sampler2D territory_id_tex : filter_nearest;
 uniform sampler2D territory_palette_tex : source_color, filter_nearest;
 uniform sampler2D territory_borders_tex : filter_linear_mipmap;
+uniform sampler2D fog_mask_tex : filter_nearest;
+uniform bool use_fog = false;
 
 uniform int selected_territory_id = 1;
 uniform int hovered_territory_id = 0;
@@ -35,6 +37,12 @@ void fragment() {
 			float pulse = 0.26 + 0.12 * sin(TIME * 3.2);
 			final_col = mix(relief_col, pol_col, 0.52);
 			final_col = mix(final_col, vec3(1.0, 0.87, 0.45), pulse);
+		}
+		if (use_fog) {
+			float explored = texture(fog_mask_tex, vec2(pal_u, 0.5)).r;
+			if (explored < 0.5) {
+				final_col = mix(vec3(0.07, 0.08, 0.10), relief_col * 0.22, 0.25);
+			}
 		}
 	}
 

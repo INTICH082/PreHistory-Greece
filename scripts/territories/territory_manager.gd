@@ -13,6 +13,8 @@ var provinces_by_numeric_id: Dictionary = {}
 var id_image: Image
 var palette_image: Image
 var palette_texture: ImageTexture
+var fog_image: Image
+var fog_texture: ImageTexture
 var terrain_material: ShaderMaterial
 
 var selected_numeric_id: int = 0
@@ -32,12 +34,38 @@ func setup(map_config: Dictionary, t_mat: ShaderMaterial) -> void:
 		palette_image = Image.create(256, 1, false, Image.FORMAT_RGBA8)
 	palette_texture = ImageTexture.create_from_image(palette_image)
 
+	fog_image = Image.create(256, 1, false, Image.FORMAT_RGBA8)
+	fog_image.fill(Color(1.0, 1.0, 1.0, 1.0))
+	fog_texture = ImageTexture.create_from_image(fog_image)
+
 	if terrain_material != null:
 		terrain_material.set_shader_parameter("territory_palette_tex", palette_texture)
+		terrain_material.set_shader_parameter("fog_mask_tex", fog_texture)
+		terrain_material.set_shader_parameter("use_fog", true)
 		if id_image != null:
 			terrain_material.set_shader_parameter("territory_id_tex", ImageTexture.create_from_image(id_image))
 
+	if not GameState.fog_updated.is_connected(refresh_fog_mask):
+		GameState.fog_updated.connect(refresh_fog_mask)
+
 	refresh_ownership_colors()
+	refresh_fog_mask()
+
+
+func refresh_fog_mask() -> void:
+	if fog_image == null:
+		return
+	var player_id: String = GameState.player_country_id
+	for nid_var in provinces_by_numeric_id.keys():
+		var nid: int = int(nid_var)
+		if nid <= 0 or nid >= 256:
+			continue
+		var prov: Dictionary = provinces_by_numeric_id[nid]
+		var pid: String = str(prov.get("id", ""))
+		var explored: bool = player_id.is_empty() or GameState.is_province_explored(player_id, pid)
+		fog_image.set_pixel(nid, 0, Color(1.0, 1.0, 1.0, 1.0) if explored else Color(0.0, 0.0, 0.0, 1.0))
+	if fog_texture != null:
+		fog_texture.update(fog_image)
 
 
 func _load_territories_json(path: String) -> void:

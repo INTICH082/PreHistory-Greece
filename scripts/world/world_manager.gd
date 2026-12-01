@@ -19,6 +19,7 @@ extends Node3D
 @onready var next_turn_btn: Button = $UI/TopBar/Margin/HBox/NextTurnBtn
 
 @onready var left_nav_rail: PanelContainer = $UI/LeftNavRail
+@onready var btn_country: Button = $UI/LeftNavRail/Margin/NavVBox/BtnCountry
 @onready var btn_province: Button = $UI/LeftNavRail/Margin/NavVBox/BtnProvince
 @onready var btn_government: Button = $UI/LeftNavRail/Margin/NavVBox/BtnGovernment
 @onready var btn_laws: Button = $UI/LeftNavRail/Margin/NavVBox/BtnLaws
@@ -197,21 +198,23 @@ func _ready() -> void:
 
 
 func _animate_hud_intro() -> void:
-	var top_bar := get_node_or_null("UI/TopBar") as Control
-	var bottom_bar := get_node_or_null("UI/BottomBar") as Control
-	if top_bar != null:
-		UIAnimator.animate_panel_in.call_deferred(top_bar, Vector2(0.0, -16.0), 0.30, 0.0)
+	# Keep anchored bars (TopBar, BottomRightDock, BottomBar) untouched by position tweens so their anchors never drift.
 	if left_nav_rail != null:
-		UIAnimator.animate_panel_in.call_deferred(left_nav_rail, Vector2(-24.0, 0.0), 0.32, 0.03)
-	if bottom_right_dock != null:
-		UIAnimator.animate_panel_in.call_deferred(bottom_right_dock, Vector2(20.0, 12.0), 0.32, 0.06)
-	if bottom_bar != null:
-		UIAnimator.animate_panel_in.call_deferred(bottom_bar, Vector2(0.0, 14.0), 0.28, 0.09)
+		left_nav_rail.modulate.a = 0.0
+		var tw := left_nav_rail.create_tween()
+		tw.tween_property(left_nav_rail, "modulate:a", 1.0, 0.25)
 
 
 func _set_side_panel_open(open: bool) -> void:
+	if open:
+		if modals_layer != null and modals_layer.visible:
+			modals_layer.close_modal()
+		if foreign_panel != null:
+			foreign_panel.visible = false
 	if side_panel != null:
 		side_panel.visible = open
+	if btn_country != null:
+		btn_country.pressed.connect(func() -> void: _open_modal("country"))
 	if btn_province != null:
 		btn_province.set_pressed_no_signal(open)
 
@@ -230,6 +233,8 @@ func _setup_minimap() -> void:
 	_minimap_mat.set_shader_parameter("territory_id_tex", _load_tex(str(assets.get("territory_id_map", ""))))
 	_minimap_mat.set_shader_parameter("territory_palette_tex", _load_tex(str(assets.get("territory_palette", ""))))
 	_minimap_mat.set_shader_parameter("territory_borders_tex", _load_tex(str(assets.get("territory_borders", ""))))
+	_minimap_mat.set_shader_parameter("fog_mask_tex", territory_manager.fog_texture)
+	_minimap_mat.set_shader_parameter("use_fog", true)
 	_minimap_mat.set_shader_parameter("selected_territory_id", 1)
 	_minimap_mat.set_shader_parameter("hovered_territory_id", 0)
 	minimap_rect.material = _minimap_mat
@@ -311,6 +316,8 @@ func _setup_nav_rail() -> void:
 		modals_layer.toast_requested.connect(_show_toast)
 		modals_layer.modal_closed.connect(_sync_nav_buttons)
 
+	if btn_country != null:
+		btn_country.pressed.connect(func() -> void: _open_modal("country"))
 	if btn_province != null:
 		btn_province.pressed.connect(func() -> void:
 			if btn_province.button_pressed:
@@ -429,6 +436,9 @@ func _refresh_foreign_panel() -> void:
 
 
 func _open_modal(modal_id: String) -> void:
+	_set_side_panel_open(false)
+	if foreign_panel != null:
+		foreign_panel.visible = false
 	if modals_layer != null:
 		modals_layer.open_modal(modal_id)
 
@@ -593,6 +603,9 @@ func _on_province_hovered(prov: Dictionary) -> void:
 		hover_label.text = "Эгейское / Ионическое море"
 	else:
 		var pid: String = str(prov.get("id", ""))
+		if not GameState.is_province_explored(GameState.player_country_id, pid):
+			hover_label.text = "Неизведанные земли — отправьте войска для разведки"
+			return
 		var city_cnt: int = GameData.get_province_cities(pid).size()
 		var bio_id: String = str(prov.get("dominant_biome", "mediterranean_hills"))
 		var bio: Dictionary = GameData.get_biome(bio_id)
@@ -634,6 +647,11 @@ func _on_uv_picked(uv: Vector2, _hit_world: Vector3) -> void:
 				_refresh_selected_city_ui()
 				_set_side_panel_open(true)
 				break
+	else:
+		# Clicked on own country's territory (outside a city) -> open Country panel!
+		if not (side_panel != null and side_panel.visible):
+			if modals_layer == null or modals_layer.get_current_modal_id() != "country":
+				_open_modal("country")
 
 
 func _on_province_selected(prov: Dictionary) -> void:
@@ -652,15 +670,22 @@ func _on_province_selected(prov: Dictionary) -> void:
 	_selected_province_id = pid
 	if _minimap_mat != null:
 		_minimap_mat.set_shader_parameter("selected_territory_id", int(prov.get("numeric_id", 1)))
+	if not GameState.is_province_explored(GameState.player_country_id, pid):
+		_set_side_panel_open(false)
+		if foreign_panel != null:
+			foreign_panel.visible = false
+		_show_toast("Неизведанные земли — отправьте войска для разведки", true)
+		return
 	var gp: Dictionary = GameData.get_province(pid)
 	var owner_id: String = str(GameState.province_owners.get(pid, pid))
 	if owner_id != GameState.player_country_id:
 		_set_side_panel_open(false)
+		if modals_layer != null and modals_layer.visible:
+			modals_layer.close_modal()
 		_selected_foreign_id = owner_id
 		_refresh_foreign_panel()
 		if foreign_panel != null:
 			foreign_panel.visible = true
-			UIAnimator.animate_panel_in.call_deferred(foreign_panel, Vector2(-14.0, 0.0), 0.20)
 		return
 	if foreign_panel != null:
 		foreign_panel.visible = false

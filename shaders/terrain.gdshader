@@ -6,6 +6,8 @@ uniform sampler2D normal_map_tex : hint_normal, filter_linear_mipmap;
 uniform sampler2D territory_id_tex : filter_nearest;
 uniform sampler2D territory_palette_tex : source_color, filter_nearest;
 uniform sampler2D territory_borders_tex : filter_linear_mipmap;
+uniform sampler2D fog_mask_tex : filter_nearest;
+uniform bool use_fog = false;
 
 uniform float political_opacity : hint_range(0.0, 1.0) = 0.42;
 uniform float border_opacity : hint_range(0.0, 1.0) = 0.90;
@@ -43,6 +45,14 @@ void fragment() {
 		if (tid == selected_territory_id) {
 			float pulse = 0.28 + 0.10 * sin(TIME * 3.5);
 			final_col = mix(final_col, vec3(1.0, 0.92, 0.55), pulse);
+		}
+		if (use_fog) {
+			float explored = texture(fog_mask_tex, vec2(pal_u, 0.5)).r;
+			if (explored < 0.5) {
+				float mist = 0.5 + 0.5 * sin(UV.x * 28.0 + TIME * 0.4) * cos(UV.y * 28.0 - TIME * 0.3);
+				vec3 fog_col = mix(vec3(0.08, 0.10, 0.12), vec3(0.14, 0.16, 0.19), mist * 0.45);
+				final_col = mix(fog_col, relief_col * 0.24, 0.28);
+			}
 		}
 	}
 

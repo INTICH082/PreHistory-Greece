@@ -228,7 +228,8 @@ func _build_city_labels(all_cities: Array) -> void:
 		_label_entries.append({
 			"label": lbl,
 			"world_pos": Vector3(xz.x, wy + (5.2 if is_cap else 3.4), xz.y),
-			"is_capital": is_cap
+			"is_capital": is_cap,
+			"province_id": str(city.get("province_id", ""))
 		})
 
 
@@ -244,6 +245,10 @@ func _process(_delta: float) -> void:
 	for entry in _label_entries:
 		var lbl: Label = entry["label"]
 		var is_cap: bool = bool(entry["is_capital"])
+		var pid: String = str(entry.get("province_id", ""))
+		if GameState.is_game_active and not pid.is_empty() and not GameState.is_province_explored(GameState.player_country_id, pid):
+			lbl.visible = false
+			continue
 		if not is_cap and not show_secondary_labels:
 			lbl.visible = false
 			continue

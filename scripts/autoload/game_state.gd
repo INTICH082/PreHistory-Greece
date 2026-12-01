@@ -5,6 +5,7 @@ extends Node
 signal turn_changed(turn: int, year: int)
 signal city_updated(city_id: String)
 signal country_updated(country_id: String)
+signal fog_updated()
 signal game_ended(result_type: String, details: Dictionary)
 
 var current_turn: int = 1
@@ -24,6 +25,8 @@ var city_construction_queue: Dictionary = {}
 var province_buildings: Dictionary = {}
 ## Активные войны: Array of Dictionary
 var active_wars: Array = []
+## Исследованные провинции (туман войны): country_id -> Array[String]
+var explored_provinces: Dictionary = {}
 
 
 func start_new_game(chosen_country_id: String) -> void:
@@ -38,6 +41,7 @@ func start_new_game(chosen_country_id: String) -> void:
 	city_construction_queue.clear()
 	province_buildings.clear()
 	active_wars.clear()
+	explored_provinces.clear()
 
 	for prov_var in GameData.provinces:
 		var prov: Dictionary = prov_var
@@ -45,6 +49,12 @@ func start_new_game(chosen_country_id: String) -> void:
 		province_owners[cid] = cid
 		province_buildings[cid] = {}
 		countries[cid] = _create_initial_country_state(prov)
+		var exp_list: Array[String] = [cid]
+		for n_var in prov.get("neighbors", []):
+			var nid: String = str(n_var)
+			if not exp_list.has(nid):
+				exp_list.append(nid)
+		explored_provinces[cid] = exp_list
 
 	_init_starting_diplomacy()
 
@@ -675,3 +685,73 @@ func get_victory_progress(country_id: String) -> Dictionary:
 		"diplomatic_target": maxi(1, total_provs - 1),
 		"economic_pct": 0.0
 	}
+
+
+func is_province_explored(country_id: String, province_id: String) -> bool:
+	if str(province_owners.get(province_id, "")) == country_id:
+		return true
+	var exp: Array = explored_provinces.get(country_id, [])
+	return exp.has(province_id)
+
+
+func reveal_province(country_id: String, province_id: String) -> void:
+	if province_id.is_empty():
+		return
+	var exp: Array = explored_provinces.get(country_id, [])
+	if not exp.has(province_id):
+		exp.append(province_id)
+		explored_provinces[country_id] = exp
+		if country_id == player_country_id:
+			fog_updated.emit()
+
+
+func reveal_around_province(country_id: String, province_id: String, radius_hops: int = 1) -> void:
+	var exp: Array = explored_provinces.get(country_id, [])
+	var changed: bool = false
+	var frontier: Array[String] = [province_id]
+	var visited: Array[String] = []
+	for _hop in range(radius_hops + 1):
+		var next_frontier: Array[String] = []
+		for pid in frontier:
+			if visited.has(pid):
+				continue
+			visited.append(pid)
+			if not exp.has(pid):
+				exp.append(pid)
+				changed = true
+			var prov: Dictionary = GameData.get_province(pid)
+			for n_var in prov.get("neighbors", []):
+				var nid: String = str(n_var)
+				if not visited.has(nid):
+					next_frontier.append(nid)
+		frontier = next_frontier
+	explored_provinces[country_id] = exp
+	if changed and country_id == player_country_id:
+		fog_updated.emit()
+
+
+## Вызывается при перемещении армии в провинцию — автоматически снимает туман войны с цели и соседей.
+func on_army_moved(country_id: String, to_province_id: String) -> void:
+	reveal_around_province(country_id, to_province_id, 1)
+
+
+func get_country_ranks(country_id: String) -> Dictionary:
+	var all_stats: Array[Dictionary] = []
+	for p_var in GameData.provinces:
+		var p: Dictionary = p_var
+		var st: Dictionary = get_country_statistics(str(p.get("id", "")))
+		if not st.is_empty():
+			all_stats.append(st)
+	var out: Dictionary = {}
+	for metric in ["provinces", "military", "treasury", "citizens", "techs", "cities"]:
+		var sorted: Array[Dictionary] = all_stats.duplicate()
+		sorted.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+			return float(a.get(metric, 0)) > float(b.get(metric, 0))
+		)
+		var rank: int = 1
+		for i in range(sorted.size()):
+			if str(sorted[i].get("id", "")) == country_id:
+				rank = i + 1
+				break
+		out[metric] = rank
+	return out
