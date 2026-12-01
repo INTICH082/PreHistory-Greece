@@ -1,0 +1,58 @@
+{
+  "region_name": "Ancient Greece (15 Provinces)",
+  "projection": "+proj=laea +lat_0=38.5 +lon_0=24.0 +datum=WGS84 +units=m +no_defs",
+  "grid_width": 2048,
+  "grid_height": 2048,
+  "laea_bounds_m": {
+    "xmin": -493068.96600291424,
+    "ymin": -514504.3587406918,
+    "xmax": 493068.96600291424,
+    "ymax": 471633.5732651367,
+    "width_m": 986137.9320058285,
+    "height_m": 986137.9320058285
+  },
+  "wgs84_bounds": {
+    "lon_min": 18.8,
+    "lon_max": 29.2,
+    "lat_min": 34.4,
+    "lat_max": 42.1
+  },
+  "elevation_range_m": {
+    "min": -5122.35,
+    "max": 2773.74
+  },
+  "chunk_grid": [
+    8,
+    8
+  ],
+  "chunk_vertices": 257,
+  "godot_world_scale_m_per_unit": 1000.0,
+  "visual_elevation_exaggeration": 1.0,
+  "timeline": {
+    "valid_from": -800,
+    "valid_to": -400,
+    "total_turns": 200,
+    "years_per_turn": 2,
+    "has_era_splits": false,
+    "periods": [
+      {
+        "id": "prehistory_greece_continuous",
+        "name": "Древняя Греция (800–400 гг. до н.э.)",
+        "valid_from": -800,
+        "valid_to": -400,
+        "note": "Единая непрерывная кампания из 200 ходов (1 ход = 2 года) без деления на эпохи."
+      }
+    ]
+  },
+  "assets": {
+    "heightmap_raw": "res://assets/map/heightmap_f32.raw",
+    "albedo_relief": "res://assets/map/albedo_relief.png",
+    "normal_map": "res://assets/map/normal_map.png",
+    "water_depth": "res://assets/map/water_depth.png",
+    "land_mask": "res://assets/map/land_mask.png",
+    "terrain_classification": "res://assets/map/terrain_classification.png",
+    "territory_id_map": "res://assets/map/territory_id_map.png",
+    "territory_borders": "res://assets/map/territory_borders.png",
+    "territory_palette": "res://assets/map/territory_palette.png"
+  }
+}

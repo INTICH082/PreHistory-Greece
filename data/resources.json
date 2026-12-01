@@ -1,0 +1,133 @@
+{
+  "primary_resources": [
+    {
+      "id": "food",
+      "name": "Еда",
+      "description": "Обеспечивает содержание и рост населения."
+    },
+    {
+      "id": "treasury",
+      "name": "Казна",
+      "description": "Деньги государства для содержания армии, строительства и дипломатии."
+    },
+    {
+      "id": "production",
+      "name": "Производство",
+      "description": "Ресурс для возведения построек, укреплений и снаряжения."
+    },
+    {
+      "id": "knowledge",
+      "name": "Знания",
+      "description": "Очки науки для изучения технологий в 4 сферах."
+    },
+    {
+      "id": "influence",
+      "name": "Влияние",
+      "description": "Политический ресурс для смены законов, формы правления и дипломатии."
+    }
+  ],
+  "trade_resources": [
+    {
+      "id": "bronze",
+      "name": "Бронза",
+      "category": "extracted",
+      "base_price": 12,
+      "market_control_bonus_multiplier": 1.5,
+      "description": "Добываемый металл (медь и олово) для ремёсел и раннего снаряжения."
+    },
+    {
+      "id": "iron",
+      "name": "Железо",
+      "category": "extracted",
+      "base_price": 14,
+      "market_control_bonus_multiplier": 1.55,
+      "description": "Добываемая руда для прочного оружия и инструментов."
+    },
+    {
+      "id": "marble",
+      "name": "Мрамор",
+      "category": "extracted",
+      "base_price": 15,
+      "market_control_bonus_multiplier": 1.6,
+      "description": "Добываемый ценный строительный и скульптурный камень."
+    },
+    {
+      "id": "gold",
+      "name": "Золото",
+      "category": "extracted",
+      "base_price": 25,
+      "market_control_bonus_multiplier": 2.0,
+      "description": "Добываемый драгоценный металл, напрямую усиливающий Казну и торговлю."
+    },
+    {
+      "id": "silver",
+      "name": "Серебро",
+      "category": "extracted",
+      "base_price": 20,
+      "market_control_bonus_multiplier": 1.8,
+      "description": "Добываемый драгоценный металл, основа чеканки греческих монет."
+    },
+    {
+      "id": "timber",
+      "name": "Корабельный лес",
+      "category": "extracted",
+      "base_price": 10,
+      "market_control_bonus_multiplier": 1.4,
+      "description": "Добываемая древесина для верфей, триер и строительства."
+    },
+    {
+      "id": "olive_oil",
+      "name": "Оливковое масло",
+      "category": "manufactured",
+      "produced_by": "olive_press",
+      "base_price": 13,
+      "market_control_bonus_multiplier": 1.45,
+      "description": "Производится в маслобойнях; массовый экспортный продукт Эгеиды."
+    },
+    {
+      "id": "wine",
+      "name": "Вино",
+      "category": "manufactured",
+      "produced_by": "winery",
+      "base_price": 14,
+      "market_control_bonus_multiplier": 1.45,
+      "description": "Производится в винодельнях; востребованный торговый товар полисов."
+    },
+    {
+      "id": "pottery",
+      "name": "Расписная керамика",
+      "category": "manufactured",
+      "produced_by": "pottery_workshop",
+      "base_price": 16,
+      "market_control_bonus_multiplier": 1.5,
+      "description": "Производится в гончарных мастерских; ценится по всему Средиземноморью."
+    },
+    {
+      "id": "textiles",
+      "name": "Ткани и пурпур",
+      "category": "manufactured",
+      "produced_by": "weaving_workshop",
+      "base_price": 15,
+      "market_control_bonus_multiplier": 1.5,
+      "description": "Производится в ткацких мастерских; дорогие шерстяные и окрашенные ткани."
+    },
+    {
+      "id": "weapons",
+      "name": "Оружие и доспехи",
+      "category": "manufactured",
+      "produced_by": "armory",
+      "base_price": 22,
+      "market_control_bonus_multiplier": 1.75,
+      "description": "Производится в оружейных кузницах; стратегический товар для армий."
+    },
+    {
+      "id": "sculptures",
+      "name": "Мраморные статуи",
+      "category": "manufactured",
+      "produced_by": "sculptor_workshop",
+      "base_price": 24,
+      "market_control_bonus_multiplier": 1.85,
+      "description": "Производится в мастерских скульптора; элитный культурный экспорт."
+    }
+  ]
+}

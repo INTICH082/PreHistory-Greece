@@ -1,0 +1,9 @@
+{
+  "source_crs": "EPSG:4326",
+  "target_crs": "+proj=laea +lat_0=38.5 +lon_0=24.0 +datum=WGS84 +units=m +no_defs",
+  "center_lat": 38.5,
+  "center_lon": 24.0,
+  "units": "m",
+  "pad_meters": 15000.0,
+  "force_square_extent": true
+}

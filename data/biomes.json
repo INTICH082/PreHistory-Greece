@@ -1,0 +1,86 @@
+{
+  "biomes": [
+    {
+      "id": "coastal_plain",
+      "name": "Прибрежная равнина",
+      "color_hex": "#A9C47A",
+      "description": "Плодородное побережье и речные дельты; удобны для земледелия, гаваней и быстрого марша.",
+      "effects": {
+        "movement_speed_mod": 0.10,
+        "attacker_mod": 0.0,
+        "defender_mod": -0.05,
+        "attrition_per_turn": 0.0,
+        "food_gain_mod": 0.10,
+        "trade_income_mod": 0.10
+      }
+    },
+    {
+      "id": "fertile_valley",
+      "name": "Плодородная долина",
+      "color_hex": "#8BB563",
+      "description": "Широкие аллювиальные долины (Фессалия, Беотия, Мессения); идеальны для фаланги и конницы.",
+      "effects": {
+        "movement_speed_mod": 0.10,
+        "attacker_mod": 0.10,
+        "defender_mod": 0.0,
+        "attrition_per_turn": 0.0,
+        "food_gain_mod": 0.20,
+        "citizen_growth_mod": 0.10
+      }
+    },
+    {
+      "id": "mediterranean_hills",
+      "name": "Средиземноморские холмы",
+      "color_hex": "#B8AD6E",
+      "description": "Холмистые предгорья и оливковые рощи; дают умеренное укрытие защитникам.",
+      "effects": {
+        "movement_speed_mod": -0.10,
+        "attacker_mod": -0.05,
+        "defender_mod": 0.10,
+        "attrition_per_turn": 0.0,
+        "olive_oil_mod": 0.15,
+        "wine_mod": 0.15
+      }
+    },
+    {
+      "id": "forested_highlands",
+      "name": "Лесистое нагорье",
+      "color_hex": "#628B56",
+      "description": "Густые леса и пересечённая местность; затрудняют тяжёлый строй фаланги, но богаты лесом.",
+      "effects": {
+        "movement_speed_mod": -0.20,
+        "attacker_mod": -0.15,
+        "defender_mod": 0.15,
+        "attrition_per_turn": 0.03,
+        "timber_extraction_mod": 0.25,
+        "peltast_bonus": 0.15
+      }
+    },
+    {
+      "id": "mountain_ridge",
+      "name": "Горные хребты",
+      "color_hex": "#8D7F6E",
+      "description": "Суровые перевалы и скалистые вершины; огромный бонус к обороне, тяжёлый дебаф атакующим и истощение.",
+      "effects": {
+        "movement_speed_mod": -0.35,
+        "attacker_mod": -0.25,
+        "defender_mod": 0.30,
+        "attrition_per_turn": 0.10,
+        "mineral_extraction_mod": 0.20
+      }
+    },
+    {
+      "id": "island_archipelago",
+      "name": "Островной архипелаг",
+      "color_hex": "#9CC28C",
+      "description": "Скалистые острова и узкие бухты Эгейского моря; преимущество в морской торговле и обороне берега.",
+      "effects": {
+        "movement_speed_mod": -0.05,
+        "attacker_mod": -0.15,
+        "defender_mod": 0.15,
+        "attrition_per_turn": 0.02,
+        "sea_trade_mod": 0.20
+      }
+    }
+  ]
+}

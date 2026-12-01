@@ -1,0 +1,182 @@
+{
+  "coastline": {
+    "land_coverage_percent": 39.44,
+    "land_components_count": 143,
+    "coastline_geojson_exists": true,
+    "passed": true
+  },
+  "terrain": {
+    "has_nan": false,
+    "land_min_m": 1.0,
+    "land_max_m": 2773.74,
+    "sea_min_m": -5122.35,
+    "sea_max_m": -1.0,
+    "passed": true
+  },
+  "topology": {
+    "topology": {
+      "province_count": 15,
+      "expected_province_count": 15,
+      "invalid_ids": [],
+      "overlaps": [],
+      "passed": true,
+      "issues": []
+    },
+    "unassigned_land_pixels": 0,
+    "unique_raster_ids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "split_islands": [],
+    "coastal_mismatches": [],
+    "passed": true
+  },
+  "historical": {
+    "control_points": [
+      {
+        "name": "Athens",
+        "name_ru": "Афины",
+        "lat": 37.9715,
+        "lon": 23.7257,
+        "is_land": true,
+        "elevation_m": 93.2,
+        "expected_province": "attica",
+        "actual_province": "attica",
+        "passed": true
+      },
+      {
+        "name": "Sparta",
+        "name_ru": "Спарта",
+        "lat": 37.0755,
+        "lon": 22.4303,
+        "is_land": true,
+        "elevation_m": 206.9,
+        "expected_province": "sparta",
+        "actual_province": "sparta",
+        "passed": true
+      },
+      {
+        "name": "Corinth",
+        "name_ru": "Коринф",
+        "lat": 37.9061,
+        "lon": 22.8789,
+        "is_land": true,
+        "elevation_m": 88.4,
+        "expected_province": "corinthia",
+        "actual_province": "corinthia",
+        "passed": true
+      },
+      {
+        "name": "Thebes",
+        "name_ru": "Фивы",
+        "lat": 38.3206,
+        "lon": 23.3189,
+        "is_land": true,
+        "elevation_m": 196.2,
+        "expected_province": "boeotia",
+        "actual_province": "boeotia",
+        "passed": true
+      },
+      {
+        "name": "Delphi",
+        "name_ru": "Дельфы",
+        "lat": 38.4824,
+        "lon": 22.501,
+        "is_land": true,
+        "elevation_m": 577.2,
+        "expected_province": "phocis",
+        "actual_province": "phocis",
+        "passed": true
+      },
+      {
+        "name": "Mount Olympus",
+        "name_ru": "Олимп",
+        "lat": 40.0856,
+        "lon": 22.3586,
+        "is_land": true,
+        "elevation_m": 2773.7,
+        "expected_province": "macedonia",
+        "actual_province": "macedonia",
+        "passed": true
+      },
+      {
+        "name": "Thermopylae",
+        "name_ru": "Фермопилы",
+        "lat": 38.7966,
+        "lon": 22.5367,
+        "is_land": true,
+        "elevation_m": 65.1,
+        "expected_province": "phocis",
+        "actual_province": "phocis",
+        "passed": true
+      },
+      {
+        "name": "Miletus",
+        "name_ru": "Милет",
+        "lat": 37.5303,
+        "lon": 27.2783,
+        "is_land": true,
+        "elevation_m": 3.7,
+        "expected_province": "ionia",
+        "actual_province": "ionia",
+        "passed": true
+      },
+      {
+        "name": "Ephesus",
+        "name_ru": "Эфес",
+        "lat": 37.9411,
+        "lon": 27.3419,
+        "is_land": true,
+        "elevation_m": 80.3,
+        "expected_province": "ionia",
+        "actual_province": "ionia",
+        "passed": true
+      },
+      {
+        "name": "Rhodes",
+        "name_ru": "Родос",
+        "lat": 36.4412,
+        "lon": 28.2225,
+        "is_land": true,
+        "elevation_m": 22.5,
+        "expected_province": "rhodes",
+        "actual_province": "rhodes",
+        "passed": true
+      },
+      {
+        "name": "Knossos (Crete)",
+        "name_ru": "Крит (Кносс)",
+        "lat": 35.2981,
+        "lon": 25.1631,
+        "is_land": true,
+        "elevation_m": 122.0,
+        "expected_province": "crete",
+        "actual_province": "crete",
+        "passed": true
+      }
+    ],
+    "city_mismatches": [],
+    "timeline": {
+      "start_year": -800,
+      "end_year": -400,
+      "total_turns": 200,
+      "years_per_turn": 2,
+      "has_era_splits": false
+    },
+    "passed": true
+  },
+  "all_passed": true
+}

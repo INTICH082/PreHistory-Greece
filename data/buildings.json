@@ -1,0 +1,324 @@
+{
+  "buildings": [
+    {
+      "id": "farm",
+      "name": "Земледельческое хозяйство (Ферма)",
+      "category": "infrastructure",
+      "description": "Производит Еду для содержания и роста населения провинции.",
+      "required_tech": null,
+      "requires_coastal": false,
+      "requires_deposits": [],
+      "produces_trade_resource": null,
+      "max_level": 3,
+      "levels": [
+        { "level": 1, "name": "Крестьянские наделы", "cost_treasury": 40, "cost_production": 25, "build_turns": 1, "upkeep_treasury": 1, "effects": { "food_flat": 15 } },
+        { "level": 2, "name": "Орошаемые поля", "cost_treasury": 75, "cost_production": 45, "build_turns": 2, "upkeep_treasury": 2, "effects": { "food_flat": 32, "citizen_growth": 0.05 } },
+        { "level": 3, "name": "Крупное аграрное поместье", "cost_treasury": 120, "cost_production": 75, "build_turns": 2, "upkeep_treasury": 3, "effects": { "food_flat": 55, "citizen_growth": 0.10 } }
+      ]
+    },
+    {
+      "id": "workshop",
+      "name": "Ремесленная мастерская",
+      "category": "infrastructure",
+      "description": "Увеличивает Производство для ускорения строительства и снаряжения армии.",
+      "required_tech": null,
+      "requires_coastal": false,
+      "requires_deposits": [],
+      "produces_trade_resource": null,
+      "max_level": 3,
+      "levels": [
+        { "level": 1, "name": "Плотницкий двор", "cost_treasury": 45, "cost_production": 25, "build_turns": 1, "upkeep_treasury": 1, "effects": { "production_flat": 12 } },
+        { "level": 2, "name": "Гильдия ремесленников", "cost_treasury": 85, "cost_production": 50, "build_turns": 2, "upkeep_treasury": 2, "effects": { "production_flat": 25, "building_cost": -0.05 } },
+        { "level": 3, "name": "Мануфактурный квартал", "cost_treasury": 140, "cost_production": 80, "build_turns": 3, "upkeep_treasury": 4, "effects": { "production_flat": 42, "building_cost": -0.10 } }
+      ]
+    },
+    {
+      "id": "weaving_workshop",
+      "name": "Ткацкая мастерская",
+      "category": "infrastructure",
+      "description": "Производит торговый ресурс «Ткани и пурпур» и приносит доход в Казну.",
+      "required_tech": null,
+      "requires_coastal": false,
+      "requires_deposits": [],
+      "produces_trade_resource": "textiles",
+      "max_level": 3,
+      "levels": [
+        { "level": 1, "name": "Домашние станки", "cost_treasury": 50, "cost_production": 30, "build_turns": 1, "upkeep_treasury": 1, "effects": { "produce_textiles": 2, "treasury_flat": 4 } },
+        { "level": 2, "name": "Красильня и ткацкая артель", "cost_treasury": 95, "cost_production": 55, "build_turns": 2, "upkeep_treasury": 2, "effects": { "produce_textiles": 4, "treasury_flat": 9 } },
+        { "level": 3, "name": "Пурпурная мануфактура", "cost_treasury": 155, "cost_production": 90, "build_turns": 3, "upkeep_treasury": 4, "effects": { "produce_textiles": 7, "treasury_flat": 16 } }
+      ]
+    },
+    {
+      "id": "lumber_mill",
+      "name": "Лесопилка",
+      "category": "infrastructure",
+      "description": "Добывает Корабельный лес в провинциях с лесными угодьями и увеличивает Производство.",
+      "required_tech": "infra_02_quarries_brick",
+      "requires_coastal": false,
+      "requires_deposits": ["timber"],
+      "produces_trade_resource": null,
+      "max_level": 3,
+      "levels": [
+        { "level": 1, "name": "Лесной стан", "cost_treasury": 55, "cost_production": 35, "build_turns": 1, "upkeep_treasury": 1, "effects": { "timber_extraction": 0.20, "production_flat": 6 } },
+        { "level": 2, "name": "Плотничья лесопильня", "cost_treasury": 100, "cost_production": 60, "build_turns": 2, "upkeep_treasury": 3, "effects": { "timber_extraction": 0.40, "production_flat": 14 } },
+        { "level": 3, "name": "Корабельная лесозаготовка", "cost_treasury": 160, "cost_production": 95, "build_turns": 3, "upkeep_treasury": 5, "effects": { "timber_extraction": 0.65, "production_flat": 24 } }
+      ]
+    },
+    {
+      "id": "olive_press",
+      "name": "Маслобойня",
+      "category": "infrastructure",
+      "description": "Производит торговый ресурс «Оливковое масло» и дополнительно даёт Еду.",
+      "required_tech": "infra_04_oil_wine_press",
+      "requires_coastal": false,
+      "requires_deposits": [],
+      "produces_trade_resource": "olive_oil",
+      "max_level": 3,
+      "levels": [
+        { "level": 1, "name": "Каменный пресс", "cost_treasury": 65, "cost_production": 40, "build_turns": 1, "upkeep_treasury": 2, "effects": { "produce_olive_oil": 2, "food_flat": 5 } },
+        { "level": 2, "name": "Маслодавильный двор", "cost_treasury": 115, "cost_production": 70, "build_turns": 2, "upkeep_treasury": 3, "effects": { "produce_olive_oil": 4, "food_flat": 10 } },
+        { "level": 3, "name": "Экспортная маслобойня", "cost_treasury": 180, "cost_production": 105, "build_turns": 3, "upkeep_treasury": 5, "effects": { "produce_olive_oil": 7, "food_flat": 18 } }
+      ]
+    },
+    {
+      "id": "winery",
+      "name": "Винодельня",
+      "category": "infrastructure",
+      "description": "Производит торговый ресурс «Вино» и приносит доход в Казну.",
+      "required_tech": "infra_04_oil_wine_press",
+      "requires_coastal": false,
+      "requires_deposits": [],
+      "produces_trade_resource": "wine",
+      "max_level": 3,
+      "levels": [
+        { "level": 1, "name": "Виноградная давильня", "cost_treasury": 65, "cost_production": 40, "build_turns": 1, "upkeep_treasury": 2, "effects": { "produce_wine": 2, "treasury_flat": 4 } },
+        { "level": 2, "name": "Винные погреба", "cost_treasury": 115, "cost_production": 70, "build_turns": 2, "upkeep_treasury": 3, "effects": { "produce_wine": 4, "treasury_flat": 9 } },
+        { "level": 3, "name": "Торговое винодельческое хозяйство", "cost_treasury": 180, "cost_production": 105, "build_turns": 3, "upkeep_treasury": 5, "effects": { "produce_wine": 7, "treasury_flat": 16 } }
+      ]
+    },
+    {
+      "id": "mine",
+      "name": "Рудник и каменоломня",
+      "category": "infrastructure",
+      "description": "Увеличивает добычу Бронзы, Железа, Мрамора, Золота и Серебра в провинциях с их месторождениями.",
+      "required_tech": "infra_05_deep_mines",
+      "requires_coastal": false,
+      "requires_deposits": ["bronze", "iron", "marble", "gold", "silver"],
+      "produces_trade_resource": null,
+      "max_level": 3,
+      "levels": [
+        { "level": 1, "name": "Открытые разработки", "cost_treasury": 75, "cost_production": 45, "build_turns": 2, "upkeep_treasury": 2, "effects": { "bronze_extraction": 0.15, "iron_extraction": 0.15, "marble_extraction": 0.15, "gold_extraction": 0.15, "silver_extraction": 0.15, "production_flat": 6 } },
+        { "level": 2, "name": "Укреплённые штольни", "cost_treasury": 135, "cost_production": 80, "build_turns": 2, "upkeep_treasury": 4, "effects": { "bronze_extraction": 0.30, "iron_extraction": 0.30, "marble_extraction": 0.30, "gold_extraction": 0.30, "silver_extraction": 0.30, "production_flat": 14 } },
+        { "level": 3, "name": "Глубокие шахты", "cost_treasury": 210, "cost_production": 125, "build_turns": 3, "upkeep_treasury": 6, "effects": { "bronze_extraction": 0.50, "iron_extraction": 0.50, "marble_extraction": 0.50, "gold_extraction": 0.50, "silver_extraction": 0.50, "production_flat": 24 } }
+      ]
+    },
+    {
+      "id": "harbor",
+      "name": "Торговая гавань и верфь",
+      "category": "infrastructure",
+      "description": "Доступна только в прибрежных провинциях. Развивает морскую торговлю, доход от рынка и защиту от блокад.",
+      "required_tech": "infra_07_harbors_shipyards",
+      "requires_coastal": true,
+      "requires_deposits": [],
+      "produces_trade_resource": null,
+      "max_level": 3,
+      "levels": [
+        { "level": 1, "name": "Причал и склад", "cost_treasury": 90, "cost_production": 55, "build_turns": 2, "upkeep_treasury": 3, "effects": { "sea_trade_capacity": 0.15, "treasury_flat": 10 } },
+        { "level": 2, "name": "Торговый порт", "cost_treasury": 160, "cost_production": 95, "build_turns": 2, "upkeep_treasury": 5, "effects": { "sea_trade_capacity": 0.30, "treasury_flat": 22, "trade_protection": 0.15 } },
+        { "level": 3, "name": "Большая эллинская гавань и верфи", "cost_treasury": 240, "cost_production": 140, "build_turns": 3, "upkeep_treasury": 8, "effects": { "sea_trade_capacity": 0.50, "treasury_flat": 38, "trade_protection": 0.30, "market_share_income_bonus": 0.10 } }
+      ]
+    },
+    {
+      "id": "granary",
+      "name": "Зернохранилище и склады",
+      "category": "infrastructure",
+      "description": "Повышает лимит хранения ресурсов, защищает от голода и снижает потери при осадах.",
+      "required_tech": "infra_08_granaries",
+      "requires_coastal": false,
+      "requires_deposits": [],
+      "produces_trade_resource": null,
+      "max_level": 3,
+      "levels": [
+        { "level": 1, "name": "Общинный амбар", "cost_treasury": 60, "cost_production": 40, "build_turns": 1, "upkeep_treasury": 1, "effects": { "resource_storage_cap": 0.20, "food_flat": 8 } },
+        { "level": 2, "name": "Укреплённые склады", "cost_treasury": 110, "cost_production": 70, "build_turns": 2, "upkeep_treasury": 2, "effects": { "resource_storage_cap": 0.40, "food_flat": 16, "siege_resource_loss": -0.15 } },
+        { "level": 3, "name": "Государственный резерв", "cost_treasury": 170, "cost_production": 105, "build_turns": 2, "upkeep_treasury": 4, "effects": { "resource_storage_cap": 0.65, "food_flat": 26, "siege_resource_loss": -0.30 } }
+      ]
+    },
+    {
+      "id": "aqueduct",
+      "name": "Акведук и водопровод",
+      "category": "infrastructure",
+      "description": "Обеспечивает полис чистой водой, ускоряя рост Граждан и снижая штрафы от перенаселения.",
+      "required_tech": "infra_09_aqueducts",
+      "requires_coastal": false,
+      "requires_deposits": [],
+      "produces_trade_resource": null,
+      "max_level": 3,
+      "levels": [
+        { "level": 1, "name": "Каменные цистерны", "cost_treasury": 85, "cost_production": 60, "build_turns": 2, "upkeep_treasury": 2, "effects": { "citizen_growth": 0.10, "overpopulation_penalty_reduction": 0.15 } },
+        { "level": 2, "name": "Городской водопровод", "cost_treasury": 150, "cost_production": 100, "build_turns": 2, "upkeep_treasury": 4, "effects": { "citizen_growth": 0.20, "overpopulation_penalty_reduction": 0.30, "food_flat": 10 } },
+        { "level": 3, "name": "Монументальный акведук", "cost_treasury": 230, "cost_production": 150, "build_turns": 3, "upkeep_treasury": 6, "effects": { "citizen_growth": 0.35, "overpopulation_penalty_reduction": 0.50, "food_flat": 20 } }
+      ]
+    },
+    {
+      "id": "barracks",
+      "name": "Казармы",
+      "category": "army",
+      "description": "Увеличивает скорость и лимит найма войск, а также повышает боевой дух армии.",
+      "required_tech": "army_01_bronze_spears",
+      "requires_coastal": false,
+      "requires_deposits": [],
+      "produces_trade_resource": null,
+      "max_level": 3,
+      "levels": [
+        { "level": 1, "name": "Тренировочный плац", "cost_treasury": 55, "cost_production": 35, "build_turns": 1, "upkeep_treasury": 2, "effects": { "army_recruit_capacity": 0.20, "army_morale": 0.05 } },
+        { "level": 2, "name": "Казармы гоплитов", "cost_treasury": 105, "cost_production": 65, "build_turns": 2, "upkeep_treasury": 4, "effects": { "army_recruit_capacity": 0.40, "army_morale": 0.10, "infantry_defense": 0.05 } },
+        { "level": 3, "name": "Военный гимнасий", "cost_treasury": 170, "cost_production": 105, "build_turns": 3, "upkeep_treasury": 7, "effects": { "army_recruit_capacity": 0.65, "army_morale": 0.15, "infantry_defense": 0.10, "army_power": 0.05 } }
+      ]
+    },
+    {
+      "id": "armory",
+      "name": "Оружейная кузница",
+      "category": "army",
+      "description": "Производит торговый ресурс «Оружие и доспехи», снижает стоимость найма и содержания войск.",
+      "required_tech": "army_04_iron_weapons",
+      "requires_coastal": false,
+      "requires_deposits": [],
+      "produces_trade_resource": "weapons",
+      "max_level": 3,
+      "levels": [
+        { "level": 1, "name": "Кузня снаряжения", "cost_treasury": 75, "cost_production": 50, "build_turns": 2, "upkeep_treasury": 2, "effects": { "produce_weapons": 2, "army_recruit_cost": -0.10, "infantry_attack": 0.05 } },
+        { "level": 2, "name": "Государственный арсенал", "cost_treasury": 140, "cost_production": 85, "build_turns": 2, "upkeep_treasury": 4, "effects": { "produce_weapons": 4, "army_recruit_cost": -0.20, "army_upkeep": -0.10, "infantry_attack": 0.10 } },
+        { "level": 3, "name": "Великий полисный арсенал", "cost_treasury": 215, "cost_production": 130, "build_turns": 3, "upkeep_treasury": 6, "effects": { "produce_weapons": 6, "army_recruit_cost": -0.30, "army_upkeep": -0.20, "infantry_attack": 0.15 } }
+      ]
+    },
+    {
+      "id": "fortifications",
+      "name": "Крепостные стены и Акрополь",
+      "category": "army",
+      "description": "Укрепляет провинцию, увеличивает оборону гарнизона и замедляет набор уверенности в победе врагом при осаде.",
+      "required_tech": "army_05_siege_rams",
+      "requires_coastal": false,
+      "requires_deposits": [],
+      "produces_trade_resource": null,
+      "max_level": 3,
+      "levels": [
+        { "level": 1, "name": "Каменная ограда и башни", "cost_treasury": 80, "cost_production": 55, "build_turns": 2, "upkeep_treasury": 2, "effects": { "province_defense": 0.15, "enemy_siege_speed": -0.15 } },
+        { "level": 2, "name": "Городские стены", "cost_treasury": 145, "cost_production": 100, "build_turns": 2, "upkeep_treasury": 4, "effects": { "province_defense": 0.30, "enemy_siege_speed": -0.30 } },
+        { "level": 3, "name": "Неприступный Акрополь", "cost_treasury": 230, "cost_production": 155, "build_turns": 3, "upkeep_treasury": 7, "effects": { "province_defense": 0.50, "enemy_siege_speed": -0.45 } }
+      ]
+    },
+    {
+      "id": "pottery_workshop",
+      "name": "Гончарная мастерская",
+      "category": "culture",
+      "description": "Производит торговый ресурс «Расписная керамика» и повышает доход от экспорта.",
+      "required_tech": "cult_03_pottery",
+      "requires_coastal": false,
+      "requires_deposits": [],
+      "produces_trade_resource": "pottery",
+      "max_level": 3,
+      "levels": [
+        { "level": 1, "name": "Печи для обжига", "cost_treasury": 60, "cost_production": 35, "build_turns": 1, "upkeep_treasury": 2, "effects": { "produce_pottery": 2, "export_income": 0.05 } },
+        { "level": 2, "name": "Мастерская чернофигурной росписи", "cost_treasury": 110, "cost_production": 65, "build_turns": 2, "upkeep_treasury": 3, "effects": { "produce_pottery": 4, "export_income": 0.10 } },
+        { "level": 3, "name": "Квартал краснофигурной керамики", "cost_treasury": 175, "cost_production": 100, "build_turns": 3, "upkeep_treasury": 5, "effects": { "produce_pottery": 7, "export_income": 0.18 } }
+      ]
+    },
+    {
+      "id": "temple",
+      "name": "Храм",
+      "category": "culture",
+      "description": "Повышает прирост Влияния, снижает недовольство населения и улучшает дипломатические отношения.",
+      "required_tech": "cult_04_temple_orders",
+      "requires_coastal": false,
+      "requires_deposits": [],
+      "produces_trade_resource": null,
+      "max_level": 3,
+      "levels": [
+        { "level": 1, "name": "Местное святилище", "cost_treasury": 65, "cost_production": 40, "build_turns": 1, "upkeep_treasury": 2, "effects": { "influence_flat": 6, "unrest_reduction": 0.05 } },
+        { "level": 2, "name": "Дорический храм", "cost_treasury": 120, "cost_production": 75, "build_turns": 2, "upkeep_treasury": 3, "effects": { "influence_flat": 14, "unrest_reduction": 0.12, "diplomacy_relations": 0.05 } },
+        { "level": 3, "name": "Великое общегреческое святилище", "cost_treasury": 195, "cost_production": 120, "build_turns": 3, "upkeep_treasury": 5, "effects": { "influence_flat": 25, "unrest_reduction": 0.20, "diplomacy_relations": 0.12 } }
+      ]
+    },
+    {
+      "id": "sculptor_workshop",
+      "name": "Мастерская скульптора",
+      "category": "culture",
+      "description": "Производит торговый ресурс «Мраморные статуи», повышает Влияние и дипломатическую репутацию.",
+      "required_tech": "cult_06_marble_sculpture",
+      "requires_coastal": false,
+      "requires_deposits": [],
+      "produces_trade_resource": "sculptures",
+      "max_level": 3,
+      "levels": [
+        { "level": 1, "name": "Камнерезный двор", "cost_treasury": 80, "cost_production": 45, "build_turns": 2, "upkeep_treasury": 2, "effects": { "produce_sculptures": 1, "influence_flat": 4 } },
+        { "level": 2, "name": "Школа ваяния", "cost_treasury": 145, "cost_production": 80, "build_turns": 2, "upkeep_treasury": 4, "effects": { "produce_sculptures": 3, "influence_flat": 9, "diplomacy_relations": 0.05 } },
+        { "level": 3, "name": "Мастерская великих мастеров", "cost_treasury": 230, "cost_production": 125, "build_turns": 3, "upkeep_treasury": 6, "effects": { "produce_sculptures": 5, "influence_flat": 16, "diplomacy_relations": 0.12 } }
+      ]
+    },
+    {
+      "id": "theater",
+      "name": "Театр",
+      "category": "culture",
+      "description": "Снижает дебафы от Рабов и Иноземцев, повышает эффективность Граждан и даёт Влияние.",
+      "required_tech": "cult_07_theater_tragedy",
+      "requires_coastal": false,
+      "requires_deposits": [],
+      "produces_trade_resource": null,
+      "max_level": 3,
+      "levels": [
+        { "level": 1, "name": "Деревянный амфитеатр", "cost_treasury": 75, "cost_production": 45, "build_turns": 2, "upkeep_treasury": 2, "effects": { "slaves_debuff_reduction": 0.10, "influence_flat": 5 } },
+        { "level": 2, "name": "Каменный театр", "cost_treasury": 135, "cost_production": 85, "build_turns": 2, "upkeep_treasury": 4, "effects": { "slaves_debuff_reduction": 0.20, "citizen_efficiency": 0.05, "influence_flat": 11 } },
+        { "level": 3, "name": "Большой мраморный амфитеатр", "cost_treasury": 215, "cost_production": 130, "build_turns": 3, "upkeep_treasury": 6, "effects": { "slaves_debuff_reduction": 0.35, "citizen_efficiency": 0.12, "influence_flat": 18 } }
+      ]
+    },
+    {
+      "id": "academy",
+      "name": "Академия",
+      "category": "culture",
+      "description": "Основной источник Знаний для ускорения изучения технологий.",
+      "required_tech": "cult_09_academies",
+      "requires_coastal": false,
+      "requires_deposits": [],
+      "produces_trade_resource": null,
+      "max_level": 3,
+      "levels": [
+        { "level": 1, "name": "Философский кружок", "cost_treasury": 85, "cost_production": 45, "build_turns": 2, "upkeep_treasury": 3, "effects": { "knowledge_flat": 10 } },
+        { "level": 2, "name": "Школа мудрецов", "cost_treasury": 150, "cost_production": 80, "build_turns": 2, "upkeep_treasury": 5, "effects": { "knowledge_flat": 22, "knowledge_gain": 0.10 } },
+        { "level": 3, "name": "Великая Академия", "cost_treasury": 240, "cost_production": 125, "build_turns": 3, "upkeep_treasury": 8, "effects": { "knowledge_flat": 38, "knowledge_gain": 0.20 } }
+      ]
+    },
+    {
+      "id": "council_hall",
+      "name": "Булевтерий (Здание Совета)",
+      "category": "politics",
+      "description": "Усиливает положительные бафы Сенаторов, даёт Влияние и снижает стоимость смены законов.",
+      "required_tech": "pol_03_census",
+      "requires_coastal": false,
+      "requires_deposits": [],
+      "produces_trade_resource": null,
+      "max_level": 3,
+      "levels": [
+        { "level": 1, "name": "Зал собраний", "cost_treasury": 65, "cost_production": 40, "build_turns": 1, "upkeep_treasury": 2, "effects": { "influence_flat": 5, "senator_buff_multiplier": 0.10 } },
+        { "level": 2, "name": "Каменный Булевтерий", "cost_treasury": 120, "cost_production": 75, "build_turns": 2, "upkeep_treasury": 4, "effects": { "influence_flat": 12, "senator_buff_multiplier": 0.20, "law_change_cost": -0.10 } },
+        { "level": 3, "name": "Дворец Парламента", "cost_treasury": 190, "cost_production": 115, "build_turns": 3, "upkeep_treasury": 6, "effects": { "influence_flat": 20, "senator_buff_multiplier": 0.35, "law_change_cost": -0.20 } }
+      ]
+    },
+    {
+      "id": "market",
+      "name": "Агора (Рынок и монетный двор)",
+      "category": "politics",
+      "description": "Повышает прямой доход в Казну и увеличивает прибыль от торговых сделок.",
+      "required_tech": "pol_04_coinage",
+      "requires_coastal": false,
+      "requires_deposits": [],
+      "produces_trade_resource": null,
+      "max_level": 3,
+      "levels": [
+        { "level": 1, "name": "Торговая площадь", "cost_treasury": 70, "cost_production": 35, "build_turns": 1, "upkeep_treasury": 1, "effects": { "treasury_flat": 12, "trade_income": 0.05 } },
+        { "level": 2, "name": "Крытая Агора", "cost_treasury": 125, "cost_production": 65, "build_turns": 2, "upkeep_treasury": 2, "effects": { "treasury_flat": 25, "trade_income": 0.12 } },
+        { "level": 3, "name": "Центральный монетный двор и биржа", "cost_treasury": 200, "cost_production": 100, "build_turns": 3, "upkeep_treasury": 4, "effects": { "treasury_flat": 42, "trade_income": 0.22 } }
+      ]
+    }
+  ]
+}

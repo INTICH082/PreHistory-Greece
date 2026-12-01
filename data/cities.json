@@ -1,0 +1,55 @@
+{
+  "cities": [
+    { "id": "athens", "name": "Афины", "name_en": "Athens", "province_id": "attica", "is_capital": true, "is_coastal": false, "slots": 6, "lat": 37.9715, "lon": 23.7257 },
+    { "id": "piraeus", "name": "Пирей", "name_en": "Piraeus", "province_id": "attica", "is_capital": false, "is_coastal": true, "slots": 4, "lat": 37.9429, "lon": 23.6462 },
+    { "id": "marathon", "name": "Марафон", "name_en": "Marathon", "province_id": "attica", "is_capital": false, "is_coastal": true, "slots": 3, "lat": 38.1536, "lon": 23.9631 },
+
+    { "id": "sparta", "name": "Спарта", "name_en": "Sparta", "province_id": "sparta", "is_capital": true, "is_coastal": false, "slots": 6, "lat": 37.0755, "lon": 22.4303 },
+
+    { "id": "gytheion", "name": "Гитий", "name_en": "Gytheion", "province_id": "laconia", "is_capital": true, "is_coastal": true, "slots": 5, "lat": 36.7611, "lon": 22.5644 },
+    { "id": "epidaurus_limera", "name": "Эпидавр Лимера", "name_en": "Epidaurus Limera", "province_id": "laconia", "is_capital": false, "is_coastal": true, "slots": 3, "lat": 36.6980, "lon": 23.0250 },
+
+    { "id": "dodona", "name": "Додона", "name_en": "Dodona", "province_id": "epirus", "is_capital": true, "is_coastal": false, "slots": 5, "lat": 39.5464, "lon": 20.7878 },
+    { "id": "ambracia", "name": "Амбракия", "name_en": "Ambracia", "province_id": "epirus", "is_capital": false, "is_coastal": true, "slots": 4, "lat": 39.1580, "lon": 20.9880 },
+
+    { "id": "pella", "name": "Пелла", "name_en": "Pella", "province_id": "macedonia", "is_capital": true, "is_coastal": false, "slots": 6, "lat": 40.7600, "lon": 22.5256 },
+    { "id": "aegae", "name": "Эги", "name_en": "Aegae", "province_id": "macedonia", "is_capital": false, "is_coastal": false, "slots": 4, "lat": 40.4870, "lon": 22.3230 },
+    { "id": "dion", "name": "Дион", "name_en": "Dion", "province_id": "macedonia", "is_capital": false, "is_coastal": true, "slots": 3, "lat": 40.1770, "lon": 22.4920 },
+
+    { "id": "knossos", "name": "Кносс", "name_en": "Knossos", "province_id": "crete", "is_capital": true, "is_coastal": true, "slots": 6, "lat": 35.2981, "lon": 25.1631 },
+    { "id": "kydonia", "name": "Кидония", "name_en": "Kydonia", "province_id": "crete", "is_capital": false, "is_coastal": true, "slots": 4, "lat": 35.5160, "lon": 24.0190 },
+    { "id": "phaistos", "name": "Фест", "name_en": "Phaistos", "province_id": "crete", "is_capital": false, "is_coastal": true, "slots": 3, "lat": 35.0510, "lon": 24.8130 },
+
+    { "id": "larissa", "name": "Лариса", "name_en": "Larissa", "province_id": "thessaly", "is_capital": true, "is_coastal": false, "slots": 5, "lat": 39.6390, "lon": 22.4191 },
+    { "id": "pherae", "name": "Феры", "name_en": "Pherae", "province_id": "thessaly", "is_capital": false, "is_coastal": true, "slots": 4, "lat": 39.3830, "lon": 22.7490 },
+    { "id": "trikka", "name": "Трикка", "name_en": "Trikka", "province_id": "thessaly", "is_capital": false, "is_coastal": false, "slots": 3, "lat": 39.5550, "lon": 21.7680 },
+
+    { "id": "mycenae", "name": "Микены", "name_en": "Mycenae", "province_id": "argolis", "is_capital": true, "is_coastal": false, "slots": 5, "lat": 37.7308, "lon": 22.7564 },
+    { "id": "argos", "name": "Аргос", "name_en": "Argos", "province_id": "argolis", "is_capital": false, "is_coastal": false, "slots": 4, "lat": 37.6333, "lon": 22.7286 },
+    { "id": "epidaurus", "name": "Эпидавр", "name_en": "Epidaurus", "province_id": "argolis", "is_capital": false, "is_coastal": true, "slots": 3, "lat": 37.5960, "lon": 23.0790 },
+
+    { "id": "corinth", "name": "Коринф", "name_en": "Corinth", "province_id": "corinthia", "is_capital": true, "is_coastal": true, "slots": 6, "lat": 37.9061, "lon": 22.8789 },
+    { "id": "sikyon", "name": "Сикион", "name_en": "Sikyon", "province_id": "corinthia", "is_capital": false, "is_coastal": true, "slots": 4, "lat": 37.9830, "lon": 22.7110 },
+    { "id": "patrai", "name": "Патры", "name_en": "Patrai", "province_id": "corinthia", "is_capital": false, "is_coastal": true, "slots": 3, "lat": 38.2466, "lon": 21.7346 },
+
+    { "id": "thebes", "name": "Фивы", "name_en": "Thebes", "province_id": "boeotia", "is_capital": true, "is_coastal": false, "slots": 6, "lat": 38.3206, "lon": 23.3189 },
+    { "id": "orchomenos", "name": "Орхомен", "name_en": "Orchomenos", "province_id": "boeotia", "is_capital": false, "is_coastal": false, "slots": 4, "lat": 38.4930, "lon": 22.9760 },
+
+    { "id": "messene", "name": "Мессена", "name_en": "Messene", "province_id": "messenia", "is_capital": true, "is_coastal": false, "slots": 5, "lat": 37.1753, "lon": 21.9203 },
+    { "id": "pylos", "name": "Пилос", "name_en": "Pylos", "province_id": "messenia", "is_capital": false, "is_coastal": true, "slots": 4, "lat": 36.9130, "lon": 21.6960 },
+
+    { "id": "miletus", "name": "Милет", "name_en": "Miletus", "province_id": "ionia", "is_capital": true, "is_coastal": true, "slots": 6, "lat": 37.5303, "lon": 27.2783 },
+    { "id": "ephesus", "name": "Эфес", "name_en": "Ephesus", "province_id": "ionia", "is_capital": false, "is_coastal": true, "slots": 4, "lat": 37.9411, "lon": 27.3419 },
+    { "id": "smyrna", "name": "Смирна", "name_en": "Smyrna", "province_id": "ionia", "is_capital": false, "is_coastal": true, "slots": 4, "lat": 38.4580, "lon": 27.1430 },
+    { "id": "halicarnassus", "name": "Галикарнас", "name_en": "Halicarnassus", "province_id": "ionia", "is_capital": false, "is_coastal": true, "slots": 3, "lat": 37.0379, "lon": 27.4241 },
+
+    { "id": "rhodes_city", "name": "Родос", "name_en": "Rhodes", "province_id": "rhodes", "is_capital": true, "is_coastal": true, "slots": 5, "lat": 36.4412, "lon": 28.2225 },
+    { "id": "lindos", "name": "Линдос", "name_en": "Lindos", "province_id": "rhodes", "is_capital": false, "is_coastal": true, "slots": 3, "lat": 36.0910, "lon": 28.0870 },
+
+    { "id": "delphi", "name": "Дельфы", "name_en": "Delphi", "province_id": "phocis", "is_capital": true, "is_coastal": false, "slots": 6, "lat": 38.4824, "lon": 22.5010 },
+
+    { "id": "olynthus", "name": "Олинф", "name_en": "Olynthus", "province_id": "chalcidice_thrace", "is_capital": true, "is_coastal": true, "slots": 5, "lat": 40.2967, "lon": 23.3547 },
+    { "id": "amphipolis", "name": "Амфиполь", "name_en": "Amphipolis", "province_id": "chalcidice_thrace", "is_capital": false, "is_coastal": true, "slots": 4, "lat": 40.8230, "lon": 23.8480 },
+    { "id": "abdera", "name": "Абдера", "name_en": "Abdera", "province_id": "chalcidice_thrace", "is_capital": false, "is_coastal": true, "slots": 3, "lat": 40.9550, "lon": 24.9680 }
+  ]
+}

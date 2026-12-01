@@ -1,0 +1,64 @@
+{
+  "branches": {
+	"army": {
+	  "name": "Армия",
+	  "technologies": [
+		{ "id": "army_01_bronze_spears", "order": 1, "name": "Обработка бронзы и копьеносцы", "cost": 30, "prerequisite": null, "effects": { "infantry_attack": 0.10, "infantry_defense": 0.10, "unlock_building": "barracks" } },
+		{ "id": "army_02_aspis_armor", "order": 2, "name": "Бронзовый панцирь и щит (Аспис)", "cost": 45, "prerequisite": "army_01_bronze_spears", "effects": { "citizen_casualty_reduction": 0.10 } },
+		{ "id": "army_03_hoplite_phalanx", "order": 3, "name": "Строй гоплитской фаланги", "cost": 65, "prerequisite": "army_02_aspis_armor", "effects": { "unlock_hoplites": true, "field_battle_power": 0.15 } },
+		{ "id": "army_04_iron_weapons", "order": 4, "name": "Железное оружие", "cost": 90, "prerequisite": "army_03_hoplite_phalanx", "effects": { "army_recruit_cost": -0.15, "army_upkeep": -0.15, "army_attack": 0.10, "unlock_building": "armory" } },
+		{ "id": "army_05_siege_rams", "order": 5, "name": "Осадное дело, тараны и укрепления", "cost": 120, "prerequisite": "army_04_iron_weapons", "effects": { "siege_warscore_speed": 0.25, "province_defense": 0.15, "unlock_building": "fortifications" } },
+		{ "id": "army_06_triremes", "order": 6, "name": "Боевые триеры", "cost": 155, "prerequisite": "army_05_siege_rams", "effects": { "unlock_naval_blockade": true, "trade_protection": 0.20 } },
+		{ "id": "army_07_peltasts", "order": 7, "name": "Лёгкая пехота и пельтасты", "cost": 195, "prerequisite": "army_06_triremes", "effects": { "rough_terrain_bonus": 0.20, "pursuit_casualties": 0.15 } },
+		{ "id": "army_08_heavy_cavalry", "order": 8, "name": "Тяжёлая кавалерия и фланговые манёвры", "cost": 240, "prerequisite": "army_07_peltasts", "effects": { "enemy_rout_losses": 0.25, "instant_capitulation_chance": 0.15 } },
+		{ "id": "army_09_mercenary_logistics", "order": 9, "name": "Профессиональные наёмники и снабжение", "cost": 290, "prerequisite": "army_08_heavy_cavalry", "effects": { "large_army_upkeep_penalty_reduction": 0.25 } },
+		{ "id": "army_10_combined_arms_sarissa", "order": 10, "name": "Тактика комбинированного боя и Сарисса", "cost": 350, "prerequisite": "army_09_mercenary_logistics", "effects": { "total_army_power": 0.25 } }
+	  ]
+	},
+	"infrastructure": {
+	  "name": "Инфраструктура",
+	  "technologies": [
+		{ "id": "infra_01_plow", "order": 1, "name": "Улучшенный плуг и пахота", "cost": 30, "prerequisite": null, "effects": { "food_gain": 0.15 } },
+		{ "id": "infra_02_quarries_brick", "order": 2, "name": "Каменоломни и обжиг кирпича", "cost": 45, "prerequisite": "infra_01_plow", "effects": { "production_gain": 0.15, "building_cost": -0.10, "unlock_building": "lumber_mill" } },
+		{ "id": "infra_03_irrigation", "order": 3, "name": "Ирригация и террасное земледелие", "cost": 65, "prerequisite": "infra_02_quarries_brick", "effects": { "food_gain": 0.20, "drought_resistance": true } },
+		{ "id": "infra_04_oil_wine_press", "order": 4, "name": "Прессы для масла и винодельни", "cost": 90, "prerequisite": "infra_03_irrigation", "effects": { "olive_oil_production": 0.20, "wine_production": 0.20, "unlock_buildings": ["olive_press", "winery"] } },
+		{ "id": "infra_05_deep_mines", "order": 5, "name": "Глубокие рудники", "cost": 120, "prerequisite": "infra_04_oil_wine_press", "effects": { "bronze_extraction": 0.20, "iron_extraction": 0.20, "marble_extraction": 0.20, "gold_extraction": 0.20, "silver_extraction": 0.20, "unlock_building": "mine" } },
+		{ "id": "infra_06_paved_roads", "order": 6, "name": "Мощёные дороги и повозки", "cost": 155, "prerequisite": "infra_05_deep_mines", "effects": { "army_movement_speed": 0.20, "land_trade_income": 0.20 } },
+		{ "id": "infra_07_harbors_shipyards", "order": 7, "name": "Торговые гавани и верфи", "cost": 195, "prerequisite": "infra_06_paved_roads", "effects": { "sea_trade_capacity": 0.25, "market_share_income_bonus": 0.15, "unlock_building": "harbor" } },
+		{ "id": "infra_08_granaries", "order": 8, "name": "Зернохранилища и склады", "cost": 240, "prerequisite": "infra_07_harbors_shipyards", "effects": { "resource_storage_cap": 0.35, "siege_resource_loss": -0.25, "unlock_building": "granary" } },
+		{ "id": "infra_09_aqueducts", "order": 9, "name": "Водопровод и городская планировка", "cost": 290, "prerequisite": "infra_08_granaries", "effects": { "citizen_growth": 0.15, "overpopulation_penalty_reduction": 0.25, "unlock_building": "aqueduct" } },
+		{ "id": "infra_10_monumental_eng", "order": 10, "name": "Монументальная инженерия", "cost": 350, "prerequisite": "infra_09_aqueducts", "effects": { "production_gain": 0.25, "all_trade_resources_extraction": 0.20 } }
+	  ]
+	},
+	"culture": {
+	  "name": "Культура",
+	  "technologies": [
+		{ "id": "cult_01_alphabet", "order": 1, "name": "Греческий алфавит", "cost": 30, "prerequisite": null, "effects": { "knowledge_gain": 0.15 } },
+		{ "id": "cult_02_oral_epos", "order": 2, "name": "Устный эпос и святилища", "cost": 45, "prerequisite": "cult_01_alphabet", "effects": { "influence_gain": 0.10, "unrest_reduction": 0.10 } },
+		{ "id": "cult_03_pottery", "order": 3, "name": "Гончарное искусство и роспись", "cost": 65, "prerequisite": "cult_02_oral_epos", "effects": { "export_income": 0.10, "unlock_building": "pottery_workshop" } },
+		{ "id": "cult_04_temple_orders", "order": 4, "name": "Архитектура ордеров (Храмы)", "cost": 90, "prerequisite": "cult_03_pottery", "effects": { "influence_gain": 0.15, "diplomacy_relations": 0.10, "unlock_building": "temple" } },
+		{ "id": "cult_05_natural_philosophy", "order": 5, "name": "Натурфилософия", "cost": 120, "prerequisite": "cult_04_temple_orders", "effects": { "knowledge_gain": 0.20 } },
+		{ "id": "cult_06_marble_sculpture", "order": 6, "name": "Скульптура из мрамора", "cost": 155, "prerequisite": "cult_05_natural_philosophy", "effects": { "marble_price_bonus": 0.25, "diplomacy_relations": 0.10, "unlock_building": "sculptor_workshop" } },
+		{ "id": "cult_07_theater_tragedy", "order": 7, "name": "Театр и трагедия", "cost": 195, "prerequisite": "cult_06_marble_sculpture", "effects": { "slaves_debuff_reduction": 0.20, "citizen_efficiency": 0.10, "unlock_building": "theater" } },
+		{ "id": "cult_08_historiography", "order": 8, "name": "Историография и хроники", "cost": 240, "prerequisite": "cult_07_theater_tragedy", "effects": { "influence_gain": 0.15, "senator_efficiency": 0.15 } },
+		{ "id": "cult_09_academies", "order": 9, "name": "Философские школы (Академии)", "cost": 290, "prerequisite": "cult_08_historiography", "effects": { "knowledge_gain": 0.30, "unlock_building": "academy" } },
+		{ "id": "cult_10_olympic_traditions", "order": 10, "name": "Классическое искусство и Олимпийские традиции", "cost": 350, "prerequisite": "cult_09_academies", "effects": { "influence_gain": 0.25, "passive_relations_boost": 5 } }
+	  ]
+	},
+	"politics": {
+	  "name": "Политика",
+	  "technologies": [
+		{ "id": "pol_01_elders_council", "order": 1, "name": "Старейшины и совет рода", "cost": 30, "prerequisite": null, "effects": { "influence_gain": 0.10, "unlock_tax_laws": true } },
+		{ "id": "pol_02_written_laws", "order": 2, "name": "Писаные законы", "cost": 45, "prerequisite": "pol_01_elders_council", "effects": { "unlock_all_base_laws": true, "law_change_cost": -0.15 } },
+		{ "id": "pol_03_census", "order": 3, "name": "Учёт населения и ценз", "cost": 65, "prerequisite": "pol_02_written_laws", "effects": { "treasury_income": 0.15, "unlock_senate_management": true, "unlock_building": "council_hall" } },
+		{ "id": "pol_04_coinage", "order": 4, "name": "Чеканка собственной монеты", "cost": 90, "prerequisite": "pol_03_census", "effects": { "trade_income": 0.20, "trade_deal_fee_reduction": 0.25, "unlock_building": "market" } },
+		{ "id": "pol_05_political_reforms", "order": 5, "name": "Политические реформы", "cost": 120, "prerequisite": "pol_04_coinage", "effects": { "unlock_oligarchy": true, "unlock_democracy": true } },
+		{ "id": "pol_06_citizenship", "order": 6, "name": "Институт гражданства", "cost": 155, "prerequisite": "pol_05_political_reforms", "effects": { "assimilation_speed": 0.25 } },
+		{ "id": "pol_07_rhetoric", "order": 7, "name": "Ораторское искусство и риторика", "cost": 195, "prerequisite": "pol_06_citizenship", "effects": { "senator_buff_multiplier": 0.25, "diplomacy_cost": -0.20 } },
+		{ "id": "pol_08_alliances_vassals", "order": 8, "name": "Система союзов и вассалитета", "cost": 240, "prerequisite": "pol_07_rhetoric", "effects": { "unlock_federation": true, "unlock_vassal_treaties": true } },
+		{ "id": "pol_09_sanctions_blockades", "order": 9, "name": "Экономические санкции и блокады", "cost": 290, "prerequisite": "pol_08_alliances_vassals", "effects": { "blockade_damage_bonus": 0.30 } },
+		{ "id": "pol_10_hegemony_diplomacy", "order": 10, "name": "Гегемония и общегреческая дипломатия", "cost": 350, "prerequisite": "pol_09_sanctions_blockades", "effects": { "influence_gain": 0.25, "alliance_acceptance_bonus": 0.25, "province_control_cap": 15 } }
+	  ]
+	}
+  }
+}

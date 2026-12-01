@@ -1,0 +1,60 @@
+{
+  "game_title": "PreHistory: Greece",
+  "timeline": {
+    "start_year": -800,
+    "end_year": -400,
+    "total_turns": 200,
+    "years_per_turn": 2
+  },
+  "world": {
+    "total_provinces": 15,
+    "total_countries": 15
+  },
+  "population": {
+    "types": [
+      {
+        "id": "citizens",
+        "name": "Граждане",
+        "description": "Основа государства: армия, рабочие, обычные жители."
+      },
+      {
+        "id": "senators",
+        "name": "Сенаторы",
+        "description": "Парламент, влияющий на бафы и дебафы разных сфер общества."
+      },
+      {
+        "id": "slaves_foreigners",
+        "name": "Рабы / Иноземцы",
+        "description": "Граждане завоёванных стран или переселенцы; при избытке создают дебафы, постепенно ассимилируются в Граждан."
+      }
+    ],
+    "base_assimilation_turns": 5,
+    "slaves_debuff_threshold_ratio": 0.35
+  },
+  "war": {
+    "peace_thresholds": {
+      "reparations_percent": 70,
+      "liberate_or_vassalize_only_percent": 85,
+      "annex_or_full_vassalize_percent": 100
+    },
+    "instant_capitulation": {
+      "enabled": true,
+      "min_enemy_army_loss_ratio": 0.9,
+      "requires_no_reserves_for_new_army": true
+    }
+  },
+  "victory_conditions": {
+    "conquer_all_provinces": 15,
+    "control_all_provinces": 15,
+    "trade_monopoly_min_share": 0.9,
+    "allied_countries_required": 14
+  },
+  "defeat_conditions": {
+    "all_provinces_lost": true,
+    "player_vassalized": true,
+    "enemy_trade_monopoly_min_share": 0.9
+  },
+  "neutral_ending": {
+    "survive_all_turns": 200
+  }
+}

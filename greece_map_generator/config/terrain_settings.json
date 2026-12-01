@@ -1,0 +1,43 @@
+{
+  "grid_width": 2048,
+  "grid_height": 2048,
+  "chunk_grid_x": 8,
+  "chunk_grid_y": 8,
+  "chunk_vertices": 257,
+  "sea_level_m": 0.0,
+  "land_min_elevation_m": 1.0,
+  "sea_max_elevation_m": -1.0,
+  "visual_elevation_exaggeration": 1.0,
+  "godot_world_scale_m_per_unit": 1000.0,
+  "terrain_classification": {
+    "deep_sea_max_m": -200.0,
+    "shallow_sea_max_m": 0.0,
+    "coastal_plain_max_m": 80.0,
+    "plain_max_m": 250.0,
+    "hills_max_m": 800.0,
+    "mountains_max_m": 1600.0,
+    "slope_hills_deg": 6.0,
+    "slope_mountains_deg": 15.0
+  },
+  "gameplay_weights": {
+    "fertility": {
+      "w_soil": 0.35,
+      "w_water": 0.30,
+      "w_climate": 0.20,
+      "w_slope_penalty": 0.35
+    },
+    "forest": {
+      "optimal_elevation_m": 650.0,
+      "elevation_sigma_m": 450.0,
+      "water_bonus": 0.25
+    },
+    "pasture": {
+      "optimal_elevation_m": 450.0,
+      "slope_tolerance_deg": 20.0
+    },
+    "passability": {
+      "slope_weight": 0.04,
+      "elevation_weight": 0.0005
+    }
+  }
+}

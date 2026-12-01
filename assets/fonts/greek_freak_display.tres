@@ -1,0 +1,10 @@
+[gd_resource type="FontVariation" load_steps=3 format=3]
+
+[ext_resource type="FontFile" path="res://assets/fonts/greek_freak/Greek-Freak.ttf" id="1_gf"]
+
+[sub_resource type="SystemFont" id="SF_Cyrillic"]
+font_names = PackedStringArray("Georgia", "Palatino Linotype", "Book Antiqua", "Segoe UI")
+
+[resource]
+base_font = ExtResource("1_gf")
+fallbacks = Array[Font]([SubResource("SF_Cyrillic")])

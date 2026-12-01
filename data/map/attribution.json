@@ -1,0 +1,75 @@
+{
+  "project": "PreHistory: Greece",
+  "generated_at_utc": "2026-11-29T21:46:42.094698+00:00",
+  "coordinate_reference_systems": {
+    "source": "EPSG:4326",
+    "target": "+proj=laea +lat_0=38.5 +lon_0=24.0 +datum=WGS84 +units=m +no_defs"
+  },
+  "sources": {
+    "natural_earth": {
+      "name": "Natural Earth 1:10m Physical Vectors (Land, Minor Islands, Coastline, Rivers, Lakes)",
+      "url": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/",
+      "version": "5.1.1 / 1:10m",
+      "license": "Public Domain (CC0)",
+      "status": "available",
+      "files_present": [
+        "ne_10m_land.zip",
+        "ne_10m_minor_islands.zip",
+        "ne_10m_coastline.zip",
+        "ne_10m_rivers_lake_centerlines.zip",
+        "ne_10m_rivers_europe.zip",
+        "ne_10m_lakes.zip",
+        "ne_10m_lakes_europe.zip"
+      ],
+      "files_missing": [],
+      "downloaded_at": "2026-11-29T21:42:46.157473+00:00"
+    },
+    "copernicus_dem": {
+      "name": "Copernicus DEM GLO-90 (90m)",
+      "url": "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM",
+      "mirror_url": "https://copernicus-dem-90m.s3.amazonaws.com",
+      "version": "GLO-90 (90m)",
+      "license": "Copernicus DEM License (Free and Open, attribution required)",
+      "status": "available",
+      "tile_count": 84,
+      "errors": [],
+      "downloaded_at": "2026-11-29T21:42:46.164294+00:00"
+    },
+    "bathymetry": {
+      "name": "NOAA ETOPO 2022 15-arcsec Bed Elevation (incorporating GEBCO Bathymetry)",
+      "url": "https://www.ncei.noaa.gov/products/etopo-global-relief-model",
+      "gebco_reference": "https://www.gebco.net/data-products-gridded-bathymetry-data/gebco2026-grid",
+      "version": "ETOPO 2022 v1 15s (bed)",
+      "license": "Public Domain",
+      "status": "available",
+      "files": [
+        "etopo2022_greece_15s.nc"
+      ],
+      "downloaded_at": "2026-11-29T21:45:42.802053+00:00"
+    },
+    "awmc": {
+      "name": "Ancient World Mapping Center (AWMC) Geodata",
+      "url": "https://github.com/AWMC/geodata",
+      "version": "master",
+      "license": "ODbL / CC-BY-NC 4.0 (check AWMC repository)",
+      "status": "available",
+      "files_present": [
+        "ba_roads.geojson",
+        "inland_water.geojson"
+      ],
+      "files_missing": [],
+      "downloaded_at": "2026-11-29T21:46:42.094424+00:00"
+    },
+    "pleiades": {
+      "name": "Pleiades Gazetteer of Ancient Places",
+      "url": "https://pleiades.stoa.org/downloads",
+      "version": "latest",
+      "license": "CC-BY 3.0",
+      "status": "available",
+      "files": [
+        "pleiades-places-latest.csv.gz"
+      ],
+      "downloaded_at": "2026-11-29T21:46:42.094689+00:00"
+    }
+  }
+}

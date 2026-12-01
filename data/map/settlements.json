@@ -1,0 +1,5365 @@
+{
+  "timeline": {
+    "start_year": -800,
+    "end_year": -400,
+    "total_turns": 200,
+    "years_per_turn": 2,
+    "has_era_splits": false
+  },
+  "cities": [
+    {
+      "id": "athens",
+      "province_id": "attica",
+      "province_numeric_id": 1,
+      "name": "Афины",
+      "name_en": "Athens",
+      "country_name": "Афины",
+      "is_capital": true,
+      "kind": "capital",
+      "is_coastal": false,
+      "slots": 6,
+      "lat": 37.9715,
+      "lon": 23.7257,
+      "x_laea": -24101.730017220456,
+      "y_laea": -58628.42272411434,
+      "u": 0.4755594737460337,
+      "v": 0.5377158496587646,
+      "valid_from": -800,
+      "valid_to": -400,
+      "pleiades_uri": "",
+      "pleiades_match_distance_m": 71.4,
+      "elevation_m": 93.2,
+      "sampled_territory_numeric_id": 1
+    },
+    {
+      "id": "piraeus",
+      "province_id": "attica",
+      "province_numeric_id": 1,
+      "name": "Пирей",
+      "name_en": "Piraeus",
+      "country_name": "Афины",
+      "is_capital": false,
+      "kind": "city",
+      "is_coastal": true,
+      "slots": 4,
+      "lat": 37.9429,
+      "lon": 23.6462,
+      "x_laea": -31099.13650173536,
+      "y_laea": -61779.21425400726,
+      "u": 0.4684637052359613,
+      "v": 0.5409109316322204,
+      "valid_from": -800,
+      "valid_to": -400,
+      "pleiades_uri": "",
+      "pleiades_match_distance_m": 431.6,
+      "elevation_m": 22.8,
+      "sampled_territory_numeric_id": 1
+    },
+    {
+      "id": "marathon",
+      "province_id": "attica",
+      "province_numeric_id": 1,
+      "name": "Марафон",
+      "name_en": "Marathon",
+      "country_name": "Афины",
+      "is_capital": false,
+      "kind": "city",
+      "is_coastal": true,
+      "slots": 3,
+      "lat": 38.1536,
+      "lon": 23.9631,
+      "x_laea": -3234.239515054114,
+      "y_laea": -38450.748598962615,
+      "u": 0.4967202970192257,
+      "v": 0.5172545394603931,
+      "valid_from": -800,
+      "valid_to": -400,
+      "pleiades_uri": "",
+      "pleiades_match_distance_m": 996.8,
+      "elevation_m": 40.1,
+      "sampled_territory_numeric_id": 1
+    },
+    {
+      "id": "sparta",
+      "province_id": "sparta",
+      "province_numeric_id": 2,
+      "name": "Спарта",
+      "name_en": "Sparta",
+      "country_name": "Спарта",
+      "is_capital": true,
+      "kind": "capital",
+      "is_coastal": false,
+      "slots": 6,
+      "lat": 37.0755,
+      "lon": 22.4303,
+      "x_laea": -139581.10454232057,
+      "y_laea": -156930.7134569412,
+      "u": 0.3584568141918958,
+      "v": 0.637399968423852,
+      "valid_from": -800,
+      "valid_to": -400,
+      "pleiades_uri": "",
+      "pleiades_match_distance_m": 858.3,
+      "elevation_m": 206.9,
+      "sampled_territory_numeric_id": 2
+    },
+    {
+      "id": "gytheion",
+      "province_id": "laconia",
+      "province_numeric_id": 3,
+      "name": "Гитий",
+      "name_en": "Gytheion",
+      "country_name": "Лакония",
+      "is_capital": true,
+      "kind": "capital",
+      "is_coastal": true,
+      "slots": 5,
+      "lat": 36.7611,
+      "lon": 22.5644,
+      "x_laea": -128187.26513566815,
+      "y_laea": -192009.33338286608,
+      "u": 0.37001081595661556,
+      "v": 0.6729716859163272,
+      "valid_from": -800,
+      "valid_to": -400,
+      "pleiades_uri": "",
+      "pleiades_match_distance_m": 338.7,
+      "elevation_m": 7.5,
+      "sampled_territory_numeric_id": 3
+    },
+    {
+      "id": "epidaurus_limera",
+      "province_id": "laconia",
+      "province_numeric_id": 3,
+      "name": "Эпидавр Лимера",
+      "name_en": "Epidaurus Limera",
+      "country_name": "Лакония",
+      "is_capital": false,
+      "kind": "city",
+      "is_coastal": true,
+      "slots": 3,
+      "lat": 36.698,
+      "lon": 23.025,
+      "x_laea": -87133.9718996329,
+      "y_laea": -199542.15425081772,
+      "u": 0.41164119230014784,
+      "v": 0.6806103950902352,
+      "valid_from": -800,
+      "valid_to": -400,
+      "pleiades_uri": "",
+      "pleiades_match_distance_m": 3697.3,
+      "elevation_m": 157.4,
+      "sampled_territory_numeric_id": 3
+    },
+    {
+      "id": "dodona",
+      "province_id": "epirus",
+      "province_numeric_id": 4,
+      "name": "Додона",
+      "name_en": "Dodona",
+      "country_name": "Эпир",
+      "is_capital": true,
+      "kind": "capital",
+      "is_coastal": false,
+      "slots": 5,
+      "lat": 39.5464,
+      "lon": 20.7878,
+      "x_laea": -276046.5600924136,
+      "y_laea": 120990.45133649274,
+      "u": 0.2200730738235287,
+      "v": 0.3555720863666884,
+      "valid_from": -800,
+      "valid_to": -400,
+      "pleiades_uri": "",
+      "pleiades_match_distance_m": 7.1,
+      "elevation_m": 628.4,
+      "sampled_territory_numeric_id": 4
+    },
+    {
+      "id": "ambracia",
+      "province_id": "epirus",
+      "province_numeric_id": 4,
+      "name": "Амбракия",
+      "name_en": "Ambracia",
+      "country_name": "Эпир",
+      "is_capital": false,
+      "kind": "city",
+      "is_coastal": true,
+      "slots": 4,
+      "lat": 39.158,
+      "lon": 20.988,
+      "x_laea": -260279.84400907374,
+      "y_laea": 77302.86733370757,
+      "u": 0.23606142146904519,
+      "v": 0.39987378350749664,
+      "valid_from": -800,
+      "valid_to": -400,
+      "pleiades_uri": "",
+      "pleiades_match_distance_m": 386.4,
+      "elevation_m": 87.0,
+      "sampled_territory_numeric_id": 4
+    },
+    {
+      "id": "pella",
+      "province_id": "macedonia",
+      "province_numeric_id": 5,
+      "name": "Пелла",
+      "name_en": "Pella",
+      "country_name": "Македония",
+      "is_capital": true,
+      "kind": "capital",
+      "is_coastal": false,
+      "slots": 6,
+      "lat": 40.76,
+      "lon": 22.5256,
+      "x_laea": -124519.74714363468,
+      "y_laea": 251906.2980229889,
+      "u": 0.37372988797788304,
+      "v": 0.22281596530337008,
+      "valid_from": -800,
+      "valid_to": -400,
+      "pleiades_uri": "",
+      "pleiades_match_distance_m": 883.5,
+      "elevation_m": 48.3,
+      "sampled_territory_numeric_id": 5
+    },
+    {
+      "id": "aegae",
+      "province_id": "macedonia",
+      "province_numeric_id": 5,
+      "name": "Эги",
+      "name_en": "Aegae",
+      "country_name": "Македония",
+      "is_capital": false,
+      "kind": "city",
+      "is_coastal": false,
+      "slots": 4,
+      "lat": 40.487,
+      "lon": 22.323,
+      "x_laea": -142198.5200601099,
+      "y_laea": 221895.6743354005,
+      "u": 0.3558026058577073,
+      "v": 0.25324844610911906,
+      "valid_from": -800,
+      "valid_to": -400,
+      "pleiades_uri": "",
+      "pleiades_match_distance_m": 773.0,
+      "elevation_m": 111.9,
+      "sampled_territory_numeric_id": 5
+    },
+    {
+      "id": "dion",
+      "province_id": "macedonia",
+      "province_numeric_id": 5,
+      "name": "Дион",
+      "name_en": "Dion",
+      "country_name": "Македония",
+      "is_capital": false,
+      "kind": "city",
+      "is_coastal": true,
+      "slots": 3,
+      "lat": 40.177,
+      "lon": 22.492,
+      "x_laea": -128450.52525498561,
+      "y_laea": 187231.9189225314,
+      "u": 0.3697438552092666,
+      "v": 0.28839946736875377,
+      "valid_from": -800,
+      "valid_to": -400,
+      "pleiades_uri": "",
+      "pleiades_match_distance_m": 83.2,
+      "elevation_m": 10.5,
+      "sampled_territory_numeric_id": 5
+    },
+    {
+      "id": "knossos",
+      "province_id": "crete",
+      "province_numeric_id": 6,
+      "name": "Кносс",
+      "name_en": "Knossos",
+      "country_name": "Крит",
+      "is_capital": true,
+      "kind": "capital",
+      "is_coastal": true,
+      "slots": 6,
+      "lat": 35.2981,
+      "lon": 25.1631,
+      "x_laea": 105821.85859467994,
+      "y_laea": -354643.9327933295,
+      "u": 0.6073093886363703,
+      "v": 0.8378924278653369,
+      "valid_from": -800,
+      "valid_to": -400,
+      "pleiades_uri": "",
+      "pleiades_match_distance_m": 28.1,
+      "elevation_m": 122.0,
+      "sampled_territory_numeric_id": 6
+    },
+    {
+      "id": "kydonia",
+      "province_id": "crete",
+      "province_numeric_id": 6,
+      "name": "Кидония",
+      "name_en": "Kydonia",
+      "country_name": "Крит",
+      "is_capital": false,
+      "kind": "city",
+      "is_coastal": true,
+      "slots": 4,
+      "lat": 35.516,
+      "lon": 24.019,
+      "x_laea": 1724.0032147537377,
+      "y_laea": -331129.7386481772,
+      "u": 0.501748237400469,
+      "v": 0.8140476964317495,
+      "valid_from": -800,
+      "valid_to": -400,
+      "pleiades_uri": "",
+      "pleiades_match_distance_m": 37.6,
+      "elevation_m": 13.1,
+      "sampled_territory_numeric_id": 6
+    },
+    {
+      "id": "phaistos",
+      "province_id": "crete",
+      "province_numeric_id": 6,
+      "name": "Фест",
+      "name_en": "Phaistos",
+      "country_name": "Крит",
+      "is_capital": false,
+      "kind": "city",
+      "is_coastal": true,
+      "slots": 3,
+      "lat": 35.051,
+      "lon": 24.813,
+      "x_laea": 74198.65631754092,
+      "y_laea": -382382.3293194948,
+      "u": 0.575241661343073,
+      "v": 0.8660207409804654,
+      "valid_from": -800,
+      "valid_to": -400,
+      "pleiades_uri": "",
+      "pleiades_match_distance_m": 132.9,
+      "elevation_m": 40.4,
+      "sampled_territory_numeric_id": 6
+    },
+    {
+      "id": "larissa",
+      "province_id": "thessaly",
+      "province_numeric_id": 7,
+      "name": "Лариса",
+      "name_en": "Larissa",
+      "country_name": "Фессалия",
+      "is_capital": true,
+      "kind": "capital",
+      "is_coastal": false,
+      "slots": 5,
+      "lat": 39.639,
+      "lon": 22.4191,
+      "x_laea": -135707.59598122432,
+      "y_laea": 127612.7436826545,
+      "u": 0.3623847723764243,
+      "v": 0.34885670494667564,
+      "valid_from": -800,
+      "valid_to": -400,
+      "pleiades_uri": "",
+      "pleiades_match_distance_m": 487.8,
+      "elevation_m": 83.9,
+      "sampled_territory_numeric_id": 7
+    },
+    {
+      "id": "pherae",
+      "province_id": "thessaly",
+      "province_numeric_id": 7,
+      "name": "Феры",
+      "name_en": "Pherae",
+      "country_name": "Фессалия",
+      "is_capital": false,
+      "kind": "city",
+      "is_coastal": true,
+      "slots": 4,
+      "lat": 39.383,
+      "lon": 22.749,
+      "x_laea": -107783.3117148127,
+      "y_laea": 98756.95599983806,
+      "u": 0.39070158624201906,
+      "v": 0.3781181163033233,
+      "valid_from": -800,
+      "valid_to": -400,
+      "pleiades_uri": "",
+      "pleiades_match_distance_m": 606.3,
+      "elevation_m": 103.2,
+      "sampled_territory_numeric_id": 7
+    },
+    {
+      "id": "trikka",
+      "province_id": "thessaly",
+      "province_numeric_id": 7,
+      "name": "Трикка",
+      "name_en": "Trikka",
+      "country_name": "Фессалия",
+      "is_capital": false,
+      "kind": "city",
+      "is_coastal": false,
+      "slots": 3,
+      "lat": 39.555,
+      "lon": 21.768,
+      "x_laea": -191816.04494892972,
+      "y_laea": 119449.06826200598,
+      "u": 0.30548761109029526,
+      "v": 0.3571351365490818,
+      "valid_from": -800,
+      "valid_to": -400,
+      "pleiades_uri": "",
+      "pleiades_match_distance_m": 324.1,
+      "elevation_m": 114.4,
+      "sampled_territory_numeric_id": 7
+    },
+    {
+      "id": "mycenae",
+      "province_id": "argolis",
+      "province_numeric_id": 8,
+      "name": "Микены",
+      "name_en": "Mycenae",
+      "country_name": "Микены (Аргос)",
+      "is_capital": true,
+      "kind": "capital",
+      "is_coastal": false,
+      "slots": 5,
+      "lat": 37.7308,
+      "lon": 22.7564,
+      "x_laea": -109622.79324165311,
+      "y_laea": -84645.70452040786,
+      "u": 0.388836247259369,
+      "v": 0.5640988544615244,
+      "valid_from": -800,
+      "valid_to": -400,
+      "pleiades_uri": "",
+      "pleiades_match_distance_m": 427.0,
+      "elevation_m": 233.7,
+      "sampled_territory_numeric_id": 8
+    },
+    {
+      "id": "argos",
+      "province_id": "argolis",
+      "province_numeric_id": 8,
+      "name": "Аргос",
+      "name_en": "Argos",
+      "country_name": "Микены (Аргос)",
+      "is_capital": false,
+      "kind": "city",
+      "is_coastal": false,
+      "slots": 4,
+      "lat": 37.6333,
+      "lon": 22.7286,
+      "x_laea": -112220.40015876062,
+      "y_laea": -95433.36950480595,
+      "u": 0.3862021259738974,
+      "v": 0.5750381608549573,
+      "valid_from": -800,
+      "valid_to": -400,
+      "pleiades_uri": "",
+      "pleiades_match_distance_m": 768.9,
+      "elevation_m": 15.4,
+      "sampled_territory_numeric_id": 8
+    },
+    {
+      "id": "epidaurus",
+      "province_id": "argolis",
+      "province_numeric_id": 8,
+      "name": "Эпидавр",
+      "name_en": "Epidaurus",
+      "country_name": "Микены (Аргос)",
+      "is_capital": false,
+      "kind": "city",
+      "is_coastal": true,
+      "slots": 3,
+      "lat": 37.596,
+      "lon": 23.079,
+      "x_laea": -81334.72293106403,
+      "y_laea": -99938.20155749585,
+      "u": 0.4175219608826655,
+      "v": 0.5796063169987201,
+      "valid_from": -800,
+      "valid_to": -400,
+      "pleiades_uri": "",
+      "pleiades_match_distance_m": 490.1,
+      "elevation_m": 371.7,
+      "sampled_territory_numeric_id": 8
+    },
+    {
+      "id": "corinth",
+      "province_id": "corinthia",
+      "province_numeric_id": 9,
+      "name": "Коринф",
+      "name_en": "Corinth",
+      "country_name": "Коринф",
+      "is_capital": true,
+      "kind": "capital",
+      "is_coastal": true,
+      "slots": 6,
+      "lat": 37.9061,
+      "lon": 22.8789,
+      "x_laea": -98591.239617175,
+      "y_laea": -65327.1209446423,
+      "u": 0.40002287061746217,
+      "v": 0.54450871098487,
+      "valid_from": -800,
+      "valid_to": -400,
+      "pleiades_uri": "",
+      "pleiades_match_distance_m": 26.9,
+      "elevation_m": 88.4,
+      "sampled_territory_numeric_id": 9
+    },
+    {
+      "id": "sikyon",
+      "province_id": "corinthia",
+      "province_numeric_id": 9,
+      "name": "Сикион",
+      "name_en": "Sikyon",
+      "country_name": "Коринф",
+      "is_capital": false,
+      "kind": "city",
+      "is_coastal": true,
+      "slots": 4,
+      "lat": 37.983,
+      "lon": 22.711,
+      "x_laea": -113237.09498028857,
+      "y_laea": -56600.16968987603,
+      "u": 0.3851711395484386,
+      "v": 0.535659085621595,
+      "valid_from": -800,
+      "valid_to": -400,
+      "pleiades_uri": "",
+      "pleiades_match_distance_m": 138.8,
+      "elevation_m": 174.2,
+      "sampled_territory_numeric_id": 9
+    },
+    {
+      "id": "patrai",
+      "province_id": "corinthia",
+      "province_numeric_id": 9,
+      "name": "Патры",
+      "name_en": "Patrai",
+      "country_name": "Коринф",
+      "is_capital": false,
+      "kind": "city",
+      "is_coastal": true,
+      "slots": 3,
+      "lat": 38.2466,
+      "lon": 21.7346,
+      "x_laea": -198279.2751420151,
+      "y_laea": -25701.288355527122,
+      "u": 0.2989335277482834,
+      "v": 0.5043258609970236,
+      "valid_from": -800,
+      "valid_to": -400,
+      "pleiades_uri": "",
+      "pleiades_match_distance_m": 504.7,
+      "elevation_m": 28.0,
+      "sampled_territory_numeric_id": 9
+    },
+    {
+      "id": "thebes",
+      "province_id": "boeotia",
+      "province_numeric_id": 10,
+      "name": "Фивы",
+      "name_en": "Thebes",
+      "country_name": "Фивы",
+      "is_capital": true,
+      "kind": "capital",
+      "is_coastal": false,
+      "slots": 6,
+      "lat": 38.3206,
+      "lon": 23.3189,
+      "x_laea": -59560.429060466005,
+      "y_laea": -19694.932872779547,
+      "u": 0.43960233439218926,
+      "v": 0.49823507461937105,
+      "valid_from": -800,
+      "valid_to": -400,
+      "pleiades_uri": "",
+      "pleiades_match_distance_m": 17.3,
+      "elevation_m": 196.2,
+      "sampled_territory_numeric_id": 10
+    },
+    {
+      "id": "orchomenos",
+      "province_id": "boeotia",
+      "province_numeric_id": 10,
+      "name": "Орхомен",
+      "name_en": "Orchomenos",
+      "country_name": "Фивы",
+      "is_capital": false,
+      "kind": "city",
+      "is_coastal": false,
+      "slots": 4,
+      "lat": 38.493,
+      "lon": 22.976,
+      "x_laea": -89332.42188516671,
+      "y_laea": -282.1483925373454,
+      "u": 0.40941183886572297,
+      "v": 0.478549406063091,
+      "valid_from": -800,
+      "valid_to": -400,
+      "pleiades_uri": "",
+      "pleiades_match_distance_m": 118.6,
+      "elevation_m": 105.3,
+      "sampled_territory_numeric_id": 10
+    },
+    {
+      "id": "messene",
+      "province_id": "messenia",
+      "province_numeric_id": 11,
+      "name": "Мессена",
+      "name_en": "Messene",
+      "country_name": "Мессения",
+      "is_capital": true,
+      "kind": "capital",
+      "is_coastal": false,
+      "slots": 5,
+      "lat": 37.1753,
+      "lon": 21.9203,
+      "x_laea": -184677.90396224085,
+      "y_laea": -144968.59121739652,
+      "u": 0.31272609239703264,
+      "v": 0.6252696955164776,
+      "valid_from": -800,
+      "valid_to": -400,
+      "pleiades_uri": "",
+      "pleiades_match_distance_m": 18.6,
+      "elevation_m": 295.1,
+      "sampled_territory_numeric_id": 11
+    },
+    {
+      "id": "pylos",
+      "province_id": "messenia",
+      "province_numeric_id": 11,
+      "name": "Пилос",
+      "name_en": "Pylos",
+      "country_name": "Мессения",
+      "is_capital": false,
+      "kind": "city",
+      "is_coastal": true,
+      "slots": 4,
+      "lat": 36.913,
+      "lon": 21.696,
+      "x_laea": -205300.53330260798,
+      "y_laea": -173602.61722646563,
+      "u": 0.291813572280886,
+      "v": 0.6543062279119273,
+      "valid_from": -800,
+      "valid_to": -400,
+      "pleiades_uri": "",
+      "pleiades_match_distance_m": 5396.6,
+      "elevation_m": 72.7,
+      "sampled_territory_numeric_id": 11
+    },
+    {
+      "id": "miletus",
+      "province_id": "ionia",
+      "province_numeric_id": 12,
+      "name": "Милет",
+      "name_en": "Miletus",
+      "country_name": "Милет",
+      "is_capital": true,
+      "kind": "capital",
+      "is_coastal": true,
+      "slots": 6,
+      "lat": 37.5303,
+      "lon": 27.2783,
+      "x_laea": 289688.72909581877,
+      "y_laea": -102521.38341133138,
+      "u": 0.7937608621408416,
+      "v": 0.5822258104488719,
+      "valid_from": -800,
+      "valid_to": -400,
+      "pleiades_uri": "",
+      "pleiades_match_distance_m": 48.5,
+      "elevation_m": 3.7,
+      "sampled_territory_numeric_id": 12
+    },
+    {
+      "id": "ephesus",
+      "province_id": "ionia",
+      "province_numeric_id": 12,
+      "name": "Эфес",
+      "name_en": "Ephesus",
+      "country_name": "Милет",
+      "is_capital": false,
+      "kind": "city",
+      "is_coastal": true,
+      "slots": 4,
+      "lat": 37.9411,
+      "lon": 27.3419,
+      "x_laea": 293673.0840101296,
+      "y_laea": -56743.547283892025,
+      "u": 0.7978012248375758,
+      "v": 0.5358044786638486,
+      "valid_from": -800,
+      "valid_to": -400,
+      "pleiades_uri": "",
+      "pleiades_match_distance_m": 112.9,
+      "elevation_m": 80.3,
+      "sampled_territory_numeric_id": 12
+    },
+    {
+      "id": "smyrna",
+      "province_id": "ionia",
+      "province_numeric_id": 12,
+      "name": "Смирна",
+      "name_en": "Smyrna",
+      "country_name": "Милет",
+      "is_capital": false,
+      "kind": "city",
+      "is_coastal": true,
+      "slots": 4,
+      "lat": 38.458,
+      "lon": 27.143,
+      "x_laea": 274257.38547228964,
+      "y_laea": 1.335240118481393,
+      "u": 0.7781126012610056,
+      "v": 0.478261937521972,
+      "valid_from": -800,
+      "valid_to": -400,
+      "pleiades_uri": "",
+      "pleiades_match_distance_m": 2486.7,
+      "elevation_m": 1.0,
+      "sampled_territory_numeric_id": 12
+    },
+    {
+      "id": "halicarnassus",
+      "province_id": "ionia",
+      "province_numeric_id": 12,
+      "name": "Галикарнас",
+      "name_en": "Halicarnassus",
+      "country_name": "Милет",
+      "is_capital": false,
+      "kind": "city",
+      "is_coastal": true,
+      "slots": 3,
+      "lat": 37.0379,
+      "lon": 27.4241,
+      "x_laea": 304553.7734694808,
+      "y_laea": -156681.37878721702,
+      "u": 0.8088348633441278,
+      "v": 0.6371471288751116,
+      "valid_from": -800,
+      "valid_to": -400,
+      "pleiades_uri": "",
+      "pleiades_match_distance_m": 327.2,
+      "elevation_m": 4.9,
+      "sampled_territory_numeric_id": 12
+    },
+    {
+      "id": "rhodes_city",
+      "province_id": "rhodes",
+      "province_numeric_id": 13,
+      "name": "Родос",
+      "name_en": "Rhodes",
+      "country_name": "Родос",
+      "is_capital": true,
+      "kind": "capital",
+      "is_coastal": true,
+      "slots": 5,
+      "lat": 36.4412,
+      "lon": 28.2225,
+      "x_laea": 378450.21219129936,
+      "y_laea": -219939.92250790133,
+      "u": 0.8837700588410817,
+      "v": 0.7012948932674771,
+      "valid_from": -800,
+      "valid_to": -400,
+      "pleiades_uri": "",
+      "pleiades_match_distance_m": 505.1,
+      "elevation_m": 22.5,
+      "sampled_territory_numeric_id": 13
+    },
+    {
+      "id": "lindos",
+      "province_id": "rhodes",
+      "province_numeric_id": 13,
+      "name": "Линдос",
+      "name_en": "Lindos",
+      "country_name": "Родос",
+      "is_capital": false,
+      "kind": "city",
+      "is_coastal": true,
+      "slots": 3,
+      "lat": 36.091,
+      "lon": 28.087,
+      "x_laea": 367976.07828140387,
+      "y_laea": -259313.15464355514,
+      "u": 0.8731486908052828,
+      "v": 0.7412215920159653,
+      "valid_from": -800,
+      "valid_to": -400,
+      "pleiades_uri": "",
+      "pleiades_match_distance_m": 121.6,
+      "elevation_m": 26.0,
+      "sampled_territory_numeric_id": 13
+    },
+    {
+      "id": "delphi",
+      "province_id": "phocis",
+      "province_numeric_id": 14,
+      "name": "Дельфы",
+      "name_en": "Delphi",
+      "country_name": "Дельфы",
+      "is_capital": true,
+      "kind": "capital",
+      "is_coastal": false,
+      "slots": 6,
+      "lat": 38.4824,
+      "lon": 22.501,
+      "x_laea": -130785.6456606731,
+      "y_laea": -893.101949680254,
+      "u": 0.36737591018869753,
+      "v": 0.47916894774921215,
+      "valid_from": -800,
+      "valid_to": -400,
+      "pleiades_uri": "",
+      "pleiades_match_distance_m": 19.2,
+      "elevation_m": 577.2,
+      "sampled_territory_numeric_id": 14
+    },
+    {
+      "id": "olynthus",
+      "province_id": "chalcidice_thrace",
+      "province_numeric_id": 15,
+      "name": "Олинф",
+      "name_en": "Olynthus",
+      "country_name": "Олинф",
+      "is_capital": true,
+      "kind": "capital",
+      "is_coastal": true,
+      "slots": 5,
+      "lat": 40.2967,
+      "lon": 23.3547,
+      "x_laea": -54873.397864630635,
+      "y_laea": 199657.11563701893,
+      "u": 0.4443552508389807,
+      "v": 0.2757996105827823,
+      "valid_from": -800,
+      "valid_to": -400,
+      "pleiades_uri": "",
+      "pleiades_match_distance_m": 166.1,
+      "elevation_m": 38.5,
+      "sampled_territory_numeric_id": 15
+    },
+    {
+      "id": "amphipolis",
+      "province_id": "chalcidice_thrace",
+      "province_numeric_id": 15,
+      "name": "Амфиполь",
+      "name_en": "Amphipolis",
+      "country_name": "Олинф",
+      "is_capital": false,
+      "kind": "city",
+      "is_coastal": true,
+      "slots": 4,
+      "lat": 40.823,
+      "lon": 23.848,
+      "x_laea": -12825.891487810068,
+      "y_laea": 257905.7479736182,
+      "u": 0.48699381590390517,
+      "v": 0.21673218152839013,
+      "valid_from": -800,
+      "valid_to": -400,
+      "pleiades_uri": "",
+      "pleiades_match_distance_m": 625.2,
+      "elevation_m": 103.1,
+      "sampled_territory_numeric_id": 15
+    },
+    {
+      "id": "abdera",
+      "province_id": "chalcidice_thrace",
+      "province_numeric_id": 15,
+      "name": "Абдера",
+      "name_en": "Abdera",
+      "country_name": "Олинф",
+      "is_capital": false,
+      "kind": "city",
+      "is_coastal": true,
+      "slots": 3,
+      "lat": 40.955,
+      "lon": 24.968,
+      "x_laea": 81518.58512294486,
+      "y_laea": 272982.740923291,
+      "u": 0.5826644858464517,
+      "v": 0.20144325240363187,
+      "valid_from": -800,
+      "valid_to": -400,
+      "pleiades_uri": "",
+      "pleiades_match_distance_m": 2518.5,
+      "elevation_m": 1.0,
+      "sampled_territory_numeric_id": 15
+    }
+  ],
+  "capitals": [
+    {
+      "id": "athens",
+      "province_id": "attica",
+      "province_numeric_id": 1,
+      "name": "Афины",
+      "name_en": "Athens",
+      "country_name": "Афины",
+      "is_capital": true,
+      "kind": "capital",
+      "is_coastal": false,
+      "slots": 6,
+      "lat": 37.9715,
+      "lon": 23.7257,
+      "x_laea": -24101.730017220456,
+      "y_laea": -58628.42272411434,
+      "u": 0.4755594737460337,
+      "v": 0.5377158496587646,
+      "valid_from": -800,
+      "valid_to": -400,
+      "pleiades_uri": "",
+      "pleiades_match_distance_m": 71.4,
+      "elevation_m": 93.2,
+      "sampled_territory_numeric_id": 1
+    },
+    {
+      "id": "sparta",
+      "province_id": "sparta",
+      "province_numeric_id": 2,
+      "name": "Спарта",
+      "name_en": "Sparta",
+      "country_name": "Спарта",
+      "is_capital": true,
+      "kind": "capital",
+      "is_coastal": false,
+      "slots": 6,
+      "lat": 37.0755,
+      "lon": 22.4303,
+      "x_laea": -139581.10454232057,
+      "y_laea": -156930.7134569412,
+      "u": 0.3584568141918958,
+      "v": 0.637399968423852,
+      "valid_from": -800,
+      "valid_to": -400,
+      "pleiades_uri": "",
+      "pleiades_match_distance_m": 858.3,
+      "elevation_m": 206.9,
+      "sampled_territory_numeric_id": 2
+    },
+    {
+      "id": "gytheion",
+      "province_id": "laconia",
+      "province_numeric_id": 3,
+      "name": "Гитий",
+      "name_en": "Gytheion",
+      "country_name": "Лакония",
+      "is_capital": true,
+      "kind": "capital",
+      "is_coastal": true,
+      "slots": 5,
+      "lat": 36.7611,
+      "lon": 22.5644,
+      "x_laea": -128187.26513566815,
+      "y_laea": -192009.33338286608,
+      "u": 0.37001081595661556,
+      "v": 0.6729716859163272,
+      "valid_from": -800,
+      "valid_to": -400,
+      "pleiades_uri": "",
+      "pleiades_match_distance_m": 338.7,
+      "elevation_m": 7.5,
+      "sampled_territory_numeric_id": 3
+    },
+    {
+      "id": "dodona",
+      "province_id": "epirus",
+      "province_numeric_id": 4,
+      "name": "Додона",
+      "name_en": "Dodona",
+      "country_name": "Эпир",
+      "is_capital": true,
+      "kind": "capital",
+      "is_coastal": false,
+      "slots": 5,
+      "lat": 39.5464,
+      "lon": 20.7878,
+      "x_laea": -276046.5600924136,
+      "y_laea": 120990.45133649274,
+      "u": 0.2200730738235287,
+      "v": 0.3555720863666884,
+      "valid_from": -800,
+      "valid_to": -400,
+      "pleiades_uri": "",
+      "pleiades_match_distance_m": 7.1,
+      "elevation_m": 628.4,
+      "sampled_territory_numeric_id": 4
+    },
+    {
+      "id": "pella",
+      "province_id": "macedonia",
+      "province_numeric_id": 5,
+      "name": "Пелла",
+      "name_en": "Pella",
+      "country_name": "Македония",
+      "is_capital": true,
+      "kind": "capital",
+      "is_coastal": false,
+      "slots": 6,
+      "lat": 40.76,
+      "lon": 22.5256,
+      "x_laea": -124519.74714363468,
+      "y_laea": 251906.2980229889,
+      "u": 0.37372988797788304,
+      "v": 0.22281596530337008,
+      "valid_from": -800,
+      "valid_to": -400,
+      "pleiades_uri": "",
+      "pleiades_match_distance_m": 883.5,
+      "elevation_m": 48.3,
+      "sampled_territory_numeric_id": 5
+    },
+    {
+      "id": "knossos",
+      "province_id": "crete",
+      "province_numeric_id": 6,
+      "name": "Кносс",
+      "name_en": "Knossos",
+      "country_name": "Крит",
+      "is_capital": true,
+      "kind": "capital",
+      "is_coastal": true,
+      "slots": 6,
+      "lat": 35.2981,
+      "lon": 25.1631,
+      "x_laea": 105821.85859467994,
+      "y_laea": -354643.9327933295,
+      "u": 0.6073093886363703,
+      "v": 0.8378924278653369,
+      "valid_from": -800,
+      "valid_to": -400,
+      "pleiades_uri": "",
+      "pleiades_match_distance_m": 28.1,
+      "elevation_m": 122.0,
+      "sampled_territory_numeric_id": 6
+    },
+    {
+      "id": "larissa",
+      "province_id": "thessaly",
+      "province_numeric_id": 7,
+      "name": "Лариса",
+      "name_en": "Larissa",
+      "country_name": "Фессалия",
+      "is_capital": true,
+      "kind": "capital",
+      "is_coastal": false,
+      "slots": 5,
+      "lat": 39.639,
+      "lon": 22.4191,
+      "x_laea": -135707.59598122432,
+      "y_laea": 127612.7436826545,
+      "u": 0.3623847723764243,
+      "v": 0.34885670494667564,
+      "valid_from": -800,
+      "valid_to": -400,
+      "pleiades_uri": "",
+      "pleiades_match_distance_m": 487.8,
+      "elevation_m": 83.9,
+      "sampled_territory_numeric_id": 7
+    },
+    {
+      "id": "mycenae",
+      "province_id": "argolis",
+      "province_numeric_id": 8,
+      "name": "Микены",
+      "name_en": "Mycenae",
+      "country_name": "Микены (Аргос)",
+      "is_capital": true,
+      "kind": "capital",
+      "is_coastal": false,
+      "slots": 5,
+      "lat": 37.7308,
+      "lon": 22.7564,
+      "x_laea": -109622.79324165311,
+      "y_laea": -84645.70452040786,
+      "u": 0.388836247259369,
+      "v": 0.5640988544615244,
+      "valid_from": -800,
+      "valid_to": -400,
+      "pleiades_uri": "",
+      "pleiades_match_distance_m": 427.0,
+      "elevation_m": 233.7,
+      "sampled_territory_numeric_id": 8
+    },
+    {
+      "id": "corinth",
+      "province_id": "corinthia",
+      "province_numeric_id": 9,
+      "name": "Коринф",
+      "name_en": "Corinth",
+      "country_name": "Коринф",
+      "is_capital": true,
+      "kind": "capital",
+      "is_coastal": true,
+      "slots": 6,
+      "lat": 37.9061,
+      "lon": 22.8789,
+      "x_laea": -98591.239617175,
+      "y_laea": -65327.1209446423,
+      "u": 0.40002287061746217,
+      "v": 0.54450871098487,
+      "valid_from": -800,
+      "valid_to": -400,
+      "pleiades_uri": "",
+      "pleiades_match_distance_m": 26.9,
+      "elevation_m": 88.4,
+      "sampled_territory_numeric_id": 9
+    },
+    {
+      "id": "thebes",
+      "province_id": "boeotia",
+      "province_numeric_id": 10,
+      "name": "Фивы",
+      "name_en": "Thebes",
+      "country_name": "Фивы",
+      "is_capital": true,
+      "kind": "capital",
+      "is_coastal": false,
+      "slots": 6,
+      "lat": 38.3206,
+      "lon": 23.3189,
+      "x_laea": -59560.429060466005,
+      "y_laea": -19694.932872779547,
+      "u": 0.43960233439218926,
+      "v": 0.49823507461937105,
+      "valid_from": -800,
+      "valid_to": -400,
+      "pleiades_uri": "",
+      "pleiades_match_distance_m": 17.3,
+      "elevation_m": 196.2,
+      "sampled_territory_numeric_id": 10
+    },
+    {
+      "id": "messene",
+      "province_id": "messenia",
+      "province_numeric_id": 11,
+      "name": "Мессена",
+      "name_en": "Messene",
+      "country_name": "Мессения",
+      "is_capital": true,
+      "kind": "capital",
+      "is_coastal": false,
+      "slots": 5,
+      "lat": 37.1753,
+      "lon": 21.9203,
+      "x_laea": -184677.90396224085,
+      "y_laea": -144968.59121739652,
+      "u": 0.31272609239703264,
+      "v": 0.6252696955164776,
+      "valid_from": -800,
+      "valid_to": -400,
+      "pleiades_uri": "",
+      "pleiades_match_distance_m": 18.6,
+      "elevation_m": 295.1,
+      "sampled_territory_numeric_id": 11
+    },
+    {
+      "id": "miletus",
+      "province_id": "ionia",
+      "province_numeric_id": 12,
+      "name": "Милет",
+      "name_en": "Miletus",
+      "country_name": "Милет",
+      "is_capital": true,
+      "kind": "capital",
+      "is_coastal": true,
+      "slots": 6,
+      "lat": 37.5303,
+      "lon": 27.2783,
+      "x_laea": 289688.72909581877,
+      "y_laea": -102521.38341133138,
+      "u": 0.7937608621408416,
+      "v": 0.5822258104488719,
+      "valid_from": -800,
+      "valid_to": -400,
+      "pleiades_uri": "",
+      "pleiades_match_distance_m": 48.5,
+      "elevation_m": 3.7,
+      "sampled_territory_numeric_id": 12
+    },
+    {
+      "id": "rhodes_city",
+      "province_id": "rhodes",
+      "province_numeric_id": 13,
+      "name": "Родос",
+      "name_en": "Rhodes",
+      "country_name": "Родос",
+      "is_capital": true,
+      "kind": "capital",
+      "is_coastal": true,
+      "slots": 5,
+      "lat": 36.4412,
+      "lon": 28.2225,
+      "x_laea": 378450.21219129936,
+      "y_laea": -219939.92250790133,
+      "u": 0.8837700588410817,
+      "v": 0.7012948932674771,
+      "valid_from": -800,
+      "valid_to": -400,
+      "pleiades_uri": "",
+      "pleiades_match_distance_m": 505.1,
+      "elevation_m": 22.5,
+      "sampled_territory_numeric_id": 13
+    },
+    {
+      "id": "delphi",
+      "province_id": "phocis",
+      "province_numeric_id": 14,
+      "name": "Дельфы",
+      "name_en": "Delphi",
+      "country_name": "Дельфы",
+      "is_capital": true,
+      "kind": "capital",
+      "is_coastal": false,
+      "slots": 6,
+      "lat": 38.4824,
+      "lon": 22.501,
+      "x_laea": -130785.6456606731,
+      "y_laea": -893.101949680254,
+      "u": 0.36737591018869753,
+      "v": 0.47916894774921215,
+      "valid_from": -800,
+      "valid_to": -400,
+      "pleiades_uri": "",
+      "pleiades_match_distance_m": 19.2,
+      "elevation_m": 577.2,
+      "sampled_territory_numeric_id": 14
+    },
+    {
+      "id": "olynthus",
+      "province_id": "chalcidice_thrace",
+      "province_numeric_id": 15,
+      "name": "Олинф",
+      "name_en": "Olynthus",
+      "country_name": "Олинф",
+      "is_capital": true,
+      "kind": "capital",
+      "is_coastal": true,
+      "slots": 5,
+      "lat": 40.2967,
+      "lon": 23.3547,
+      "x_laea": -54873.397864630635,
+      "y_laea": 199657.11563701893,
+      "u": 0.4443552508389807,
+      "v": 0.2757996105827823,
+      "valid_from": -800,
+      "valid_to": -400,
+      "pleiades_uri": "",
+      "pleiades_match_distance_m": 166.1,
+      "elevation_m": 38.5,
+      "sampled_territory_numeric_id": 15
+    }
+  ],
+  "historical_sites_count": 2369,
+  "historical_sites_sample": [
+    {
+      "pleiades_id": "41729867",
+      "title": "Monastiraki Katalimata",
+      "feature_types": [
+        "settlement",
+        "archaeological-site"
+      ],
+      "lat": 35.0855943,
+      "lon": 25.8352682,
+      "x_laea": 167412.25109358333,
+      "y_laea": -377234.8745444396,
+      "u": 0.669765552728575,
+      "v": 0.8608009288142453,
+      "min_date": -2000,
+      "max_date": 2099,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "786277755",
+      "title": "Temple of Enodia",
+      "feature_types": [
+        "sanctuary",
+        "temple-2"
+      ],
+      "lat": 39.3893036365,
+      "lon": 22.7423685961,
+      "x_laea": -108344.91965721133,
+      "y_laea": 99464.5226833448,
+      "u": 0.3901320838183,
+      "v": 0.3774006034072648,
+      "min_date": -550,
+      "max_date": 2099,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "593460161",
+      "title": "West House at Vasiliki",
+      "feature_types": [
+        "settlement",
+        "architecturalcomplex",
+        "hill"
+      ],
+      "lat": 35.081929,
+      "lon": 25.81099,
+      "x_laea": 165205.52652198196,
+      "y_laea": -377684.186618497,
+      "u": 0.667527808392838,
+      "v": 0.8612565568349052,
+      "min_date": -3100,
+      "max_date": 2100,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "593460163",
+      "title": "Portara on Naxos",
+      "feature_types": [
+        "archaeological-site",
+        "temple-2"
+      ],
+      "lat": 37.110195,
+      "lon": 25.372281,
+      "x_laea": 121972.09451435925,
+      "y_laea": -153357.94899636816,
+      "u": 0.6236866472282078,
+      "v": 0.6337769818774306,
+      "min_date": -550,
+      "max_date": 2100,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "645204824",
+      "title": "Mitrou",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 38.6366677,
+      "lon": 23.1245074,
+      "x_laea": -76225.76550103805,
+      "y_laea": 15532.407250104357,
+      "u": 0.4227027345495239,
+      "v": 0.4625125463811249,
+      "min_date": -2000,
+      "max_date": 2099,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "471781651",
+      "title": "Dispilio",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 40.4856227,
+      "lon": 21.290224,
+      "x_laea": -229746.57518805814,
+      "y_laea": 223844.01589449012,
+      "u": 0.26702389419221706,
+      "v": 0.2512727168567957,
+      "min_date": -10000,
+      "max_date": 2100,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "335229932",
+      "title": "Northern sanctuary at Kythnos",
+      "feature_types": [
+        "sanctuary"
+      ],
+      "lat": 37.40856605,
+      "lon": 24.3948526,
+      "x_laea": 34958.25888627219,
+      "y_laea": -121069.58303588408,
+      "u": 0.5354496645465876,
+      "v": 0.6010347407440744,
+      "min_date": -750,
+      "max_date": 300,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "335229933",
+      "title": "Methone (Macedonian)",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 40.4745461432,
+      "lon": 22.5738549558,
+      "x_laea": -120952.40956981,
+      "y_laea": 220152.08234246203,
+      "u": 0.37734737135221047,
+      "v": 0.2550165476457793,
+      "min_date": -330,
+      "max_date": 300,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "28110048",
+      "title": "Philippaioi",
+      "feature_types": [
+        "fortified-settlement",
+        "archaeological-site"
+      ],
+      "lat": 40.0734875828,
+      "lon": 21.1426162377,
+      "x_laea": -243716.02662286916,
+      "y_laea": 178483.00819094217,
+      "u": 0.2528580752115023,
+      "v": 0.2972713608915937,
+      "min_date": -330,
+      "max_date": 2099,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "837997920",
+      "title": "Windmill Hill (Athens)",
+      "feature_types": [
+        "sanctuary"
+      ],
+      "lat": 37.9672,
+      "lon": 23.73592,
+      "x_laea": -23205.095314653638,
+      "y_laea": -59108.31161307204,
+      "u": 0.47646871237631644,
+      "v": 0.5382024843103509,
+      "min_date": -550,
+      "max_date": 300,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "164618020",
+      "title": "Untitled",
+      "feature_types": [
+        "fort"
+      ],
+      "lat": 38.209532,
+      "lon": 23.835769,
+      "x_laea": -14383.629939816496,
+      "y_laea": -32230.172664486723,
+      "u": 0.48541418043765966,
+      "v": 0.510946521349962,
+      "min_date": -550,
+      "max_date": -30,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "280341406",
+      "title": "Phylakopi",
+      "feature_types": [
+        "settlement",
+        "archaeological-site"
+      ],
+      "lat": 36.7552419,
+      "lon": 24.5050292,
+      "x_laea": 45100.594228705995,
+      "y_laea": -193523.45099800298,
+      "u": 0.5457345699469954,
+      "v": 0.6745070873708247,
+      "min_date": -10000,
+      "max_date": -1000,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "598359947",
+      "title": "Platyskinos (settlement)",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 35.159856,
+      "lon": 26.073008,
+      "x_laea": 188919.2338135565,
+      "y_laea": -368550.2166905975,
+      "u": 0.6915748575143947,
+      "v": 0.8519941913671042,
+      "min_date": -1600,
+      "max_date": -1080,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "96151228",
+      "title": "Gremoulias ancient sanctuary",
+      "feature_types": [
+        "sanctuary",
+        "archaeological-site"
+      ],
+      "lat": 38.0236657527,
+      "lon": 22.1565945282,
+      "x_laea": -161843.758622241,
+      "y_laea": -51263.89024929412,
+      "u": 0.33588121562969714,
+      "v": 0.5302477944954868,
+      "min_date": -750,
+      "max_date": 2099,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "652237615",
+      "title": "Demeter Temple (Aegae - Yuntdağı)",
+      "feature_types": [
+        "archaeological-site",
+        "temple-2"
+      ],
+      "lat": 38.831064,
+      "lon": 27.186302,
+      "x_laea": 276598.7531032357,
+      "y_laea": 41528.96489905597,
+      "u": 0.7804868813236168,
+      "v": 0.4361505570435137,
+      "min_date": -330,
+      "max_date": -30,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "673950517",
+      "title": "Asea Vigla",
+      "feature_types": [
+        "temple-2"
+      ],
+      "lat": 37.4338624,
+      "lon": 22.3248715,
+      "x_laea": -148246.69815090258,
+      "y_laea": -117000.63047364616,
+      "u": 0.3496694089747007,
+      "v": 0.5969085912165315,
+      "min_date": -600,
+      "max_date": 2099,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "459238841",
+      "title": "Temple of \"Artemis Epikrateia\"",
+      "feature_types": [
+        "temple-2"
+      ],
+      "lat": 38.6623893884,
+      "lon": 20.9968767532,
+      "x_laea": -261317.94798891255,
+      "y_laea": 22276.879551694816,
+      "u": 0.23500872493832023,
+      "v": 0.45567326753108406,
+      "min_date": -550,
+      "max_date": 1999,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "934825975",
+      "title": "Ulucak Höyük",
+      "feature_types": [
+        "settlement",
+        "tell",
+        "settlement-modern",
+        "archaeological-site"
+      ],
+      "lat": 38.4666781735,
+      "lon": 27.3524829797,
+      "x_laea": 292490.907543532,
+      "y_laea": 1606.6397470084191,
+      "u": 0.7966024306037983,
+      "v": 0.4766340673683266,
+      "min_date": -10000,
+      "max_date": 2100,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "218039420",
+      "title": "Aliphera sanctuary",
+      "feature_types": [
+        "sanctuary"
+      ],
+      "lat": 37.5289154772,
+      "lon": 21.8669147424,
+      "x_laea": -188526.33334625047,
+      "y_laea": -105622.67380867929,
+      "u": 0.30882356592572874,
+      "v": 0.5853706954560228,
+      "min_date": -550,
+      "max_date": 300,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "584889481",
+      "title": "Temple of Hera, Olympia",
+      "feature_types": [
+        "temple-2"
+      ],
+      "lat": 37.638869125,
+      "lon": 21.6297937,
+      "x_laea": -209168.4321214606,
+      "y_laea": -92913.65436105838,
+      "u": 0.28789130269433316,
+      "v": 0.5724830262617444,
+      "min_date": -750,
+      "max_date": 2100,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "550780",
+      "title": "*Odon",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 38.723103,
+      "lon": 28.507199,
+      "x_laea": 391743.54121259245,
+      "y_laea": 34335.312039179946,
+      "u": 0.8972502512055048,
+      "v": 0.443445330549735,
+      "min_date": -330,
+      "max_date": 300,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "550784",
+      "title": "Olympos",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 38.843543,
+      "lon": 27.226714,
+      "x_laea": 280056.1037759272,
+      "y_laea": 43035.72176919188,
+      "u": 0.7839928317190743,
+      "v": 0.4346226198034654,
+      "min_date": -330,
+      "max_date": -30,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "550787",
+      "title": "Ophryneion",
+      "feature_types": [
+        "settlement",
+        "settlement-modern"
+      ],
+      "lat": 40.0247058,
+      "lon": 26.3378207,
+      "x_laea": 199556.61434502865,
+      "y_laea": 171811.6762065984,
+      "u": 0.7023617669174591,
+      "v": 0.30403647129635636,
+      "min_date": -330,
+      "max_date": 2100,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "550788",
+      "title": "Ordymnos (mountain)",
+      "feature_types": [
+        "mountain",
+        "label"
+      ],
+      "lat": 39.2136633785,
+      "lon": 25.9873943068,
+      "x_laea": 171628.78427167932,
+      "y_laea": 81077.48522717402,
+      "u": 0.6740413574017807,
+      "v": 0.39604610608940083,
+      "min_date": null,
+      "max_date": null,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "550790",
+      "title": "*Oroanna",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 38.197854,
+      "lon": 27.145959,
+      "x_laea": 275498.28547696344,
+      "y_laea": -28856.83005574539,
+      "u": 0.7793709445052917,
+      "v": 0.5075257599135979,
+      "min_date": -330,
+      "max_date": -30,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "550796",
+      "title": "Palaia Gargara",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 39.573374,
+      "lon": 26.525922,
+      "x_laea": 217010.13384875807,
+      "y_laea": 122142.50434048931,
+      "u": 0.7200606292543217,
+      "v": 0.35440383903879863,
+      "min_date": -750,
+      "max_date": -330,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "550798",
+      "title": "Palaio Pretorio",
+      "feature_types": [
+        "well",
+        "temple-2"
+      ],
+      "lat": 39.93652,
+      "lon": 25.255183,
+      "x_laea": 107290.75947838253,
+      "y_laea": 160209.98085518988,
+      "u": 0.6087989377511831,
+      "v": 0.3158012508214786,
+      "min_date": -750,
+      "max_date": 300,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "550799",
+      "title": "Palaiokhori",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 39.241783,
+      "lon": 25.898431,
+      "x_laea": 163882.52034217428,
+      "y_laea": 84036.64168834065,
+      "u": 0.6661862048129853,
+      "v": 0.3930453529846626,
+      "min_date": -330,
+      "max_date": 300,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "550800",
+      "title": "Palaiskepsis?",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 39.836656,
+      "lon": 26.786792,
+      "x_laea": 238511.7573931832,
+      "y_laea": 152011.76470657566,
+      "u": 0.741864499531059,
+      "v": 0.32411470868830944,
+      "min_date": -750,
+      "max_date": -330,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "550803",
+      "title": "Parakoila",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 39.171859,
+      "lon": 26.1379265,
+      "x_laea": 184734.2666252593,
+      "y_laea": 76728.61820612596,
+      "u": 0.6873310625517723,
+      "v": 0.40045610481260413,
+      "min_date": -750,
+      "max_date": 1999,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "550804",
+      "title": "Parthenion",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 39.218103,
+      "lon": 27.335098,
+      "x_laea": 287939.6449110782,
+      "y_laea": 84934.9508931399,
+      "u": 0.7919871912090451,
+      "v": 0.3921344163137933,
+      "min_date": -550,
+      "max_date": 300,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "550808",
+      "title": "Pelekas M.",
+      "feature_types": [
+        "mountain",
+        "label"
+      ],
+      "lat": 39.7425906748,
+      "lon": 28.0485863855,
+      "x_laea": 346889.66867850715,
+      "y_laea": 145598.57840858036,
+      "u": 0.8517658711017485,
+      "v": 0.3306180446718982,
+      "min_date": -330,
+      "max_date": 300,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "550812",
+      "title": "Pergamum",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 39.1325,
+      "lon": 27.184167,
+      "x_laea": 275248.27408335585,
+      "y_laea": 74973.66638665544,
+      "u": 0.7791174187200102,
+      "v": 0.40223572586003803,
+      "min_date": -1750,
+      "max_date": 2100,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "550813",
+      "title": "Pericharaxis",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 39.765088,
+      "lon": 27.641936,
+      "x_laea": 311973.5688932776,
+      "y_laea": 146634.84590208315,
+      "u": 0.8163589582835697,
+      "v": 0.3295672104428619,
+      "min_date": -550,
+      "max_date": 640,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "550814",
+      "title": "Perperene/Theodosiopolis",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 39.240505,
+      "lon": 26.962332,
+      "x_laea": 255692.13339765265,
+      "y_laea": 86320.03392050417,
+      "u": 0.7592863788106889,
+      "v": 0.3907298632767279,
+      "min_date": -550,
+      "max_date": 1999,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "550815",
+      "title": "Person Exedra",
+      "feature_types": [
+        "fort"
+      ],
+      "lat": 38.282251,
+      "lon": 27.894754,
+      "x_laea": 340628.6315666785,
+      "y_laea": -16999.44158514117,
+      "u": 0.8454168230541864,
+      "v": 0.49550169301000974,
+      "min_date": -750,
+      "max_date": -330,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "550818",
+      "title": "Phalakrai",
+      "feature_types": [
+        "mountain"
+      ],
+      "lat": 39.7,
+      "lon": 26.83333,
+      "x_laea": 242969.17019906137,
+      "y_laea": 136966.68969538555,
+      "u": 0.7463845698591638,
+      "v": 0.33937127120648386,
+      "min_date": -330,
+      "max_date": 2100,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "550819",
+      "title": "Phanai",
+      "feature_types": [
+        "sanctuary",
+        "temple-2"
+      ],
+      "lat": 38.2070923,
+      "lon": 25.9305917,
+      "x_laea": 169073.081375045,
+      "y_laea": -30750.496100280532,
+      "u": 0.6714497291784997,
+      "v": 0.5094460450817015,
+      "min_date": -750,
+      "max_date": 640,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "550821",
+      "title": "Phara",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 39.069898,
+      "lon": 26.533442,
+      "x_laea": 219213.18997513087,
+      "y_laea": 66279.06796972659,
+      "u": 0.7222946535777667,
+      "v": 0.41105254360402627,
+      "min_date": -330,
+      "max_date": 300,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "550822",
+      "title": "Philadelpheia",
+      "feature_types": [
+        "settlement",
+        "settlement-modern"
+      ],
+      "lat": 38.35037355,
+      "lon": 28.516621,
+      "x_laea": 394590.218636935,
+      "y_laea": -6970.180959546299,
+      "u": 0.9001369441639152,
+      "v": 0.48533145180937454,
+      "min_date": -330,
+      "max_date": 2100,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "550823",
+      "title": "Phocaea",
+      "feature_types": [
+        "settlement",
+        "settlement-modern"
+      ],
+      "lat": 38.6703,
+      "lon": 26.75656,
+      "x_laea": 239846.15834039223,
+      "y_laea": 22485.503372740557,
+      "u": 0.7432176580537161,
+      "v": 0.4554617111004117,
+      "min_date": -750,
+      "max_date": 2100,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "550825",
+      "title": "Phonias",
+      "feature_types": [
+        "fort-2"
+      ],
+      "lat": 39.268489,
+      "lon": 26.093408,
+      "x_laea": 180641.89438444056,
+      "y_laea": 87365.98167478548,
+      "u": 0.6831811641369586,
+      "v": 0.38966921271220306,
+      "min_date": -750,
+      "max_date": -550,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "550830",
+      "title": "Pindasos (mountain)",
+      "feature_types": [
+        "mountain"
+      ],
+      "lat": 39.3633119,
+      "lon": 27.2201435,
+      "x_laea": 277450.13765465264,
+      "y_laea": 100695.98898734892,
+      "u": 0.7813502337247208,
+      "v": 0.37615182647248113,
+      "min_date": -330,
+      "max_date": 2100,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "550832",
+      "title": "Pionia(i)",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 39.626196,
+      "lon": 27.579568,
+      "x_laea": 307245.5410130235,
+      "y_laea": 131012.13862293008,
+      "u": 0.811564468864998,
+      "v": 0.34540952496307925,
+      "min_date": -550,
+      "max_date": 640,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "550833",
+      "title": "Pitane",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 38.928297,
+      "lon": 26.937453,
+      "x_laea": 254661.0099766513,
+      "y_laea": 51602.46161939499,
+      "u": 0.7582407609640008,
+      "v": 0.42593545792462134,
+      "min_date": -750,
+      "max_date": 640,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "550834",
+      "title": "*Pityaia",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 38.97582,
+      "lon": 27.817113,
+      "x_laea": 330648.47364701977,
+      "y_laea": 59669.28188659191,
+      "u": 0.8352963747925939,
+      "v": 0.41775524296139727,
+      "min_date": -330,
+      "max_date": -30,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "550835",
+      "title": "Plagia",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 39.001619,
+      "lon": 26.368424,
+      "x_laea": 205135.61481914183,
+      "y_laea": 58320.78245490733,
+      "u": 0.70801919098872,
+      "v": 0.4191226981498837,
+      "min_date": -330,
+      "max_date": 640,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "550836",
+      "title": "Plakos (mountain)",
+      "feature_types": [
+        "mountain",
+        "label"
+      ],
+      "lat": 39.6218360865,
+      "lon": 27.0094470945,
+      "x_laea": 258353.2992280448,
+      "y_laea": 128772.4986380824,
+      "u": 0.7619849524523896,
+      "v": 0.3476806474015927,
+      "min_date": -750,
+      "max_date": 300,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "550838",
+      "title": "*Polichna",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 38.429149,
+      "lon": 26.57715,
+      "x_laea": 224990.84126707455,
+      "y_laea": -4728.554116767719,
+      "u": 0.7281535208867158,
+      "v": 0.48305831458381515,
+      "min_date": -550,
+      "max_date": -330,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "550839",
+      "title": "Polichne",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 38.360198,
+      "lon": 26.768509,
+      "x_laea": 241919.64061919096,
+      "y_laea": -11897.302382489102,
+      "u": 0.7453202871195924,
+      "v": 0.4903278334138433,
+      "min_date": -550,
+      "max_date": -330,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "550840",
+      "title": "Polymedion/Palamedium",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 39.461577,
+      "lon": 26.149028,
+      "x_laea": 184933.22597841962,
+      "y_laea": 108909.12219155267,
+      "u": 0.6875328186618488,
+      "v": 0.36782324186211324,
+      "min_date": -750,
+      "max_date": 300,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "550841",
+      "title": "Por(d)oselene/Nasos (settlement)",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 39.336684,
+      "lon": 26.654808,
+      "x_laea": 228847.73575200903,
+      "y_laea": 96184.64918525347,
+      "u": 0.7320646314522423,
+      "v": 0.38072658184460156,
+      "min_date": -550,
+      "max_date": 640,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "550844",
+      "title": "Prepelaion?",
+      "feature_types": [
+        "temple-2"
+      ],
+      "lat": 38.13465,
+      "lon": 27.115106,
+      "x_laea": 273033.666046912,
+      "y_laea": -35961.487585369796,
+      "u": 0.7768716801021485,
+      "v": 0.5147302870887908,
+      "min_date": -330,
+      "max_date": -30,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "550845",
+      "title": "Psyra (settlement)",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 38.549094,
+      "lon": 25.562186,
+      "x_laea": 136172.29625506102,
+      "y_laea": 6601.005905675785,
+      "u": 0.6380864601548014,
+      "v": 0.47156949577385526,
+      "min_date": -750,
+      "max_date": 640,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "550847",
+      "title": "Pteleon",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 38.480083,
+      "lon": 26.415179,
+      "x_laea": 210707.03620879486,
+      "y_laea": 542.3904507069715,
+      "u": 0.7136689294368909,
+      "v": 0.4777132767382944,
+      "min_date": -550,
+      "max_date": -330,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "550851",
+      "title": "Pyrra",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 39.1560473825,
+      "lon": 26.2854913415,
+      "x_laea": 197525.51873644363,
+      "y_laea": 75279.92288243724,
+      "u": 0.7003021203480855,
+      "v": 0.40192516433933995,
+      "min_date": -750,
+      "max_date": 300,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "550852",
+      "title": "Pyrraion (mountain)",
+      "feature_types": [
+        "mountain",
+        "label"
+      ],
+      "lat": 39.1571132593,
+      "lon": 26.2544577656,
+      "x_laea": 194841.24728225006,
+      "y_laea": 75332.10664340816,
+      "u": 0.6975801162885381,
+      "v": 0.40187224703509955,
+      "min_date": null,
+      "max_date": null,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "550856",
+      "title": "Rhoiteion",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 40.0096809256,
+      "lon": 26.303294913,
+      "x_laea": 196653.09804780484,
+      "y_laea": 170069.28835398276,
+      "u": 0.6994174361063342,
+      "v": 0.30580335176618234,
+      "min_date": -750,
+      "max_date": -30,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "550862",
+      "title": "Sancaklı Kalesi",
+      "feature_types": [
+        "fort"
+      ],
+      "lat": 38.522864,
+      "lon": 27.1491188,
+      "x_laea": 274545.0507097437,
+      "y_laea": 7217.270534342224,
+      "u": 0.7784043101874323,
+      "v": 0.4709445683588709,
+      "min_date": -330,
+      "max_date": -30,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "550867",
+      "title": " Sardis/Hyde?",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 38.488314,
+      "lon": 28.040286,
+      "x_laea": 352344.7110763065,
+      "y_laea": 6407.193561753353,
+      "u": 0.8572975946271825,
+      "v": 0.4717660325235655,
+      "min_date": -1750,
+      "max_date": 2000,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "550868",
+      "title": "Sarıçam",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 38.8042819622,
+      "lon": 27.4941563616,
+      "x_laea": 303419.34574236954,
+      "y_laea": 39525.03016006212,
+      "u": 0.8076844890503372,
+      "v": 0.4381826609449606,
+      "min_date": -540,
+      "max_date": 1453,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "550875",
+      "title": "Selles",
+      "feature_types": [
+        "fort"
+      ],
+      "lat": 39.312715,
+      "lon": 26.137432,
+      "x_laea": 184324.4638398666,
+      "y_laea": 92362.3170207795,
+      "u": 0.6869154991989266,
+      "v": 0.3846026442496845,
+      "min_date": -750,
+      "max_date": -550,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "550877",
+      "title": "Sigeion",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 39.98573343,
+      "lon": 26.1816586522,
+      "x_laea": 186335.23226682784,
+      "y_laea": 167156.9546343016,
+      "u": 0.6889545328489874,
+      "v": 0.30875662394562015,
+      "min_date": -750,
+      "max_date": -330,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "550880",
+      "title": "Sigron",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 39.212816,
+      "lon": 25.856468,
+      "x_laea": 160326.3032211557,
+      "y_laea": 80747.34881568248,
+      "u": 0.6625799982108467,
+      "v": 0.3963808832040181,
+      "min_date": -750,
+      "max_date": 640,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "550884",
+      "title": "Sipylos/Manisa Dağı",
+      "feature_types": [
+        "mountain"
+      ],
+      "lat": 38.567,
+      "lon": 27.456,
+      "x_laea": 301098.86007771385,
+      "y_laea": 13070.985403351033,
+      "u": 0.8053313844902725,
+      "v": 0.46500856825277803,
+      "min_date": -750,
+      "max_date": 2100,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "550885",
+      "title": "Skala Polykhnitou",
+      "feature_types": [
+        "sanctuary"
+      ],
+      "lat": 39.107795,
+      "lon": 26.173588,
+      "x_laea": 187984.4097041089,
+      "y_laea": 69689.92056308493,
+      "u": 0.6906268926515624,
+      "v": 0.40759374490796496,
+      "min_date": -750,
+      "max_date": -550,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "550886",
+      "title": "Skala ton Loutron",
+      "feature_types": [
+        "fort"
+      ],
+      "lat": 39.049239,
+      "lon": 26.52873,
+      "x_laea": 218869.11895110479,
+      "y_laea": 63974.955519847696,
+      "u": 0.7219457459727968,
+      "v": 0.4133890447922447,
+      "min_date": -550,
+      "max_date": 640,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "550887",
+      "title": "Skala ton Mistegnon",
+      "feature_types": [
+        "settlement",
+        "settlement-modern"
+      ],
+      "lat": 39.2146712,
+      "lon": 26.4736729,
+      "x_laea": 213607.34003785293,
+      "y_laea": 82206.94666645347,
+      "u": 0.7166100026224226,
+      "v": 0.3949007678941829,
+      "min_date": -330,
+      "max_date": 2099,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "550888",
+      "title": "Skamandreia",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 39.83749,
+      "lon": 26.364872,
+      "x_laea": 202410.9106301001,
+      "y_laea": 151090.29807658787,
+      "u": 0.7052561858343602,
+      "v": 0.32504912830658084,
+      "min_date": -550,
+      "max_date": 300,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "550890",
+      "title": "Skepsis",
+      "feature_types": [
+        "settlement",
+        "hill",
+        "settlement-modern"
+      ],
+      "lat": 39.807406,
+      "lon": 26.702921,
+      "x_laea": 231433.80520562292,
+      "y_laea": 148550.48672394545,
+      "u": 0.7346870530929491,
+      "v": 0.3276246415996111,
+      "min_date": -550,
+      "max_date": 2099,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "550891",
+      "title": "Skoteino",
+      "feature_types": [
+        "fort"
+      ],
+      "lat": 39.278436,
+      "lon": 26.152044,
+      "x_laea": 185674.2526212102,
+      "y_laea": 88586.79422450077,
+      "u": 0.6882842618613648,
+      "v": 0.3884312392907445,
+      "min_date": -750,
+      "max_date": -550,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "550892",
+      "title": "Smintheion",
+      "feature_types": [
+        "sanctuary",
+        "settlement",
+        "temple-2"
+      ],
+      "lat": 39.5362070998,
+      "lon": 26.1177414953,
+      "x_laea": 182048.04655785792,
+      "y_laea": 117130.60123498781,
+      "u": 0.6846070824875053,
+      "v": 0.35948619409566895,
+      "min_date": -750,
+      "max_date": 2100,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "550893",
+      "title": "Smyrna/Eurydikeia",
+      "feature_types": [
+        "settlement",
+        "settlement-modern"
+      ],
+      "lat": 38.41719605,
+      "lon": 27.141387,
+      "x_laea": 274270.9280720514,
+      "y_laea": -4531.314381172276,
+      "u": 0.7781263342280909,
+      "v": 0.4828583022638406,
+      "min_date": -550,
+      "max_date": 2100,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "550898",
+      "title": "Stratonicaea/Hadrianopolis",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 39.142114,
+      "lon": 27.801765,
+      "x_laea": 328551.569354831,
+      "y_laea": 78065.63414775243,
+      "u": 0.833169994471817,
+      "v": 0.3991002945367465,
+      "min_date": -330,
+      "max_date": 640,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "550902",
+      "title": "Tantalos (mountain)",
+      "feature_types": [
+        "mountain",
+        "label"
+      ],
+      "lat": 38.75,
+      "lon": 26.25,
+      "x_laea": 195567.6496400577,
+      "y_laea": 30136.181251966118,
+      "u": 0.6983167296305786,
+      "v": 0.44770348820793676,
+      "min_date": null,
+      "max_date": null,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "550907",
+      "title": "Temnon (mountain)",
+      "feature_types": [
+        "mountain",
+        "label"
+      ],
+      "lat": 39.3427231201,
+      "lon": 27.805219465,
+      "x_laea": 327919.1670973941,
+      "y_laea": 100337.05517237399,
+      "u": 0.8325287025826079,
+      "v": 0.3765158057935532,
+      "min_date": -330,
+      "max_date": 300,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "550908",
+      "title": "Temnos",
+      "feature_types": [
+        "ruin",
+        "settlement"
+      ],
+      "lat": 38.676628,
+      "lon": 27.17263,
+      "x_laea": 276005.1579678691,
+      "y_laea": 24350.27768459827,
+      "u": 0.7798849420653233,
+      "v": 0.45357072379393554,
+      "min_date": -550,
+      "max_date": 300,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "550911",
+      "title": "Tenedos (settlement)",
+      "feature_types": [
+        "settlement",
+        "settlement-modern"
+      ],
+      "lat": 39.8343172,
+      "lon": 26.06963835,
+      "x_laea": 177156.2068867276,
+      "y_laea": 150127.3212245914,
+      "u": 0.6796464785878256,
+      "v": 0.3260256416529823,
+      "min_date": -750,
+      "max_date": 2100,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "550913",
+      "title": "Teos",
+      "feature_types": [
+        "settlement",
+        "settlement-modern"
+      ],
+      "lat": 38.177262,
+      "lon": 26.785014,
+      "x_laea": 243972.52169919258,
+      "y_laea": -32154.721874234223,
+      "u": 0.7474020253971435,
+      "v": 0.5108700099535298,
+      "min_date": -750,
+      "max_date": 2100,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "550915",
+      "title": "Tes Kores to Gephyri",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 38.373797,
+      "lon": 26.116899,
+      "x_laea": 184961.73383795973,
+      "y_laea": -11892.06923721733,
+      "u": 0.6875617272542626,
+      "v": 0.49032252670663534,
+      "min_date": -330,
+      "max_date": 300,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "550916",
+      "title": "Teuthrania",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 39.035223,
+      "lon": 27.054771,
+      "x_laea": 264430.16940664785,
+      "y_laea": 63799.222636175386,
+      "u": 0.7681472447457635,
+      "v": 0.41356724794006894,
+      "min_date": -750,
+      "max_date": 640,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "550919",
+      "title": "Thebe",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 39.597431,
+      "lon": 27.020171,
+      "x_laea": 259363.8623466693,
+      "y_laea": 126094.1962337603,
+      "u": 0.7630097209820506,
+      "v": 0.350396598504776,
+      "min_date": -750,
+      "max_date": 300,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "550922",
+      "title": "Therma?",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 39.180742,
+      "lon": 26.499141,
+      "x_laea": 215909.12438293127,
+      "y_laea": 78500.53727628682,
+      "u": 0.7189441429798434,
+      "v": 0.3986592780070915,
+      "min_date": -550,
+      "max_date": -30,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "550924",
+      "title": "Thyateira",
+      "feature_types": [
+        "settlement",
+        "archaeological-site"
+      ],
+      "lat": 38.9199990642,
+      "lon": 27.8362090649,
+      "x_laea": 332561.1094557616,
+      "y_laea": 53544.42950065703,
+      "u": 0.837235896381477,
+      "v": 0.4239661919444435,
+      "min_date": -330,
+      "max_date": 1599,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "550928",
+      "title": "Thymbrara/Thybarna?",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 38.482542,
+      "lon": 28.259858,
+      "x_laea": 371504.18199205433,
+      "y_laea": 6627.004811164837,
+      "u": 0.8767263888089223,
+      "v": 0.4715431314036741,
+      "min_date": -550,
+      "max_date": -330,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "550931",
+      "title": "Tiarai?",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 39.128826,
+      "lon": 27.100676,
+      "x_laea": 268048.82270809193,
+      "y_laea": 74319.62949732518,
+      "u": 0.771816765189099,
+      "v": 0.40289895649756147,
+      "min_date": -330,
+      "max_date": 640,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "550933",
+      "title": "Tisna/Titne",
+      "feature_types": [
+        "settlement",
+        "archaeological-site"
+      ],
+      "lat": 38.783877,
+      "lon": 27.072488,
+      "x_laea": 266899.43428511114,
+      "y_laea": 35957.234412400314,
+      "u": 0.7706512198980433,
+      "v": 0.4418006089336409,
+      "min_date": -900,
+      "max_date": -30,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "550937",
+      "title": "Tmolus (mountain)",
+      "feature_types": [
+        "mountain"
+      ],
+      "lat": 38.323742,
+      "lon": 28.101611,
+      "x_laea": 358499.5085647505,
+      "y_laea": -11614.55556296994,
+      "u": 0.8635389096488296,
+      "v": 0.49004111204318873,
+      "min_date": -750,
+      "max_date": 2100,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "550940",
+      "title": "Tragasai",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 39.566516,
+      "lon": 26.172501,
+      "x_laea": 186673.4476782045,
+      "y_laea": 120604.77609921846,
+      "u": 0.6892975025293938,
+      "v": 0.3559631830122558,
+      "min_date": -330,
+      "max_date": 300,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "550942",
+      "title": "Traron",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 39.999871,
+      "lon": 26.280528,
+      "x_laea": 194737.4650860063,
+      "y_laea": 168931.77338608683,
+      "u": 0.6974748752336355,
+      "v": 0.306956856697873,
+      "min_date": -330,
+      "max_date": 300,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "550943",
+      "title": "Trianta",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 39.224278,
+      "lon": 26.196664,
+      "x_laea": 189668.03903728648,
+      "y_laea": 82666.40308932638,
+      "u": 0.6923341886377873,
+      "v": 0.39443485292634634,
+      "min_date": -550,
+      "max_date": 640,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "550948",
+      "title": "Tsouloumountra",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 39.271673,
+      "lon": 25.920157,
+      "x_laea": 165687.64805765715,
+      "y_laea": 87393.38156670844,
+      "u": 0.6680167070752917,
+      "v": 0.3896414276620253,
+      "min_date": -330,
+      "max_date": 300,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "550949",
+      "title": "Tyanollos",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 38.724873,
+      "lon": 27.737205,
+      "x_laea": 324868.08341671136,
+      "y_laea": 31541.545007391138,
+      "u": 0.8294347300442261,
+      "v": 0.44627836935811577,
+      "min_date": -330,
+      "max_date": 300,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "554280",
+      "title": "Mernouphyta",
+      "feature_types": [
+        "unlocated",
+        "settlement"
+      ],
+      "lat": 38.9201605136,
+      "lon": 27.8362201557,
+      "x_laea": 332561.3190075634,
+      "y_laea": 53562.38289548649,
+      "u": 0.837236108878933,
+      "v": 0.4239479861800704,
+      "min_date": -330,
+      "max_date": -30,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "560670",
+      "title": "Palaiokastro",
+      "feature_types": [
+        "settlement",
+        "archaeological-site"
+      ],
+      "lat": 35.8875093,
+      "lon": 23.2957722,
+      "x_laea": -63598.36107574954,
+      "y_laea": -289680.9513974213,
+      "u": 0.43550764146513565,
+      "v": 0.7720162666433749,
+      "min_date": -550,
+      "max_date": 300,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570027",
+      "title": "Abia",
+      "feature_types": [
+        "castle",
+        "settlement",
+        "settlement-modern"
+      ],
+      "lat": 36.9651912,
+      "lon": 22.14232335,
+      "x_laea": -165424.92000794187,
+      "y_laea": -168699.36661443542,
+      "u": 0.3322497141231921,
+      "v": 0.6493340526685951,
+      "min_date": -330,
+      "max_date": 2099,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570033",
+      "title": "Ag. Eirene",
+      "feature_types": [
+        "settlement",
+        "temple-2"
+      ],
+      "lat": 37.6689657922,
+      "lon": 24.3258942036,
+      "x_laea": 28752.499451819953,
+      "y_laea": -92192.65915757444,
+      "u": 0.5291566712106253,
+      "v": 0.5717518960819962,
+      "min_date": -10000,
+      "max_date": 2100,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570036",
+      "title": "Ag. Ioannes",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 36.740153,
+      "lon": 24.516059,
+      "x_laea": 46094.67754820172,
+      "y_laea": -195192.3666894929,
+      "u": 0.5467426270222099,
+      "v": 0.6761994628867886,
+      "min_date": -750,
+      "max_date": -550,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570039",
+      "title": "Ag. Marina",
+      "feature_types": [
+        "fort"
+      ],
+      "lat": 37.612857,
+      "lon": 24.306161,
+      "x_laea": 27031.910509394052,
+      "y_laea": -98425.98963866592,
+      "u": 0.5274118960766578,
+      "v": 0.5780728480287617,
+      "min_date": -550,
+      "max_date": -330,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570040",
+      "title": "Aigai",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 38.154879,
+      "lon": 22.314637,
+      "x_laea": -147705.9772989331,
+      "y_laea": -36965.09927508146,
+      "u": 0.3502177306997049,
+      "v": 0.5157480064738166,
+      "min_date": -750,
+      "max_date": 300,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570043",
+      "title": "Aigeira",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 38.12855,
+      "lon": 22.3782,
+      "x_laea": -142187.22278680533,
+      "y_laea": -39986.82390211938,
+      "u": 0.35581406193594733,
+      "v": 0.5188122072605074,
+      "min_date": -750,
+      "max_date": 640,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570044",
+      "title": "Aigiai",
+      "feature_types": [
+        "settlement",
+        "archaeological-site",
+        "settlement-modern"
+      ],
+      "lat": 36.78751295,
+      "lon": 22.51594695,
+      "x_laea": -132467.3729893052,
+      "y_laea": -189010.95569179344,
+      "u": 0.3656705429433555,
+      "v": 0.6699311602517541,
+      "min_date": -750,
+      "max_date": 2099,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570045",
+      "title": "Aigila",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 36.559084,
+      "lon": 22.466185,
+      "x_laea": -137317.6910535311,
+      "y_laea": -214283.949423505,
+      "u": 0.36075204431673813,
+      "v": 0.6955594145876417,
+      "min_date": -330,
+      "max_date": 300,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570049",
+      "title": "Aigion",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 38.252707,
+      "lon": 22.081952,
+      "x_laea": -167869.87859033575,
+      "y_laea": -25710.702219325074,
+      "u": 0.32977038693878824,
+      "v": 0.5043354071908089,
+      "min_date": -750,
+      "max_date": 2099,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570050",
+      "title": "Aigiplanktos/Geran(e)ia (mountain)",
+      "feature_types": [
+        "mountain",
+        "label"
+      ],
+      "lat": 38.016840343,
+      "lon": 23.0947124135,
+      "x_laea": -79493.65425349545,
+      "y_laea": -53243.162772675656,
+      "u": 0.41938890932650424,
+      "v": 0.53225488950638,
+      "min_date": -550,
+      "max_date": 2100,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570051",
+      "title": "Aigosthena",
+      "feature_types": [
+        "settlement",
+        "port",
+        "fort"
+      ],
+      "lat": 38.1474328836,
+      "lon": 23.2279608217,
+      "x_laea": -67672.88660666678,
+      "y_laea": -38853.82637361855,
+      "u": 0.43137584063010487,
+      "v": 0.5176632832695235,
+      "min_date": -550,
+      "max_date": 640,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570052",
+      "title": "Aigys",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 37.246287,
+      "lon": 22.165456,
+      "x_laea": -162758.73047105208,
+      "y_laea": -137549.22518066876,
+      "u": 0.3349533820892612,
+      "v": 0.6177460359999669,
+      "min_date": -330,
+      "max_date": 300,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570058",
+      "title": "Akriai",
+      "feature_types": [
+        "building",
+        "settlement"
+      ],
+      "lat": 36.791643,
+      "lon": 22.787006,
+      "x_laea": -108268.75833120217,
+      "y_laea": -188902.41409448793,
+      "u": 0.3902093157384374,
+      "v": 0.669821092893241,
+      "min_date": -330,
+      "max_date": 2099,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570059",
+      "title": "Akrokorinthos",
+      "feature_types": [
+        "fortified-settlement",
+        "sanctuary",
+        "acropolis",
+        "settlement"
+      ],
+      "lat": 37.8912299375,
+      "lon": 22.873509829,
+      "x_laea": -99085.19944075831,
+      "y_laea": -66971.79592894494,
+      "u": 0.39952196723716266,
+      "v": 0.546176505043818,
+      "min_date": -750,
+      "max_date": 2100,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570061",
+      "title": "Alagonia?",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 36.955566,
+      "lon": 22.261205,
+      "x_laea": -154860.00280711413,
+      "y_laea": -169971.62919639223,
+      "u": 0.3429631415839312,
+      "v": 0.6506241993515941,
+      "min_date": -550,
+      "max_date": 300,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570062",
+      "title": "Alea",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 37.794666,
+      "lon": 22.450785,
+      "x_laea": -136441.75978162416,
+      "y_laea": -77152.38030092684,
+      "u": 0.361640288489767,
+      "v": 0.5565001971375542,
+      "min_date": -550,
+      "max_date": 300,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570064",
+      "title": "Alesion (mountain)",
+      "feature_types": [
+        "mountain",
+        "label"
+      ],
+      "lat": 37.6422444313,
+      "lon": 22.4336864033,
+      "x_laea": -138231.24858683068,
+      "y_laea": -94042.98462553145,
+      "u": 0.35982564497274233,
+      "v": 0.5736282314382414,
+      "min_date": null,
+      "max_date": null,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570065",
+      "title": "Alipheira",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 37.5296530378,
+      "lon": 21.8655069876,
+      "x_laea": -188648.85748760885,
+      "y_laea": -105537.97016479752,
+      "u": 0.3086993194715748,
+      "v": 0.585284801139282,
+      "min_date": -750,
+      "max_date": 300,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570071",
+      "title": "Ampheia",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 37.264193,
+      "lon": 22.075138,
+      "x_laea": -170729.4322797672,
+      "y_laea": -135400.42748565844,
+      "u": 0.32687063671458266,
+      "v": 0.6155670328146421,
+      "min_date": -750,
+      "max_date": 300,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570074",
+      "title": "Amyklai",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 37.0363183918,
+      "lon": 22.4502638527,
+      "x_laea": -137877.47445324546,
+      "y_laea": -161308.1932006336,
+      "u": 0.36018439208316494,
+      "v": 0.6418389820766264,
+      "min_date": -750,
+      "max_date": 2099,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570079",
+      "title": "Andania",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 37.26217,
+      "lon": 21.938099,
+      "x_laea": -182886.60145915294,
+      "y_laea": -135364.4977436722,
+      "u": 0.3145425751069557,
+      "v": 0.6155305980109295,
+      "min_date": -750,
+      "max_date": 300,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570080",
+      "title": "Anemosa",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 37.571793,
+      "lon": 22.238568,
+      "x_laea": -155595.45286437272,
+      "y_laea": -101552.82674098967,
+      "u": 0.34221735335959763,
+      "v": 0.5812436388490313,
+      "min_date": -750,
+      "max_date": 300,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570085",
+      "title": "A(n)thene",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 37.450394,
+      "lon": 22.669501,
+      "x_laea": -117724.7079227667,
+      "y_laea": -115659.07193516976,
+      "u": 0.38062044456264676,
+      "v": 0.595548174488876,
+      "min_date": -550,
+      "max_date": 300,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570088",
+      "title": "Apelauron",
+      "feature_types": [
+        "pass"
+      ],
+      "lat": 37.848694,
+      "lon": 22.487571,
+      "x_laea": -133105.0650032872,
+      "y_laea": -71209.60021874287,
+      "u": 0.3650238869398845,
+      "v": 0.55047387983517,
+      "min_date": -330,
+      "max_date": -30,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570090",
+      "title": "Apesas (mountain)",
+      "feature_types": [
+        "mountain"
+      ],
+      "lat": 37.86667,
+      "lon": 22.73333,
+      "x_laea": -111451.37259754472,
+      "y_laea": -69538.53704749,
+      "u": 0.38698196369867865,
+      "v": 0.548779326652479,
+      "min_date": -750,
+      "max_date": 2100,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570093",
+      "title": "Aphrodision",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 37.387375,
+      "lon": 22.218216,
+      "x_laea": -157781.94619989174,
+      "y_laea": -121983.87060842956,
+      "u": 0.3400001246489328,
+      "v": 0.6019618803894238,
+      "min_date": -750,
+      "max_date": 300,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570096",
+      "title": "Apollo Korythos Sanctuary",
+      "feature_types": [
+        "sanctuary",
+        "temple-2"
+      ],
+      "lat": 36.8640412,
+      "lon": 21.9186273,
+      "x_laea": -185587.3629203135,
+      "y_laea": -179501.3065369463,
+      "u": 0.3118038492416327,
+      "v": 0.6602878346618904,
+      "min_date": -750,
+      "max_date": 2099,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570097",
+      "title": "Apollo Maleatas, T.",
+      "feature_types": [
+        "sanctuary"
+      ],
+      "lat": 37.12702,
+      "lon": 22.710967,
+      "x_laea": -114547.94949223514,
+      "y_laea": -151596.62739931728,
+      "u": 0.38384185845154356,
+      "v": 0.6319909015129238,
+      "min_date": -750,
+      "max_date": -330,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570098",
+      "title": "Arachnaion (mountain)",
+      "feature_types": [
+        "mountain",
+        "church"
+      ],
+      "lat": 37.66894618,
+      "lon": 22.98383586,
+      "x_laea": -89650.36125537334,
+      "y_laea": -91754.6805286755,
+      "u": 0.4090894302452981,
+      "v": 0.5713077608198954,
+      "min_date": -550,
+      "max_date": 2100,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570099",
+      "title": "Arainon",
+      "feature_types": [
+        "harbor",
+        "ruin",
+        "settlement",
+        "settlement-modern"
+      ],
+      "lat": 36.6961924667,
+      "lon": 22.5229433667,
+      "x_laea": -132000.6223820158,
+      "y_laea": -199153.38470505498,
+      "u": 0.3661438546294195,
+      "v": 0.6802161606397137,
+      "min_date": -750,
+      "max_date": 2099,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570106",
+      "title": "Argos",
+      "feature_types": [
+        "settlement",
+        "archaeological-site"
+      ],
+      "lat": 37.6308784517,
+      "lon": 22.7204376195,
+      "x_laea": -112944.4685700071,
+      "y_laea": -95692.22185605047,
+      "u": 0.3854678793865323,
+      "v": 0.5753006518745635,
+      "min_date": -750,
+      "max_date": 300,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570109",
+      "title": "Aristonautai",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 38.076814,
+      "lon": 22.635738,
+      "x_laea": -119695.180428772,
+      "y_laea": -46093.1167269702,
+      "u": 0.3786222732703233,
+      "v": 0.5250043357920917,
+      "min_date": -750,
+      "max_date": 300,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570119",
+      "title": "Sanctuary of Artemis Limnatis on Mount Lapithos",
+      "feature_types": [
+        "sanctuary"
+      ],
+      "lat": 37.546685,
+      "lon": 21.699566,
+      "x_laea": -203264.42547206857,
+      "y_laea": -103297.95287843233,
+      "u": 0.2938783015286474,
+      "v": 0.5830132960955516,
+      "min_date": -550,
+      "max_date": 2100,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570120",
+      "title": "Sanctuary of Artemis Limnatis in the Taygetos",
+      "feature_types": [
+        "sanctuary"
+      ],
+      "lat": 36.96028,
+      "lon": 22.253477,
+      "x_laea": -155538.4985082786,
+      "y_laea": -169435.7001249061,
+      "u": 0.34227510831886415,
+      "v": 0.6500807367647773,
+      "min_date": -750,
+      "max_date": 2100,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570122",
+      "title": "Asea",
+      "feature_types": [
+        "settlement",
+        "archaeological-site"
+      ],
+      "lat": 37.405334,
+      "lon": 22.282974,
+      "x_laea": -152011.92073545436,
+      "y_laea": -120098.82885572704,
+      "u": 0.34585125893468227,
+      "v": 0.6000503407441855,
+      "min_date": -750,
+      "max_date": 300,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570124",
+      "title": "Asine",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 37.5358925,
+      "lon": 22.868915,
+      "x_laea": -99967.04667671204,
+      "y_laea": -106404.08396481727,
+      "u": 0.39862772393981777,
+      "v": 0.5861630898369473,
+      "min_date": -750,
+      "max_date": 300,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570125",
+      "title": "Asine",
+      "feature_types": [
+        "castle",
+        "settlement"
+      ],
+      "lat": 36.7945068,
+      "lon": 21.9632706,
+      "x_laea": -181773.4067687918,
+      "y_laea": -187304.1260184229,
+      "u": 0.3156714178927685,
+      "v": 0.6682003377998698,
+      "min_date": -750,
+      "max_date": 2099,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570126",
+      "title": "Asine",
+      "feature_types": [
+        "settlement-modern"
+      ],
+      "lat": 36.6685006,
+      "lon": 22.4999405,
+      "x_laea": -134104.5907065205,
+      "y_laea": -202193.11053039273,
+      "u": 0.36401031097774683,
+      "v": 0.6832986156662179,
+      "min_date": -750,
+      "max_date": 2099,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570127",
+      "title": "Sanctuary of Asklepios at Epidauros",
+      "feature_types": [
+        "settlement",
+        "sanctuary"
+      ],
+      "lat": 37.598302343,
+      "lon": 23.0742641946,
+      "x_laea": -81750.40044249342,
+      "y_laea": -99678.52026491635,
+      "u": 0.4171004402231936,
+      "v": 0.579342985385412,
+      "min_date": -750,
+      "max_date": 300,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570129",
+      "title": "Asopos",
+      "feature_types": [
+        "ruin",
+        "settlement"
+      ],
+      "lat": 36.6845,
+      "lon": 22.8426,
+      "x_laea": -103451.89882221888,
+      "y_laea": -200853.88091981402,
+      "u": 0.39509388548537505,
+      "v": 0.6819405606040272,
+      "min_date": -550,
+      "max_date": 640,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570134",
+      "title": "Astron",
+      "feature_types": [
+        "settlement",
+        "settlement-modern"
+      ],
+      "lat": 37.4163488,
+      "lon": 22.7644306,
+      "x_laea": -109375.6641159708,
+      "y_laea": -119553.26398629545,
+      "u": 0.38908685026089807,
+      "v": 0.5994971069097238,
+      "min_date": -550,
+      "max_date": 2099,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570137",
+      "title": "Athenaion (settlement)",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 37.393,
+      "lon": 22.244,
+      "x_laea": -155487.4082428581,
+      "y_laea": -121403.09740047393,
+      "u": 0.34232691675636795,
+      "v": 0.6013729432954269,
+      "min_date": -550,
+      "max_date": 2099,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570138",
+      "title": "Athenaion (fortification)",
+      "feature_types": [
+        "fort-2",
+        "ruin"
+      ],
+      "lat": 37.2791331,
+      "lon": 22.2573902,
+      "x_laea": -154536.28780422139,
+      "y_laea": -134061.14702784477,
+      "u": 0.34329140702468386,
+      "v": 0.6142089261904607,
+      "min_date": -550,
+      "max_date": 300,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570147",
+      "title": "Basilis",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 37.444881,
+      "lon": 22.068131,
+      "x_laea": -170938.4365739869,
+      "y_laea": -115337.0872155785,
+      "u": 0.32665869446245316,
+      "v": 0.5952216636538893,
+      "min_date": -750,
+      "max_date": -30,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570148",
+      "title": "Bassai",
+      "feature_types": [
+        "temple-2"
+      ],
+      "lat": 37.4296439454,
+      "lon": 21.9003223731,
+      "x_laea": -185821.17356569323,
+      "y_laea": -116705.89003740906,
+      "u": 0.31156675193729905,
+      "v": 0.5966097076357756,
+      "min_date": -750,
+      "max_date": 2100,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570149",
+      "title": "Bathos",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 37.454573,
+      "lon": 22.071247,
+      "x_laea": -170640.65812751136,
+      "y_laea": -114267.2939964122,
+      "u": 0.32696065875853275,
+      "v": 0.5941368324305427,
+      "min_date": -750,
+      "max_date": 300,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570151",
+      "title": "Belmina",
+      "feature_types": [
+        "settlement",
+        "settlement-modern"
+      ],
+      "lat": 37.2820759,
+      "lon": 22.2690422,
+      "x_laea": -153497.13494127756,
+      "y_laea": -133753.8793880513,
+      "u": 0.34434516718258606,
+      "v": 0.6138973393121744,
+      "min_date": -550,
+      "max_date": 2099,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570154",
+      "title": "Bia(n)dyna",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 36.752815,
+      "lon": 22.801586,
+      "x_laea": -107021.9097162125,
+      "y_laea": -193227.55753846854,
+      "u": 0.39147369121221476,
+      "v": 0.6742070345588081,
+      "min_date": -550,
+      "max_date": 300,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570156",
+      "title": "Boia(i)",
+      "feature_types": [
+        "settlement",
+        "settlement-modern"
+      ],
+      "lat": 36.5137012914,
+      "lon": 23.05866993,
+      "x_laea": -84327.42421709096,
+      "y_laea": -220022.0748448818,
+      "u": 0.4144871914159443,
+      "v": 0.701378200413784,
+      "min_date": -550,
+      "max_date": 2099,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570161",
+      "title": "Boukephalos",
+      "feature_types": [
+        "settlement",
+        "port"
+      ],
+      "lat": 37.829307,
+      "lon": 23.127568,
+      "x_laea": -76803.87120964845,
+      "y_laea": -74085.52212708475,
+      "u": 0.42211650245171334,
+      "v": 0.553390228365129,
+      "min_date": -750,
+      "max_date": 300,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570163",
+      "title": "Bounali tou Barba Spiro",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 36.759094,
+      "lon": 24.520879,
+      "x_laea": 46513.66155955473,
+      "y_laea": -193088.22991227917,
+      "u": 0.5471675006608303,
+      "v": 0.6740657484144795,
+      "min_date": -750,
+      "max_date": 300,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570165",
+      "title": "Bouporthmos (mountain)",
+      "feature_types": [
+        "mountain",
+        "label"
+      ],
+      "lat": 37.356039518,
+      "lon": 23.2640343251,
+      "x_laea": -65203.70266152019,
+      "y_laea": -126715.31858045206,
+      "u": 0.4338797337113944,
+      "v": 0.6067598379757411,
+      "min_date": null,
+      "max_date": null,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570166",
+      "title": "Kastro ano Diakopto",
+      "feature_types": [
+        "church-2",
+        "settlement",
+        "settlement-modern"
+      ],
+      "lat": 38.142737,
+      "lon": 22.20542165,
+      "x_laea": -157302.12054206975,
+      "y_laea": -38132.829776624225,
+      "u": 0.34048669518054797,
+      "v": 0.5169321516766764,
+      "min_date": -750,
+      "max_date": 2100,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570168",
+      "title": "Brenthe",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 37.483688,
+      "lon": 22.042889,
+      "x_laea": -173081.58482847016,
+      "y_laea": -110983.96169994239,
+      "u": 0.32448542013142323,
+      "v": 0.5908073465747543,
+      "min_date": -550,
+      "max_date": -30,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570170",
+      "title": "Chaa?",
+      "feature_types": [
+        "fort"
+      ],
+      "lat": 37.459202,
+      "lon": 21.707253,
+      "x_laea": -202822.95303215345,
+      "y_laea": -113022.32480368036,
+      "u": 0.29432597971400754,
+      "v": 0.592874362797923,
+      "min_date": -550,
+      "max_date": -30,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570182",
+      "title": "Corinthus/Korinthos",
+      "feature_types": [
+        "settlement",
+        "archaeological-site"
+      ],
+      "lat": 37.9056416435,
+      "lon": 22.8786143909,
+      "x_laea": -98616.9677220199,
+      "y_laea": -65377.690044274335,
+      "u": 0.39999678085454987,
+      "v": 0.5445599909305964,
+      "min_date": -750,
+      "max_date": 2100,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570188",
+      "title": "Dasea(i)",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 37.39350035,
+      "lon": 22.07301925,
+      "x_laea": -170623.0887917711,
+      "y_laea": -121047.72609475888,
+      "u": 0.32697847506512645,
+      "v": 0.6010125765615438,
+      "min_date": -750,
+      "max_date": 2099,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570196",
+      "title": "Didymoi",
+      "feature_types": [
+        "sanctuary"
+      ],
+      "lat": 37.500047,
+      "lon": 23.154194,
+      "x_laea": -74790.70388764518,
+      "y_laea": -110650.55451223924,
+      "u": 0.4241579687179064,
+      "v": 0.5904692527068662,
+      "min_date": -750,
+      "max_date": 300,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570199",
+      "title": "Dipaia",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 37.541156,
+      "lon": 22.254905,
+      "x_laea": -154215.94728998526,
+      "y_laea": -104980.00430756174,
+      "u": 0.3436162505418423,
+      "v": 0.5847189919972478,
+      "min_date": -750,
+      "max_date": 300,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570202",
+      "title": "Dorion",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 37.254095,
+      "lon": 21.880939,
+      "x_laea": -187975.5517750196,
+      "y_laea": -136146.60519095513,
+      "u": 0.30938208979278103,
+      "v": 0.616323699484769,
+      "min_date": -750,
+      "max_date": 300,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570205",
+      "title": "Dyme",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 38.144625,
+      "lon": 21.551425,
+      "x_laea": -214605.8291643886,
+      "y_laea": -36609.83878140991,
+      "u": 0.2823774725632193,
+      "v": 0.5153877521096538,
+      "min_date": -750,
+      "max_date": 2099,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570207",
+      "title": "Eileoi",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 37.442072,
+      "lon": 23.26405,
+      "x_laea": -65127.45815677955,
+      "y_laea": -117167.41737420174,
+      "u": 0.43395704997950063,
+      "v": 0.5970777226282158,
+      "min_date": -750,
+      "max_date": 300,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570209",
+      "title": "Eira",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 37.398271,
+      "lon": 21.927988,
+      "x_laea": -183450.21340074332,
+      "y_laea": -120242.18243629906,
+      "u": 0.31397104051397645,
+      "v": 0.6001957094354398,
+      "min_date": -750,
+      "max_date": -330,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570211",
+      "title": "Elaious?",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 37.510619,
+      "lon": 22.683321,
+      "x_laea": -116408.12725140882,
+      "y_laea": -108992.8371084969,
+      "u": 0.3819555323111526,
+      "v": 0.5887882328921528,
+      "min_date": -750,
+      "max_date": 300,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570216",
+      "title": "Sanctuary of Eleusinian Demeter in Laconia",
+      "feature_types": [
+        "sanctuary"
+      ],
+      "lat": 37.0138,
+      "lon": 22.4198,
+      "x_laea": -140629.23312573004,
+      "y_laea": -163761.37175051775,
+      "u": 0.35739395214248904,
+      "v": 0.6443266447759957,
+      "min_date": -550,
+      "max_date": 2100,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570220",
+      "title": "Elis (city)",
+      "feature_types": [
+        "settlement",
+        "archaeological-site",
+        "theatre"
+      ],
+      "lat": 37.891268413,
+      "lon": 21.3743588539,
+      "x_laea": -230913.93169541506,
+      "y_laea": -64299.66707020588,
+      "u": 0.26584012824075176,
+      "v": 0.5434668142672916,
+      "min_date": -750,
+      "max_date": 640,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570223",
+      "title": "Elymia",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 37.682878,
+      "lon": 22.294112,
+      "x_laea": -150464.87207269823,
+      "y_laea": -89316.50982033863,
+      "u": 0.34742005434610046,
+      "v": 0.5688353169261923,
+      "min_date": -550,
+      "max_date": -330,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570226",
+      "title": "Ep(e)ion",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 37.56585,
+      "lon": 21.784671,
+      "x_laea": -195696.3259909107,
+      "y_laea": -101354.02681795109,
+      "u": 0.30155278522461904,
+      "v": 0.581042044410174,
+      "min_date": -750,
+      "max_date": -30,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570228",
+      "title": "Epidauros",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 37.6334625,
+      "lon": 23.16015635,
+      "x_laea": -74130.65186685706,
+      "y_laea": -95848.35967192662,
+      "u": 0.42482729904114575,
+      "v": 0.5754589845081725,
+      "min_date": -750,
+      "max_date": 300,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570229",
+      "title": "Epidauros Limera",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 36.731301,
+      "lon": 23.02637,
+      "x_laea": -86973.659387503,
+      "y_laea": -195848.38034751877,
+      "u": 0.4118037583134071,
+      "v": 0.6768646980802989,
+      "min_date": -750,
+      "max_date": 2099,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570230",
+      "title": "(Epi)Delion",
+      "feature_types": [
+        "settlement",
+        "cape"
+      ],
+      "lat": 36.5356805,
+      "lon": 23.1524896,
+      "x_laea": -75901.39840057268,
+      "y_laea": -217663.8481013762,
+      "u": 0.4230316612543365,
+      "v": 0.6989868242513146,
+      "min_date": -550,
+      "max_date": 2100,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570231",
+      "title": "Epitalion",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 37.632054,
+      "lon": 21.476013,
+      "x_laea": -222755.3068598075,
+      "y_laea": -93312.21046865416,
+      "u": 0.2741134382624165,
+      "v": 0.5728871848430751,
+      "min_date": -550,
+      "max_date": 300,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570232",
+      "title": "Erana",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 37.04374,
+      "lon": 21.600843,
+      "x_laea": -213408.8674853734,
+      "y_laea": -158883.16823696683,
+      "u": 0.28359125984405187,
+      "v": 0.6393798687163541,
+      "min_date": -330,
+      "max_date": 300,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570236",
+      "title": "Erineos",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 38.309763,
+      "lon": 21.993332,
+      "x_laea": -175486.94966622442,
+      "y_laea": -19213.782382706377,
+      "u": 0.3220462432579997,
+      "v": 0.4977471606324357,
+      "min_date": -750,
+      "max_date": 300,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570241",
+      "title": "Eua?",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 37.377923,
+      "lon": 22.656854,
+      "x_laea": -118958.73616605697,
+      "y_laea": -123685.52061062415,
+      "u": 0.37936906967558587,
+      "v": 0.6036874503598775,
+      "min_date": -550,
+      "max_date": 300,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570242",
+      "title": "Eua (mountain)",
+      "feature_types": [
+        "mountain",
+        "label"
+      ],
+      "lat": 37.1679752992,
+      "lon": 21.9387913573,
+      "x_laea": -183054.0243414906,
+      "y_laea": -145817.86599697758,
+      "u": 0.31437279877354046,
+      "v": 0.6261309084888389,
+      "min_date": null,
+      "max_date": null,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570245",
+      "title": "Euboia (mountain)",
+      "feature_types": [
+        "mountain",
+        "label"
+      ],
+      "lat": 37.7069505504,
+      "lon": 22.7931916705,
+      "x_laea": -106414.09674493164,
+      "y_laea": -87335.44351803981,
+      "u": 0.3920900481654906,
+      "v": 0.5668264029213641,
+      "min_date": null,
+      "max_date": null,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570249",
+      "title": "Eutaia",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 37.371704,
+      "lon": 22.285257,
+      "x_laea": -151877.99876122936,
+      "y_laea": -123834.51803756105,
+      "u": 0.34598706344019664,
+      "v": 0.6038385422326279,
+      "min_date": -550,
+      "max_date": 300,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570255",
+      "title": "Gatheai",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 37.298673,
+      "lon": 22.061019,
+      "x_laea": -171902.6095325104,
+      "y_laea": -131548.3412995625,
+      "u": 0.3256809681959436,
+      "v": 0.6116607981378553,
+      "min_date": -330,
+      "max_date": 300,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570257",
+      "title": "Genesion/Apobathmoi",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 37.513986,
+      "lon": 22.732834,
+      "x_laea": -112025.99653526739,
+      "y_laea": -108680.0315864119,
+      "u": 0.38639926231475163,
+      "v": 0.5884710302859729,
+      "min_date": -750,
+      "max_date": 300,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570258",
+      "title": "Geraistos",
+      "feature_types": [
+        "settlement",
+        "settlement-modern"
+      ],
+      "lat": 37.9772965,
+      "lon": 24.5383543,
+      "x_laea": 47299.20657092652,
+      "y_laea": -57883.331091618355,
+      "u": 0.5479640880203429,
+      "v": 0.5369602843282835,
+      "min_date": -750,
+      "max_date": 2099,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570261",
+      "title": "Geren(i)a",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 36.927195,
+      "lon": 22.208656,
+      "x_laea": -159598.92507098024,
+      "y_laea": -173030.98599471923,
+      "u": 0.33815760464020267,
+      "v": 0.6537265613022233,
+      "min_date": -550,
+      "max_date": 300,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570263",
+      "title": "Geronthrai",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 36.992193,
+      "lon": 22.706912,
+      "x_laea": -115113.1835952243,
+      "y_laea": -166552.96607976255,
+      "u": 0.3832686788945627,
+      "v": 0.6471574803403134,
+      "min_date": -750,
+      "max_date": 2099,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570265",
+      "title": "Glyppia",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 37.170749,
+      "lon": 22.674374,
+      "x_laea": -117731.18595226492,
+      "y_laea": -146698.4065721874,
+      "u": 0.38061387547196684,
+      "v": 0.6270238267578064,
+      "min_date": -330,
+      "max_date": 300,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570267",
+      "title": "Gortys",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 37.536675,
+      "lon": 22.03544,
+      "x_laea": -173616.915838191,
+      "y_laea": -105090.05532592638,
+      "u": 0.32394256401328164,
+      "v": 0.5848305899946402,
+      "min_date": -750,
+      "max_date": 300,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570268",
+      "title": "Gyth(e)ion",
+      "feature_types": [
+        "settlement",
+        "port",
+        "theatre",
+        "bath"
+      ],
+      "lat": 36.763663,
+      "lon": 22.562341,
+      "x_laea": -128366.78758985389,
+      "y_laea": -191722.12079953402,
+      "u": 0.36982876996856545,
+      "v": 0.6726804360069479,
+      "min_date": -750,
+      "max_date": 640,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570271",
+      "title": "(H)Aimoniai",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 37.390614,
+      "lon": 22.165741,
+      "x_laea": -162420.8985539807,
+      "y_laea": -121534.08353663389,
+      "u": 0.3352959628846112,
+      "v": 0.6015057706940176,
+      "min_date": -750,
+      "max_date": -30,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570274",
+      "title": "Halieis",
+      "feature_types": [
+        "settlement",
+        "port"
+      ],
+      "lat": 37.3150912,
+      "lon": 23.1526339,
+      "x_laea": -75113.96850261402,
+      "y_laea": -131175.6688229727,
+      "u": 0.4238301599961474,
+      "v": 0.6112828870318179,
+      "min_date": -750,
+      "max_date": -30,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570277",
+      "title": "Halous/Oryx",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 37.758337,
+      "lon": 22.013568,
+      "x_laea": -175026.66209601815,
+      "y_laea": -80450.3086023378,
+      "u": 0.32251300105654623,
+      "v": 0.559844484173246,
+      "min_date": -550,
+      "max_date": 300,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570278",
+      "title": "Harpina",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 37.65,
+      "lon": 21.65,
+      "x_laea": -207354.72751208753,
+      "y_laea": -91723.81427399766,
+      "u": 0.28973050241529297,
+      "v": 0.5712764606805579,
+      "min_date": -750,
+      "max_date": 2099,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570281",
+      "title": "Helike",
+      "feature_types": [
+        "settlement",
+        "archaeological-site"
+      ],
+      "lat": 38.2220318,
+      "lon": 22.1318096,
+      "x_laea": -163575.84193094666,
+      "y_laea": -29204.542933325567,
+      "u": 0.3341247845539929,
+      "v": 0.507878360565388,
+      "min_date": -750,
+      "max_date": 300,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570282",
+      "title": "Helisson",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 37.612883,
+      "lon": 22.217753,
+      "x_laea": -157346.95914842124,
+      "y_laea": -96957.77925670249,
+      "u": 0.3404412262812224,
+      "v": 0.57658399912202,
+      "min_date": -750,
+      "max_date": 1999,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570285",
+      "title": "Hellenika",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 37.605456,
+      "lon": 24.346935,
+      "x_laea": 30634.998709781004,
+      "y_laea": -99234.74752256268,
+      "u": 0.5310656326214617,
+      "v": 0.578892974562432,
+      "min_date": -550,
+      "max_date": 2099,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570286",
+      "title": "Helos?",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 36.843247,
+      "lon": 22.60754,
+      "x_laea": -124201.76860617206,
+      "y_laea": -182952.81534599653,
+      "u": 0.37405233631613516,
+      "v": 0.6637878610750614,
+      "min_date": -750,
+      "max_date": 300,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570287",
+      "title": "Heraia",
+      "feature_types": [
+        "settlement",
+        "settlement-modern"
+      ],
+      "lat": 37.6134553,
+      "lon": 21.8637785,
+      "x_laea": -188589.31653324913,
+      "y_laea": -96234.9575738865,
+      "u": 0.3087596973887275,
+      "v": 0.5758510167882548,
+      "min_date": -750,
+      "max_date": 2099,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570288",
+      "title": "Heraion",
+      "feature_types": [
+        "sanctuary"
+      ],
+      "lat": 38.0281077406,
+      "lon": 22.8528187227,
+      "x_laea": -100717.6282571867,
+      "y_laea": -51757.33580547101,
+      "u": 0.3978665914895651,
+      "v": 0.5307481763793609,
+      "min_date": -750,
+      "max_date": 300,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570289",
+      "title": "Heraion (Argolis)",
+      "feature_types": [
+        "sanctuary"
+      ],
+      "lat": 37.6920941071,
+      "lon": 22.7747716429,
+      "x_laea": -108059.83937738782,
+      "y_laea": -88962.99405673961,
+      "u": 0.39042117145053784,
+      "v": 0.5684768318176436,
+      "min_date": -750,
+      "max_date": 2100,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570290",
+      "title": "Herakleia",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 37.687483,
+      "lon": 21.573479,
+      "x_laea": -213996.49461995345,
+      "y_laea": -87390.75748483621,
+      "u": 0.28299537247829076,
+      "v": 0.5668824944325018,
+      "min_date": -750,
+      "max_date": 300,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570291",
+      "title": "Hermai",
+      "feature_types": [
+        "temple"
+      ],
+      "lat": 37.32399,
+      "lon": 22.543094,
+      "x_laea": -129125.85560480756,
+      "y_laea": -129518.94548440116,
+      "u": 0.3690590317906518,
+      "v": 0.6096028752557759,
+      "min_date": -750,
+      "max_date": 300,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570292",
+      "title": "Hermion(e)",
+      "feature_types": [
+        "settlement",
+        "port"
+      ],
+      "lat": 37.385218,
+      "lon": 23.243591,
+      "x_laea": -66988.76576861486,
+      "y_laea": -123462.57460130614,
+      "u": 0.4320695781041927,
+      "v": 0.6034613704149914,
+      "min_date": -750,
+      "max_date": 300,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570294",
+      "title": "Hippola",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 36.503959,
+      "lon": 22.362287,
+      "x_laea": -146723.2149713108,
+      "y_laea": -220242.0030224398,
+      "u": 0.35121430764470013,
+      "v": 0.7016012201054722,
+      "min_date": -750,
+      "max_date": -30,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570296",
+      "title": "Hormina? M.",
+      "feature_types": [
+        "mountain",
+        "fort"
+      ],
+      "lat": 37.890278,
+      "lon": 21.141944,
+      "x_laea": -251348.49376142916,
+      "y_laea": -63805.1011432023,
+      "u": 0.24511831904672784,
+      "v": 0.5429652962636208,
+      "min_date": -550,
+      "max_date": 1453,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570301",
+      "title": "Hypana",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 37.538801,
+      "lon": 21.755423,
+      "x_laea": -198351.28304377332,
+      "y_laea": -104293.5547542544,
+      "u": 0.2988605076367745,
+      "v": 0.5840228930733263,
+      "min_date": -550,
+      "max_date": -30,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570302",
+      "title": "Hyperteleaton",
+      "feature_types": [
+        "sanctuary",
+        "temple-2"
+      ],
+      "lat": 36.732977,
+      "lon": 22.904198,
+      "x_laea": -97884.38534696132,
+      "y_laea": -195541.41348443372,
+      "u": 0.4007396610858867,
+      "v": 0.6765534162067169,
+      "min_date": -750,
+      "max_date": 2099,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570303",
+      "title": "Hypsous (settlement)",
+      "feature_types": [
+        "settlement",
+        "settlement-modern"
+      ],
+      "lat": 37.5560928,
+      "lon": 22.0831223,
+      "x_laea": -169359.75129694375,
+      "y_laea": -103023.24398849955,
+      "u": 0.3282595712017061,
+      "v": 0.5827347256430653,
+      "min_date": -750,
+      "max_date": 2099,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570305",
+      "title": "Hyrmine",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 37.886492,
+      "lon": 21.135668,
+      "x_laea": -251913.11101516988,
+      "y_laea": -64208.17317186424,
+      "u": 0.24454576500999967,
+      "v": 0.5433740342459861,
+      "min_date": -750,
+      "max_date": -30,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570306",
+      "title": "Hysiai",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 37.5200016,
+      "lon": 22.5862423,
+      "x_laea": -124974.28503561628,
+      "y_laea": -107825.47722017117,
+      "u": 0.3732689606803629,
+      "v": 0.5876044635121925,
+      "min_date": -750,
+      "max_date": 300,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570314",
+      "title": "Ioulis",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 37.640469,
+      "lon": 24.340442,
+      "x_laea": 30047.512219891105,
+      "y_laea": -95350.86326344142,
+      "u": 0.5304698878774228,
+      "v": 0.5749544948294587,
+      "min_date": -750,
+      "max_date": 640,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570315",
+      "title": "Ipnoi (mountain)",
+      "feature_types": [
+        "mountain",
+        "label"
+      ],
+      "lat": 37.5630925134,
+      "lon": 24.326227207,
+      "x_laea": 28822.864024717543,
+      "y_laea": -103943.15392330986,
+      "u": 0.5292280248931214,
+      "v": 0.5836675666838101,
+      "min_date": null,
+      "max_date": null,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570316",
+      "title": "Isthmia",
+      "feature_types": [
+        "settlement",
+        "sanctuary"
+      ],
+      "lat": 37.9158035,
+      "lon": 22.9931345,
+      "x_laea": -88534.21728830572,
+      "y_laea": -64365.40271594898,
+      "u": 0.41022126376558193,
+      "v": 0.5435334739541463,
+      "min_date": -750,
+      "max_date": 300,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570318",
+      "title": "Ithome (mountain)",
+      "feature_types": [
+        "mountain"
+      ],
+      "lat": 37.1857343,
+      "lon": 21.9249021,
+      "x_laea": -184243.82832373277,
+      "y_laea": -143819.91502693883,
+      "u": 0.3131662698046952,
+      "v": 0.6241048724697448,
+      "min_date": -750,
+      "max_date": 2100,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570323",
+      "title": "Kalamai",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 37.045209,
+      "lon": 22.178607,
+      "x_laea": -162023.31786197238,
+      "y_laea": -159884.41784816497,
+      "u": 0.3356991323390096,
+      "v": 0.6403951928193033,
+      "min_date": -330,
+      "max_date": 300,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "570324",
+      "title": "Kalathion (mountain)",
+      "feature_types": [
+        "mountain",
+        "label"
+      ],
+      "lat": 36.9266000153,
+      "lon": 22.1920133839,
+      "x_laea": -161082.6931685433,
+      "y_laea": -173068.37799543882,
+      "u": 0.33665297932420346,
+      "v": 0.6537644789195323,
+      "min_date": null,
+      "max_date": null,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "750203268",
+      "title": "Erechtheion",
+      "feature_types": [
+        "archaeological-site",
+        "temple-2"
+      ],
+      "lat": 37.9721057346,
+      "lon": 23.7264464477,
+      "x_laea": -24035.944862501816,
+      "y_laea": -58561.38268740721,
+      "u": 0.475626183637808,
+      "v": 0.5376478672452184,
+      "min_date": -550,
+      "max_date": 2100,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "116141527",
+      "title": "Sanctuary of Apollo Ismenios, Thebes",
+      "feature_types": [
+        "temple-2"
+      ],
+      "lat": 38.31647645,
+      "lon": 23.3224642,
+      "x_laea": -59252.111618520576,
+      "y_laea": -20154.939666252478,
+      "u": 0.43991498582961885,
+      "v": 0.49870154769432645,
+      "min_date": -550,
+      "max_date": -330,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "627870063",
+      "title": "Asklepieion of Pheneos",
+      "feature_types": [
+        "sanctuary"
+      ],
+      "lat": 37.9090420316,
+      "lon": 22.3075239881,
+      "x_laea": -148826.47459517966,
+      "y_laea": -64238.22375839563,
+      "u": 0.3490814826558157,
+      "v": 0.5434045072513903,
+      "min_date": null,
+      "max_date": null,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "364712046",
+      "title": "Harbor at Lechaion",
+      "feature_types": [
+        "harbor",
+        "port"
+      ],
+      "lat": 37.9336602229,
+      "lon": 22.8873879941,
+      "x_laea": -97808.26858627074,
+      "y_laea": -62277.20203619953,
+      "u": 0.4008168478142542,
+      "v": 0.5414159195918452,
+      "min_date": -750,
+      "max_date": 2100,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "757208100",
+      "title": "Zygouries (Corinthia)",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 37.7976618,
+      "lon": 22.7881495,
+      "x_laea": -106727.92404278669,
+      "y_laea": -77262.02216708768,
+      "u": 0.3917718094205143,
+      "v": 0.5566113802313205,
+      "min_date": -2000,
+      "max_date": -901,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "638739",
+      "title": "Alina? (island)",
+      "feature_types": [
+        "island",
+        "settlement"
+      ],
+      "lat": 36.7045423532,
+      "lon": 28.9340086582,
+      "x_laea": 440629.2348680775,
+      "y_laea": -187618.3599367127,
+      "u": 0.9468231274420474,
+      "v": 0.6685189888811142,
+      "min_date": -330,
+      "max_date": 2100,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "638747",
+      "title": "Antikragos (mountain)",
+      "feature_types": [
+        "mountain"
+      ],
+      "lat": 36.528333,
+      "lon": 29.185,
+      "x_laea": 464078.0136895999,
+      "y_laea": -205937.80821568047,
+      "u": 0.9706015240136376,
+      "v": 0.687095952289981,
+      "min_date": -330,
+      "max_date": 2100,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "638748",
+      "title": "Antiochia ad Maeandrum",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 37.873542,
+      "lon": 28.548284,
+      "x_laea": 399948.296038692,
+      "y_laea": -59724.263259734886,
+      "u": 0.9055703396635271,
+      "v": 0.5388270943437667,
+      "min_date": -330,
+      "max_date": 640,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "638753",
+      "title": "Aphrodisias",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 37.7085024666,
+      "lon": 28.7238151978,
+      "x_laea": 416292.855289575,
+      "y_laea": -77256.36223681585,
+      "u": 0.9221446531752666,
+      "v": 0.5566056407398274,
+      "min_date": -550,
+      "max_date": 2099,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "638757",
+      "title": "Apollonia Salbakes",
+      "feature_types": [
+        "settlement",
+        "archaeological-site"
+      ],
+      "lat": 37.5061878353,
+      "lon": 29.022701276,
+      "x_laea": 443803.16336437146,
+      "y_laea": -98308.01318369877,
+      "u": 0.9500416716165303,
+      "v": 0.5779532131874904,
+      "min_date": -330,
+      "max_date": 640,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "638767",
+      "title": "Artymnissos/Perdikiai",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 36.502931,
+      "lon": 29.129566,
+      "x_laea": 459275.193978158,
+      "y_laea": -209027.973561448,
+      "u": 0.9657311914206373,
+      "v": 0.690229555861524,
+      "min_date": -330,
+      "max_date": 300,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "638779",
+      "title": "Attouda",
+      "feature_types": [
+        "settlement",
+        "settlement-modern"
+      ],
+      "lat": 37.8390473333,
+      "lon": 28.8068786667,
+      "x_laea": 422857.2728062824,
+      "y_laea": -62402.4328133873,
+      "u": 0.9288013462236265,
+      "v": 0.5415429107288082,
+      "min_date": -330,
+      "max_date": 2100,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "638796",
+      "title": "Caunus",
+      "feature_types": [
+        "settlement",
+        "archaeological-site"
+      ],
+      "lat": 36.8252878635,
+      "lon": 28.6220848204,
+      "x_laea": 412153.389779234,
+      "y_laea": -175656.0012137407,
+      "u": 0.9179469995043229,
+      "v": 0.6563884761660822,
+      "min_date": -550,
+      "max_date": 1999,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "638817",
+      "title": "Daidala",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 36.751747,
+      "lon": 28.97686,
+      "x_laea": 444176.4394806953,
+      "y_laea": -182181.32328091364,
+      "u": 0.950420194847621,
+      "v": 0.6630055242030646,
+      "min_date": -330,
+      "max_date": 300,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "638838",
+      "title": "Euxine",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 36.837326,
+      "lon": 28.715749,
+      "x_laea": 420429.1288073077,
+      "y_laea": -173902.88480522597,
+      "u": 0.9263390699839977,
+      "v": 0.6546107163298402,
+      "min_date": -330,
+      "max_date": -30,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "638846",
+      "title": "Görle",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 37.54995,
+      "lon": 28.63242,
+      "x_laea": 409119.69689274876,
+      "y_laea": -95247.12574804187,
+      "u": 0.9148706622212466,
+      "v": 0.5748492990834756,
+      "min_date": -330,
+      "max_date": -30,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "638857",
+      "title": "Herakleia Salbakes",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 37.632878,
+      "lon": 29.003497,
+      "x_laea": 441357.04026784934,
+      "y_laea": -84350.59858714628,
+      "u": 0.9475611635485093,
+      "v": 0.5637996002459794,
+      "min_date": -330,
+      "max_date": 640,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "638860",
+      "title": "Hierapolis/Pamukkale",
+      "feature_types": [
+        "settlement",
+        "bath"
+      ],
+      "lat": 37.926925,
+      "lon": 29.127859,
+      "x_laea": 450517.45578904083,
+      "y_laea": -51144.40153318403,
+      "u": 0.9568503463533519,
+      "v": 0.5301266261353295,
+      "min_date": -330,
+      "max_date": 640,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "638861",
+      "title": "Hippoukome",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 36.8335245,
+      "lon": 29.0269935,
+      "x_laea": 448163.77318143233,
+      "y_laea": -172874.38016558962,
+      "u": 0.9544635782033618,
+      "v": 0.6535677540765332,
+      "min_date": -330,
+      "max_date": 640,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "638891",
+      "title": "Kalynda",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 36.750652,
+      "lon": 28.835859,
+      "x_laea": 431614.5511473297,
+      "y_laea": -182964.76353403227,
+      "u": 0.937681724978792,
+      "v": 0.6637999772178929,
+      "min_date": -550,
+      "max_date": 2099,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "638900",
+      "title": "Karmylessos?",
+      "feature_types": [
+        "settlement",
+        "archaeological-site"
+      ],
+      "lat": 36.5743717643,
+      "lon": 29.0902432003,
+      "x_laea": 455335.74590010225,
+      "y_laea": -201300.38200124653,
+      "u": 0.9617363668122353,
+      "v": 0.6823933381181466,
+      "min_date": -330,
+      "max_date": 300,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "638902",
+      "title": "Karpasyanda?",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 36.811802,
+      "lon": 28.603986,
+      "x_laea": 410614.0245131005,
+      "y_laea": -177231.29024089963,
+      "u": 0.9163859954944655,
+      "v": 0.6579859089146175,
+      "min_date": -550,
+      "max_date": -30,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "638942",
+      "title": "Kragos (mountain)",
+      "feature_types": [
+        "mountain"
+      ],
+      "lat": 36.3723594553,
+      "lon": 29.1936295478,
+      "x_laea": 465791.4097373616,
+      "y_laea": -223185.80641372243,
+      "u": 0.9723390051429526,
+      "v": 0.7045864043233584,
+      "min_date": -550,
+      "max_date": 2100,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "638947",
+      "title": "Krya",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 36.6975105,
+      "lon": 28.8686085,
+      "x_laea": 434836.1717215638,
+      "y_laea": -188704.8893945325,
+      "u": 0.9409486316352282,
+      "v": 0.6696207916031836,
+      "min_date": -550,
+      "max_date": 300,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "638955",
+      "title": "Laodicea ad Lycum/Diospolis/Roas",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 37.8359393239,
+      "lon": 29.1073887789,
+      "x_laea": 449275.4284124817,
+      "y_laea": -61333.549919553196,
+      "u": 0.9555908598897971,
+      "v": 0.5404590026271698,
+      "min_date": -550,
+      "max_date": 640,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "638963",
+      "title": "Lissa",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 36.664252,
+      "lon": 28.839144,
+      "x_laea": 432395.81894750835,
+      "y_laea": -192529.42115409832,
+      "u": 0.93847397500267,
+      "v": 0.6734990845229039,
+      "min_date": -330,
+      "max_date": 300,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "638971",
+      "title": "*Lyrna?",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 36.959598,
+      "lon": 29.020363,
+      "x_laea": 446831.62778054184,
+      "y_laea": -158927.6315701264,
+      "u": 0.9531127069330713,
+      "v": 0.6394249570673002,
+      "min_date": -330,
+      "max_date": -30,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "639040",
+      "title": "Pasanda",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 36.7810675,
+      "lon": 28.6928795,
+      "x_laea": 418701.6070737496,
+      "y_laea": -180244.04688489545,
+      "u": 0.9245872646051656,
+      "v": 0.6610410156559917,
+      "min_date": -550,
+      "max_date": 300,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "639061",
+      "title": "Pisilis/Panormos?",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 36.7030025,
+      "lon": 28.697899,
+      "x_laea": 419577.61652390513,
+      "y_laea": -188877.64742236803,
+      "u": 0.925475588055389,
+      "v": 0.6697959780778424,
+      "min_date": -330,
+      "max_date": 640,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "639096",
+      "title": "Sebastopolis/Saleia",
+      "feature_types": [
+        "settlement",
+        "settlement-modern"
+      ],
+      "lat": 37.4860374,
+      "lon": 29.1378305,
+      "x_laea": 454084.13212154806,
+      "y_laea": -99985.95065493521,
+      "u": 0.9604671591913414,
+      "v": 0.5796547373016916,
+      "min_date": -330,
+      "max_date": 2099,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "639108",
+      "title": "Sidyma",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 36.4095586716,
+      "lon": 29.1926182426,
+      "x_laea": 465476.42146682215,
+      "y_laea": -219067.07667626234,
+      "u": 0.9720195891055847,
+      "v": 0.7004097779065218,
+      "min_date": -330,
+      "max_date": 640,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "639123",
+      "title": "*Syneta?",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 37.907299,
+      "lon": 28.73706,
+      "x_laea": 416337.62900068326,
+      "y_laea": -55148.906093455356,
+      "u": 0.9221900562671211,
+      "v": 0.5341874217201074,
+      "min_date": -330,
+      "max_date": -30,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "639125",
+      "title": "Tabai",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 37.442628,
+      "lon": 28.856503,
+      "x_laea": 429502.4324444689,
+      "y_laea": -106137.61688891995,
+      "u": 0.9355399163794973,
+      "v": 0.585892877053067,
+      "min_date": -330,
+      "max_date": 640,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "639133",
+      "title": "Telandros",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 36.6745405,
+      "lon": 28.91627,
+      "x_laea": 439219.40743464,
+      "y_laea": -191028.44638331447,
+      "u": 0.9453934821686223,
+      "v": 0.6719770106607506,
+      "min_date": -550,
+      "max_date": 300,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "639137",
+      "title": "Telmessos",
+      "feature_types": [
+        "settlement",
+        "settlement-modern"
+      ],
+      "lat": 36.620899,
+      "lon": 29.105772,
+      "x_laea": 456445.9081580617,
+      "y_laea": -196066.257825827,
+      "u": 0.9628621345389682,
+      "v": 0.6770856382462097,
+      "min_date": -550,
+      "max_date": 2100,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "639152",
+      "title": "Tripolis ad Maeandrum/Apollonia ad Maeandrum/Antoniopolis",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 38.050474,
+      "lon": 28.9608765,
+      "x_laea": 435135.0440844316,
+      "y_laea": -38241.279840210984,
+      "u": 0.941251705224802,
+      "v": 0.5170421262147881,
+      "min_date": -330,
+      "max_date": 850,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "322517289",
+      "title": "Asklepieion and Lerna",
+      "feature_types": [
+        "sanctuary",
+        "temple-2"
+      ],
+      "lat": 37.9106275,
+      "lon": 22.8772885,
+      "x_laea": -98726.88600780595,
+      "y_laea": -64822.900267188976,
+      "u": 0.39988531745554795,
+      "v": 0.5439974025146362,
+      "min_date": -750,
+      "max_date": 2100,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "346004679",
+      "title": "Asklepieion at Zea",
+      "feature_types": [
+        "sanctuary",
+        "archaeological-site"
+      ],
+      "lat": 37.9369820699,
+      "lon": 23.6531139885,
+      "x_laea": -30493.84802661485,
+      "y_laea": -62438.37011513161,
+      "u": 0.4690775022064209,
+      "v": 0.541579353198546,
+      "min_date": -550,
+      "max_date": 2099,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "568838229",
+      "title": "Quartier du Stade at Delos",
+      "feature_types": [
+        "settlement",
+        "architecturalcomplex",
+        "district"
+      ],
+      "lat": 37.4059298724,
+      "lon": 25.2740664663,
+      "x_laea": 112798.92240378224,
+      "y_laea": -120663.52556787437,
+      "u": 0.614384528515546,
+      "v": 0.6006229753562611,
+      "min_date": -330,
+      "max_date": -30,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "458012868",
+      "title": "Kalamianos",
+      "feature_types": [
+        "settlement"
+      ],
+      "lat": 37.758142,
+      "lon": 23.153172,
+      "x_laea": -74621.65985011788,
+      "y_laea": -82004.95982684923,
+      "u": 0.4243293889949699,
+      "v": 0.5614209890150678,
+      "min_date": -1600,
+      "max_date": -1200,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "319662579",
+      "title": "Temple of Dionysos at Teos",
+      "feature_types": [
+        "temple-2"
+      ],
+      "lat": 38.1772280065,
+      "lon": 26.7848776712,
+      "x_laea": 243960.6974914275,
+      "y_laea": -32158.85344132853,
+      "u": 0.7473900349773642,
+      "v": 0.5108741995977573,
+      "min_date": -330,
+      "max_date": 300,
+      "uri": ""
+    },
+    {
+      "pleiades_id": "935764097",
+      "title": "Sanctuary of Kodros, Neleus and Basile at Athens",
+      "feature_types": [
+        "sanctuary"
+      ],
+      "lat": 37.967689,
+      "lon": 23.729282,
+      "x_laea": -23788.22574838653,
+      "y_laea": -59052.35210847783,
+      "u": 0.47587738492119386,
+      "v": 0.5381457381871383,
+      "min_date": -550,
+      "max_date": -330,
+      "uri": ""
+    }
+  ]
+}

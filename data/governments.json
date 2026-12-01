@@ -1,0 +1,91 @@
+{
+  "governments": [
+    {
+      "id": "monarchy",
+      "name": "Царская власть (Басилея)",
+      "influence_cost": 0,
+      "buffs": {
+        "army_morale": 0.15,
+        "army_recruit_cost": -0.10,
+        "war_stability": 0.20
+      },
+      "debuffs": {
+        "knowledge_gain": -0.15,
+        "trade_income": -0.10
+      },
+      "requirements": {
+        "always_available": true
+      }
+    },
+    {
+      "id": "oligarchy",
+      "name": "Олигархия (Аристократия)",
+      "influence_cost": 40,
+      "buffs": {
+        "treasury_income": 0.15,
+        "trade_income": 0.15,
+        "senator_economy_bonus": 0.20
+      },
+      "debuffs": {
+        "assimilation_speed": -0.25,
+        "citizen_militia_size": -0.15
+      },
+      "requirements": {
+        "min_senators": 15,
+        "min_treasury": 150
+      }
+    },
+    {
+      "id": "tyranny",
+      "name": "Тирания",
+      "influence_cost": 30,
+      "buffs": {
+        "production_gain": 0.30,
+        "building_speed": 0.25,
+        "law_change_instant": true
+      },
+      "debuffs": {
+        "influence_gain": -0.25,
+        "knowledge_gain": -0.15,
+        "citizen_unrest": 0.15
+      },
+      "requirements": {
+        "available_on_crisis_or_war": true
+      }
+    },
+    {
+      "id": "democracy",
+      "name": "Демократия",
+      "influence_cost": 60,
+      "buffs": {
+        "knowledge_gain": 0.30,
+        "influence_gain": 0.25,
+        "assimilation_speed": 0.25
+      },
+      "debuffs": {
+        "army_upkeep": 0.20,
+        "senate_approval_required": true
+      },
+      "requirements": {
+        "required_tech": "pol_05_political_reforms",
+        "max_slaves_ratio": 0.40
+      }
+    },
+    {
+      "id": "federation",
+      "name": "Федерация (Союзный строй)",
+      "influence_cost": 75,
+      "buffs": {
+        "vassal_stability": 0.30,
+        "diplomacy_bonus": 0.25,
+        "province_upkeep_reduction": 0.20
+      },
+      "debuffs": {
+        "central_tax_efficiency": -0.15
+      },
+      "requirements": {
+        "required_tech": "pol_08_alliances_vassals"
+      }
+    }
+  ]
+}

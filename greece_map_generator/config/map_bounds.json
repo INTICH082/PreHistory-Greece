@@ -1,0 +1,25 @@
+{
+  "region_name": "Ancient Greece (15 Provinces)",
+  "provinces_source_file": "../data/provinces.json",
+  "bounds_wgs84": {
+    "lon_min": 18.8,
+    "lon_max": 29.2,
+    "lat_min": 34.4,
+    "lat_max": 42.1
+  },
+  "extensible_presets": {
+    "greece_15_provinces": {
+      "lon_min": 18.8,
+      "lon_max": 29.2,
+      "lat_min": 34.4,
+      "lat_max": 42.1
+    },
+    "expanded_mediterranean": {
+      "lon_min": 12.0,
+      "lon_max": 35.0,
+      "lat_min": 34.0,
+      "lat_max": 43.5,
+      "notes": "Includes Southern Italy (Magna Graecia), Cyprus, wider Balkans and Anatolia"
+    }
+  }
+}

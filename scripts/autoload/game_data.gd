@@ -1,0 +1,143 @@
+extends Node
+
+## Загрузчик и хранилище всех исходных данных игры из res://data/.
+
+var config: Dictionary = {}
+var primary_resources: Array = []
+var trade_resources: Array = []
+var provinces: Array = []
+var provinces_by_id: Dictionary = {}
+var cities: Array = []
+var cities_by_id: Dictionary = {}
+var cities_by_province: Dictionary = {}
+var governments: Array = []
+var governments_by_id: Dictionary = {}
+var laws: Array = []
+var laws_by_id: Dictionary = {}
+var tech_branches: Dictionary = {}
+var technologies_by_id: Dictionary = {}
+var buildings: Array = []
+var buildings_by_id: Dictionary = {}
+var biomes: Array = []
+var biomes_by_id: Dictionary = {}
+
+
+func _ready() -> void:
+	load_all_data()
+
+
+func load_all_data() -> void:
+	config = _load_json("res://data/config.json")
+
+	var res_data: Dictionary = _load_json("res://data/resources.json")
+	primary_resources = res_data.get("primary_resources", [])
+	trade_resources = res_data.get("trade_resources", [])
+
+	var prov_data: Dictionary = _load_json("res://data/provinces.json")
+	provinces = prov_data.get("provinces", [])
+	provinces_by_id.clear()
+	for p_var in provinces:
+		var p: Dictionary = p_var
+		provinces_by_id[str(p["id"])] = p
+
+	var city_data: Dictionary = _load_json("res://data/cities.json")
+	cities = city_data.get("cities", [])
+	cities_by_id.clear()
+	cities_by_province.clear()
+	for p_var in provinces:
+		var p: Dictionary = p_var
+		cities_by_province[str(p["id"])] = []
+	for c_var in cities:
+		var c: Dictionary = c_var
+		var cid: String = str(c["id"])
+		var pid: String = str(c["province_id"])
+		cities_by_id[cid] = c
+		if not cities_by_province.has(pid):
+			cities_by_province[pid] = []
+		var plist: Array = cities_by_province[pid]
+		plist.append(c)
+
+	var gov_data: Dictionary = _load_json("res://data/governments.json")
+	governments = gov_data.get("governments", [])
+	governments_by_id.clear()
+	for g_var in governments:
+		var g: Dictionary = g_var
+		governments_by_id[str(g["id"])] = g
+
+	var law_data: Dictionary = _load_json("res://data/laws.json")
+	laws = law_data.get("laws", [])
+	laws_by_id.clear()
+	for l_var in laws:
+		var l: Dictionary = l_var
+		laws_by_id[str(l["id"])] = l
+
+	var tech_data: Dictionary = _load_json("res://data/technologies.json")
+	tech_branches = tech_data.get("branches", {})
+	technologies_by_id.clear()
+	for branch_id_var in tech_branches.keys():
+		var branch: Dictionary = tech_branches[branch_id_var]
+		for tech_var in branch.get("technologies", []):
+			var tech: Dictionary = tech_var
+			technologies_by_id[str(tech["id"])] = tech
+
+	var bld_data: Dictionary = _load_json("res://data/buildings.json")
+	buildings = bld_data.get("buildings", [])
+	buildings_by_id.clear()
+	for b_var in buildings:
+		var b: Dictionary = b_var
+		buildings_by_id[str(b["id"])] = b
+
+	var bio_data: Dictionary = _load_json("res://data/biomes.json")
+	biomes = bio_data.get("biomes", [])
+	biomes_by_id.clear()
+	for bio_var in biomes:
+		var bio: Dictionary = bio_var
+		biomes_by_id[str(bio["id"])] = bio
+
+
+func _load_json(path: String) -> Dictionary:
+	if not FileAccess.file_exists(path):
+		push_error("GameData: не найден файл данных: %s" % path)
+		return {}
+	var file: FileAccess = FileAccess.open(path, FileAccess.READ)
+	if file == null:
+		push_error("GameData: не удалось открыть файл: %s" % path)
+		return {}
+	var text: String = file.get_as_text()
+	var parsed: Variant = JSON.parse_string(text)
+	if typeof(parsed) != TYPE_DICTIONARY:
+		push_error("GameData: ошибка парсинга JSON в %s" % path)
+		return {}
+	return parsed as Dictionary
+
+
+func get_province(province_id: String) -> Dictionary:
+	return provinces_by_id.get(province_id, {})
+
+
+func get_city(city_id: String) -> Dictionary:
+	return cities_by_id.get(city_id, {})
+
+
+func get_province_cities(province_id: String) -> Array:
+	return cities_by_province.get(province_id, [])
+
+
+func get_government(gov_id: String) -> Dictionary:
+	return governments_by_id.get(gov_id, {})
+
+
+func get_law(law_id: String) -> Dictionary:
+	return laws_by_id.get(law_id, {})
+
+
+func get_technology(tech_id: String) -> Dictionary:
+	return technologies_by_id.get(tech_id, {})
+
+
+func get_building(building_id: String) -> Dictionary:
+	return buildings_by_id.get(building_id, {})
+
+
+func get_biome(biome_id: String) -> Dictionary:
+	return biomes_by_id.get(biome_id, {})

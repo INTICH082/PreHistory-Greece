@@ -1,0 +1,18 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# OS & temporary files
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak
+
+# Python map generator cache & venv
+greece_map_generator/.venv/
+greece_map_generator/__pycache__/
+greece_map_generator/*/__pycache__/
+greece_map_generator/source_data/
+greece_map_generator/intermediate/
+greece_map_generator/output/
+

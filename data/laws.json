@@ -1,0 +1,131 @@
+{
+  "laws": [
+    {
+      "id": "taxation",
+      "name": "Налоговый закон",
+      "options": [
+        {
+          "id": "low_taxes",
+          "name": "Низкие налоги",
+          "influence_cost": 15,
+          "buffs": { "citizen_growth": 0.15, "stability": 0.10 },
+          "debuffs": { "treasury_income": -0.20 }
+        },
+        {
+          "id": "balanced_taxes",
+          "name": "Умеренные налоги",
+          "influence_cost": 10,
+          "buffs": { "treasury_income": 0.0 },
+          "debuffs": {}
+        },
+        {
+          "id": "high_taxes",
+          "name": "Высокие налоги",
+          "influence_cost": 20,
+          "buffs": { "treasury_income": 0.30 },
+          "debuffs": { "citizen_growth": -0.15, "production_gain": -0.10 }
+        }
+      ]
+    },
+    {
+      "id": "military_service",
+      "name": "Воинский закон",
+      "options": [
+        {
+          "id": "citizen_militia",
+          "name": "Ополчение граждан",
+          "influence_cost": 15,
+          "buffs": { "army_upkeep": -0.25 },
+          "debuffs": { "production_gain": -0.15, "army_power": -0.10 }
+        },
+        {
+          "id": "professional_army",
+          "name": "Профессиональная армия",
+          "influence_cost": 25,
+          "buffs": { "army_power": 0.20, "army_morale": 0.15 },
+          "debuffs": { "army_upkeep": 0.25 }
+        }
+      ]
+    },
+    {
+      "id": "citizenship_assimilation",
+      "name": "Закон о гражданстве и ассимиляции",
+      "options": [
+        {
+          "id": "closed_polis",
+          "name": "Закрытый полис",
+          "influence_cost": 15,
+          "buffs": { "influence_gain": 0.10, "stability": 0.10 },
+          "debuffs": { "assimilation_speed": -0.40 }
+        },
+        {
+          "id": "open_assimilation",
+          "name": "Открытая ассимиляция",
+          "influence_cost": 25,
+          "buffs": { "assimilation_speed": 0.50 },
+          "debuffs": { "treasury_income": -0.10, "stability": -0.05 }
+        }
+      ]
+    },
+    {
+      "id": "trade_policy",
+      "name": "Торговый закон",
+      "options": [
+        {
+          "id": "protectionism",
+          "name": "Протекционизм",
+          "influence_cost": 15,
+          "buffs": { "internal_market_stability": 0.20, "production_gain": 0.10 },
+          "debuffs": { "export_income": -0.15 }
+        },
+        {
+          "id": "free_trade",
+          "name": "Свободная торговля",
+          "influence_cost": 20,
+          "buffs": { "export_income": 0.25, "diplomacy_relations": 0.10 },
+          "debuffs": { "blockade_vulnerability": 0.20 }
+        }
+      ]
+    },
+    {
+      "id": "labor_land",
+      "name": "Закон о труде и земле",
+      "options": [
+        {
+          "id": "agrarian_focus",
+          "name": "Аграрный упор",
+          "influence_cost": 15,
+          "buffs": { "food_gain": 0.25 },
+          "debuffs": { "mining_output": -0.10 }
+        },
+        {
+          "id": "industrial_focus",
+          "name": "Ремесленно-рудный упор",
+          "influence_cost": 20,
+          "buffs": { "production_gain": 0.20, "trade_resource_extraction": 0.15 },
+          "debuffs": { "food_gain": -0.15 }
+        }
+      ]
+    },
+    {
+      "id": "judiciary",
+      "name": "Судебный закон",
+      "options": [
+        {
+          "id": "strict_order",
+          "name": "Жёсткие меры",
+          "influence_cost": 20,
+          "buffs": { "slaves_debuff_reduction": 0.35 },
+          "debuffs": { "influence_gain": -0.15, "knowledge_gain": -0.10 }
+        },
+        {
+          "id": "soft_law",
+          "name": "Мягкое право",
+          "influence_cost": 15,
+          "buffs": { "influence_gain": 0.15, "knowledge_gain": 0.15 },
+          "debuffs": { "slaves_unrest_risk": 0.20 }
+        }
+      ]
+    }
+  ]
+}

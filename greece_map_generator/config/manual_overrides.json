@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "description": "Manual territory overrides preserved across procedural regeneration.",
+  "locked_boundaries": [],
+  "vertex_edits": {},
+  "island_reassignments": {}
+}

@@ -1,0 +1,837 @@
+{
+  "total_provinces": 15,
+  "timeline": {
+    "valid_from": -800,
+    "valid_to": -400,
+    "total_turns": 200,
+    "years_per_turn": 2,
+    "has_era_splits": false,
+    "periods": [
+      {
+        "id": "prehistory_greece_continuous",
+        "name": "Древняя Греция (800–400 гг. до н.э.)",
+        "valid_from": -800,
+        "valid_to": -400,
+        "note": "Единая непрерывная кампания из 200 ходов (1 ход = 2 года) без деления на эпохи."
+      }
+    ]
+  },
+  "provinces": [
+    {
+      "id": "attica",
+      "numeric_id": 1,
+      "province_name": "Аттика",
+      "country_name": "Афины",
+      "capital": "Афины",
+      "color_hex": "#3B82F6",
+      "is_coastal_expected": true,
+      "is_coastal_actual": true,
+      "dominant_biome": "island_archipelago",
+      "biome_shares": {
+        "coastal_plain": 0.116,
+        "fertile_valley": 0.074,
+        "mediterranean_hills": 0.008,
+        "forested_highlands": 0.065,
+        "mountain_ridge": 0.017,
+        "island_archipelago": 0.72
+      },
+      "land_neighbors_actual": [
+        "boeotia",
+        "corinthia"
+      ],
+      "game_neighbors": [
+        "boeotia",
+        "corinthia",
+        "ionia",
+        "crete"
+      ],
+      "area_km2": 8559.37,
+      "capital_uv": [
+        0.47556,
+        0.53772
+      ],
+      "label_uv": [
+        0.49289,
+        0.47778
+      ],
+      "valid_from": -800,
+      "valid_to": -400,
+      "boundary_status": "procedural_reconstruction",
+      "locked_boundary": false,
+      "confidence": 0.72,
+      "terrain_stats": {
+        "mean_elevation_m": 244.4,
+        "max_elevation_m": 1638.7,
+        "fertility": 0.386,
+        "forest_cover": 0.47,
+        "pasture": 0.455,
+        "passability": 0.618,
+        "water_availability": 0.244,
+        "fishing_potential": 0.83,
+        "mineral_potential": 0.403,
+        "trade_potential": 0.924
+      }
+    },
+    {
+      "id": "sparta",
+      "numeric_id": 2,
+      "province_name": "Спарта",
+      "country_name": "Спарта",
+      "capital": "Спарта",
+      "color_hex": "#DC2626",
+      "is_coastal_expected": false,
+      "is_coastal_actual": false,
+      "dominant_biome": "forested_highlands",
+      "biome_shares": {
+        "fertile_valley": 0.083,
+        "mediterranean_hills": 0.001,
+        "forested_highlands": 0.588,
+        "mountain_ridge": 0.329
+      },
+      "land_neighbors_actual": [
+        "argolis",
+        "corinthia",
+        "laconia",
+        "messenia"
+      ],
+      "game_neighbors": [
+        "laconia",
+        "messenia",
+        "argolis"
+      ],
+      "area_km2": 4470.15,
+      "capital_uv": [
+        0.35846,
+        0.6374
+      ],
+      "label_uv": [
+        0.3517,
+        0.60773
+      ],
+      "valid_from": -800,
+      "valid_to": -400,
+      "boundary_status": "procedural_reconstruction",
+      "locked_boundary": false,
+      "confidence": 0.72,
+      "terrain_stats": {
+        "mean_elevation_m": 792.8,
+        "max_elevation_m": 2228.9,
+        "fertility": 0.158,
+        "forest_cover": 0.538,
+        "pasture": 0.393,
+        "passability": 0.359,
+        "water_availability": 0.037,
+        "fishing_potential": 0.0,
+        "mineral_potential": 0.746,
+        "trade_potential": 0.422
+      }
+    },
+    {
+      "id": "laconia",
+      "numeric_id": 3,
+      "province_name": "Лакония",
+      "country_name": "Лакония",
+      "capital": "Гитий",
+      "color_hex": "#EA580C",
+      "is_coastal_expected": true,
+      "is_coastal_actual": true,
+      "dominant_biome": "forested_highlands",
+      "biome_shares": {
+        "coastal_plain": 0.266,
+        "fertile_valley": 0.153,
+        "mediterranean_hills": 0.09,
+        "forested_highlands": 0.314,
+        "mountain_ridge": 0.045,
+        "island_archipelago": 0.132
+      },
+      "land_neighbors_actual": [
+        "argolis",
+        "messenia",
+        "sparta"
+      ],
+      "game_neighbors": [
+        "sparta",
+        "argolis",
+        "crete"
+      ],
+      "area_km2": 2423.81,
+      "capital_uv": [
+        0.37001,
+        0.67297
+      ],
+      "label_uv": [
+        0.3602,
+        0.67528
+      ],
+      "valid_from": -800,
+      "valid_to": -400,
+      "boundary_status": "procedural_reconstruction",
+      "locked_boundary": false,
+      "confidence": 0.72,
+      "terrain_stats": {
+        "mean_elevation_m": 309.0,
+        "max_elevation_m": 1604.8,
+        "fertility": 0.348,
+        "forest_cover": 0.498,
+        "pasture": 0.439,
+        "passability": 0.568,
+        "water_availability": 0.234,
+        "fishing_potential": 0.641,
+        "mineral_potential": 0.443,
+        "trade_potential": 0.914
+      }
+    },
+    {
+      "id": "epirus",
+      "numeric_id": 4,
+      "province_name": "Эпир",
+      "country_name": "Эпир",
+      "capital": "Додона",
+      "color_hex": "#16A34A",
+      "is_coastal_expected": true,
+      "is_coastal_actual": true,
+      "dominant_biome": "forested_highlands",
+      "biome_shares": {
+        "coastal_plain": 0.105,
+        "fertile_valley": 0.236,
+        "mediterranean_hills": 0.022,
+        "forested_highlands": 0.365,
+        "mountain_ridge": 0.243,
+        "island_archipelago": 0.03
+      },
+      "land_neighbors_actual": [
+        "macedonia",
+        "phocis",
+        "thessaly"
+      ],
+      "game_neighbors": [
+        "macedonia",
+        "thessaly",
+        "phocis"
+      ],
+      "area_km2": 32520.6,
+      "capital_uv": [
+        0.22007,
+        0.35557
+      ],
+      "label_uv": [
+        0.13464,
+        0.22602
+      ],
+      "valid_from": -800,
+      "valid_to": -400,
+      "boundary_status": "procedural_reconstruction",
+      "locked_boundary": false,
+      "confidence": 0.72,
+      "terrain_stats": {
+        "mean_elevation_m": 539.7,
+        "max_elevation_m": 2492.8,
+        "fertility": 0.359,
+        "forest_cover": 0.524,
+        "pasture": 0.371,
+        "passability": 0.469,
+        "water_availability": 0.516,
+        "fishing_potential": 0.141,
+        "mineral_potential": 0.587,
+        "trade_potential": 0.894
+      }
+    },
+    {
+      "id": "macedonia",
+      "numeric_id": 5,
+      "province_name": "Македония",
+      "country_name": "Македония",
+      "capital": "Пелла",
+      "color_hex": "#F59E0B",
+      "is_coastal_expected": true,
+      "is_coastal_actual": true,
+      "dominant_biome": "forested_highlands",
+      "biome_shares": {
+        "coastal_plain": 0.016,
+        "fertile_valley": 0.111,
+        "mediterranean_hills": 0.001,
+        "forested_highlands": 0.497,
+        "mountain_ridge": 0.374
+      },
+      "land_neighbors_actual": [
+        "chalcidice_thrace",
+        "epirus",
+        "thessaly"
+      ],
+      "game_neighbors": [
+        "epirus",
+        "thessaly",
+        "chalcidice_thrace"
+      ],
+      "area_km2": 66097.99,
+      "capital_uv": [
+        0.37373,
+        0.22282
+      ],
+      "label_uv": [
+        0.28845,
+        0.16602
+      ],
+      "valid_from": -800,
+      "valid_to": -400,
+      "boundary_status": "procedural_reconstruction",
+      "locked_boundary": false,
+      "confidence": 0.72,
+      "terrain_stats": {
+        "mean_elevation_m": 811.1,
+        "max_elevation_m": 2773.7,
+        "fertility": 0.318,
+        "forest_cover": 0.578,
+        "pasture": 0.393,
+        "passability": 0.388,
+        "water_availability": 0.552,
+        "fishing_potential": 0.01,
+        "mineral_potential": 0.757,
+        "trade_potential": 0.878
+      }
+    },
+    {
+      "id": "crete",
+      "numeric_id": 6,
+      "province_name": "Крит",
+      "country_name": "Крит",
+      "capital": "Кносс",
+      "color_hex": "#0EA5E9",
+      "is_coastal_expected": true,
+      "is_coastal_actual": true,
+      "dominant_biome": "island_archipelago",
+      "biome_shares": {
+        "mountain_ridge": 0.165,
+        "island_archipelago": 0.835
+      },
+      "land_neighbors_actual": [],
+      "game_neighbors": [
+        "laconia",
+        "attica",
+        "rhodes"
+      ],
+      "area_km2": 8346.76,
+      "capital_uv": [
+        0.60731,
+        0.83789
+      ],
+      "label_uv": [
+        0.54357,
+        0.83719
+      ],
+      "valid_from": -800,
+      "valid_to": -400,
+      "boundary_status": "procedural_reconstruction",
+      "locked_boundary": false,
+      "confidence": 0.72,
+      "terrain_stats": {
+        "mean_elevation_m": 480.6,
+        "max_elevation_m": 2362.0,
+        "fertility": 0.283,
+        "forest_cover": 0.514,
+        "pasture": 0.426,
+        "passability": 0.484,
+        "water_availability": 0.188,
+        "fishing_potential": 0.349,
+        "mineral_potential": 0.55,
+        "trade_potential": 0.897
+      }
+    },
+    {
+      "id": "thessaly",
+      "numeric_id": 7,
+      "province_name": "Фессалия",
+      "country_name": "Фессалия",
+      "capital": "Лариса",
+      "color_hex": "#84CC16",
+      "is_coastal_expected": true,
+      "is_coastal_actual": true,
+      "dominant_biome": "forested_highlands",
+      "biome_shares": {
+        "coastal_plain": 0.032,
+        "fertile_valley": 0.312,
+        "mediterranean_hills": 0.009,
+        "forested_highlands": 0.418,
+        "mountain_ridge": 0.215,
+        "island_archipelago": 0.014
+      },
+      "land_neighbors_actual": [
+        "epirus",
+        "macedonia",
+        "phocis"
+      ],
+      "game_neighbors": [
+        "macedonia",
+        "epirus",
+        "phocis",
+        "boeotia"
+      ],
+      "area_km2": 18066.33,
+      "capital_uv": [
+        0.36238,
+        0.34886
+      ],
+      "label_uv": [
+        0.32968,
+        0.34512
+      ],
+      "valid_from": -800,
+      "valid_to": -400,
+      "boundary_status": "procedural_reconstruction",
+      "locked_boundary": false,
+      "confidence": 0.72,
+      "terrain_stats": {
+        "mean_elevation_m": 563.8,
+        "max_elevation_m": 2572.6,
+        "fertility": 0.391,
+        "forest_cover": 0.566,
+        "pasture": 0.455,
+        "passability": 0.515,
+        "water_availability": 0.514,
+        "fishing_potential": 0.092,
+        "mineral_potential": 0.602,
+        "trade_potential": 0.903
+      }
+    },
+    {
+      "id": "argolis",
+      "numeric_id": 8,
+      "province_name": "Арголида",
+      "country_name": "Микены (Аргос)",
+      "capital": "Микены",
+      "color_hex": "#F43F5E",
+      "is_coastal_expected": true,
+      "is_coastal_actual": true,
+      "dominant_biome": "forested_highlands",
+      "biome_shares": {
+        "coastal_plain": 0.191,
+        "fertile_valley": 0.102,
+        "mediterranean_hills": 0.073,
+        "forested_highlands": 0.537,
+        "mountain_ridge": 0.05,
+        "island_archipelago": 0.047
+      },
+      "land_neighbors_actual": [
+        "corinthia",
+        "laconia",
+        "sparta"
+      ],
+      "game_neighbors": [
+        "corinthia",
+        "sparta",
+        "laconia",
+        "messenia"
+      ],
+      "area_km2": 3568.24,
+      "capital_uv": [
+        0.38884,
+        0.5641
+      ],
+      "label_uv": [
+        0.43858,
+        0.59512
+      ],
+      "valid_from": -800,
+      "valid_to": -400,
+      "boundary_status": "procedural_reconstruction",
+      "locked_boundary": false,
+      "confidence": 0.72,
+      "terrain_stats": {
+        "mean_elevation_m": 398.1,
+        "max_elevation_m": 1725.6,
+        "fertility": 0.29,
+        "forest_cover": 0.534,
+        "pasture": 0.427,
+        "passability": 0.502,
+        "water_availability": 0.176,
+        "fishing_potential": 0.436,
+        "mineral_potential": 0.499,
+        "trade_potential": 0.9
+      }
+    },
+    {
+      "id": "corinthia",
+      "numeric_id": 9,
+      "province_name": "Коринфия",
+      "country_name": "Коринф",
+      "capital": "Коринф",
+      "color_hex": "#A855F7",
+      "is_coastal_expected": true,
+      "is_coastal_actual": true,
+      "dominant_biome": "forested_highlands",
+      "biome_shares": {
+        "coastal_plain": 0.2,
+        "fertile_valley": 0.175,
+        "mediterranean_hills": 0.026,
+        "forested_highlands": 0.388,
+        "mountain_ridge": 0.21
+      },
+      "land_neighbors_actual": [
+        "argolis",
+        "attica",
+        "boeotia",
+        "messenia",
+        "phocis",
+        "sparta"
+      ],
+      "game_neighbors": [
+        "attica",
+        "boeotia",
+        "argolis",
+        "phocis"
+      ],
+      "area_km2": 9135.53,
+      "capital_uv": [
+        0.40002,
+        0.54451
+      ],
+      "label_uv": [
+        0.32674,
+        0.54595
+      ],
+      "valid_from": -800,
+      "valid_to": -400,
+      "boundary_status": "procedural_reconstruction",
+      "locked_boundary": false,
+      "confidence": 0.72,
+      "terrain_stats": {
+        "mean_elevation_m": 525.4,
+        "max_elevation_m": 2271.8,
+        "fertility": 0.274,
+        "forest_cover": 0.48,
+        "pasture": 0.396,
+        "passability": 0.491,
+        "water_availability": 0.139,
+        "fishing_potential": 0.182,
+        "mineral_potential": 0.578,
+        "trade_potential": 0.898
+      }
+    },
+    {
+      "id": "boeotia",
+      "numeric_id": 10,
+      "province_name": "Беотия",
+      "country_name": "Фивы",
+      "capital": "Фивы",
+      "color_hex": "#6366F1",
+      "is_coastal_expected": true,
+      "is_coastal_actual": true,
+      "dominant_biome": "forested_highlands",
+      "biome_shares": {
+        "coastal_plain": 0.104,
+        "fertile_valley": 0.34,
+        "mediterranean_hills": 0.038,
+        "forested_highlands": 0.403,
+        "mountain_ridge": 0.071,
+        "island_archipelago": 0.044
+      },
+      "land_neighbors_actual": [
+        "attica",
+        "corinthia",
+        "phocis"
+      ],
+      "game_neighbors": [
+        "attica",
+        "corinthia",
+        "phocis",
+        "thessaly"
+      ],
+      "area_km2": 4979.54,
+      "capital_uv": [
+        0.4396,
+        0.49824
+      ],
+      "label_uv": [
+        0.42175,
+        0.49005
+      ],
+      "valid_from": -800,
+      "valid_to": -400,
+      "boundary_status": "procedural_reconstruction",
+      "locked_boundary": false,
+      "confidence": 0.72,
+      "terrain_stats": {
+        "mean_elevation_m": 358.3,
+        "max_elevation_m": 2300.7,
+        "fertility": 0.339,
+        "forest_cover": 0.509,
+        "pasture": 0.503,
+        "passability": 0.592,
+        "water_availability": 0.149,
+        "fishing_potential": 0.208,
+        "mineral_potential": 0.474,
+        "trade_potential": 0.918
+      }
+    },
+    {
+      "id": "messenia",
+      "numeric_id": 11,
+      "province_name": "Мессения",
+      "country_name": "Мессения",
+      "capital": "Мессена",
+      "color_hex": "#10B981",
+      "is_coastal_expected": true,
+      "is_coastal_actual": true,
+      "dominant_biome": "forested_highlands",
+      "biome_shares": {
+        "coastal_plain": 0.201,
+        "fertile_valley": 0.242,
+        "mediterranean_hills": 0.042,
+        "forested_highlands": 0.448,
+        "mountain_ridge": 0.058,
+        "island_archipelago": 0.008
+      },
+      "land_neighbors_actual": [
+        "corinthia",
+        "laconia",
+        "sparta"
+      ],
+      "game_neighbors": [
+        "sparta",
+        "argolis"
+      ],
+      "area_km2": 2950.12,
+      "capital_uv": [
+        0.31273,
+        0.62527
+      ],
+      "label_uv": [
+        0.30932,
+        0.63241
+      ],
+      "valid_from": -800,
+      "valid_to": -400,
+      "boundary_status": "procedural_reconstruction",
+      "locked_boundary": false,
+      "confidence": 0.72,
+      "terrain_stats": {
+        "mean_elevation_m": 377.4,
+        "max_elevation_m": 1647.2,
+        "fertility": 0.327,
+        "forest_cover": 0.514,
+        "pasture": 0.479,
+        "passability": 0.571,
+        "water_availability": 0.156,
+        "fishing_potential": 0.269,
+        "mineral_potential": 0.486,
+        "trade_potential": 0.914
+      }
+    },
+    {
+      "id": "ionia",
+      "numeric_id": 12,
+      "province_name": "Иония",
+      "country_name": "Милет",
+      "capital": "Милет",
+      "color_hex": "#EC4899",
+      "is_coastal_expected": true,
+      "is_coastal_actual": true,
+      "dominant_biome": "forested_highlands",
+      "biome_shares": {
+        "coastal_plain": 0.056,
+        "fertile_valley": 0.222,
+        "mediterranean_hills": 0.006,
+        "forested_highlands": 0.473,
+        "mountain_ridge": 0.198,
+        "island_archipelago": 0.044
+      },
+      "land_neighbors_actual": [
+        "chalcidice_thrace",
+        "rhodes"
+      ],
+      "game_neighbors": [
+        "attica",
+        "rhodes",
+        "chalcidice_thrace"
+      ],
+      "area_km2": 79081.61,
+      "capital_uv": [
+        0.79376,
+        0.58223
+      ],
+      "label_uv": [
+        0.87555,
+        0.4661
+      ],
+      "valid_from": -800,
+      "valid_to": -400,
+      "boundary_status": "procedural_reconstruction",
+      "locked_boundary": false,
+      "confidence": 0.72,
+      "terrain_stats": {
+        "mean_elevation_m": 576.6,
+        "max_elevation_m": 2443.8,
+        "fertility": 0.387,
+        "forest_cover": 0.585,
+        "pasture": 0.46,
+        "passability": 0.514,
+        "water_availability": 0.499,
+        "fishing_potential": 0.097,
+        "mineral_potential": 0.61,
+        "trade_potential": 0.903
+      }
+    },
+    {
+      "id": "rhodes",
+      "numeric_id": 13,
+      "province_name": "Родос",
+      "country_name": "Родос",
+      "capital": "Родос",
+      "color_hex": "#14B8A6",
+      "is_coastal_expected": true,
+      "is_coastal_actual": true,
+      "dominant_biome": "island_archipelago",
+      "biome_shares": {
+        "coastal_plain": 0.116,
+        "fertile_valley": 0.149,
+        "mediterranean_hills": 0.034,
+        "forested_highlands": 0.219,
+        "mountain_ridge": 0.218,
+        "island_archipelago": 0.263
+      },
+      "land_neighbors_actual": [
+        "ionia"
+      ],
+      "game_neighbors": [
+        "crete",
+        "ionia"
+      ],
+      "area_km2": 9812.54,
+      "capital_uv": [
+        0.88377,
+        0.70129
+      ],
+      "label_uv": [
+        0.97407,
+        0.66556
+      ],
+      "valid_from": -800,
+      "valid_to": -400,
+      "boundary_status": "procedural_reconstruction",
+      "locked_boundary": false,
+      "confidence": 0.72,
+      "terrain_stats": {
+        "mean_elevation_m": 484.9,
+        "max_elevation_m": 2335.3,
+        "fertility": 0.336,
+        "forest_cover": 0.477,
+        "pasture": 0.36,
+        "passability": 0.481,
+        "water_availability": 0.373,
+        "fishing_potential": 0.524,
+        "mineral_potential": 0.553,
+        "trade_potential": 0.896
+      }
+    },
+    {
+      "id": "phocis",
+      "numeric_id": 14,
+      "province_name": "Фокида",
+      "country_name": "Дельфы",
+      "capital": "Дельфы",
+      "color_hex": "#EAB308",
+      "is_coastal_expected": true,
+      "is_coastal_actual": true,
+      "dominant_biome": "forested_highlands",
+      "biome_shares": {
+        "coastal_plain": 0.088,
+        "fertile_valley": 0.143,
+        "mediterranean_hills": 0.024,
+        "forested_highlands": 0.368,
+        "mountain_ridge": 0.27,
+        "island_archipelago": 0.107
+      },
+      "land_neighbors_actual": [
+        "boeotia",
+        "corinthia",
+        "epirus",
+        "thessaly"
+      ],
+      "game_neighbors": [
+        "epirus",
+        "thessaly",
+        "boeotia",
+        "corinthia"
+      ],
+      "area_km2": 11619.15,
+      "capital_uv": [
+        0.36738,
+        0.47917
+      ],
+      "label_uv": [
+        0.31885,
+        0.44951
+      ],
+      "valid_from": -800,
+      "valid_to": -400,
+      "boundary_status": "procedural_reconstruction",
+      "locked_boundary": false,
+      "confidence": 0.72,
+      "terrain_stats": {
+        "mean_elevation_m": 595.1,
+        "max_elevation_m": 2355.4,
+        "fertility": 0.292,
+        "forest_cover": 0.53,
+        "pasture": 0.338,
+        "passability": 0.403,
+        "water_availability": 0.406,
+        "fishing_potential": 0.25,
+        "mineral_potential": 0.622,
+        "trade_potential": 0.881
+      }
+    },
+    {
+      "id": "chalcidice_thrace",
+      "numeric_id": 15,
+      "province_name": "Халкидика и Фракия",
+      "country_name": "Олинф",
+      "capital": "Олинф",
+      "color_hex": "#D97706",
+      "is_coastal_expected": true,
+      "is_coastal_actual": true,
+      "dominant_biome": "fertile_valley",
+      "biome_shares": {
+        "coastal_plain": 0.085,
+        "fertile_valley": 0.423,
+        "mediterranean_hills": 0.004,
+        "forested_highlands": 0.322,
+        "mountain_ridge": 0.129,
+        "island_archipelago": 0.036
+      },
+      "land_neighbors_actual": [
+        "ionia",
+        "macedonia"
+      ],
+      "game_neighbors": [
+        "macedonia",
+        "ionia"
+      ],
+      "area_km2": 121894.69,
+      "capital_uv": [
+        0.44436,
+        0.2758
+      ],
+      "label_uv": [
+        0.67521,
+        0.15963
+      ],
+      "valid_from": -800,
+      "valid_to": -400,
+      "boundary_status": "procedural_reconstruction",
+      "locked_boundary": false,
+      "confidence": 0.72,
+      "terrain_stats": {
+        "mean_elevation_m": 427.8,
+        "max_elevation_m": 2768.0,
+        "fertility": 0.464,
+        "forest_cover": 0.515,
+        "pasture": 0.518,
+        "passability": 0.639,
+        "water_availability": 0.472,
+        "fishing_potential": 0.086,
+        "mineral_potential": 0.517,
+        "trade_potential": 0.928
+      }
+    }
+  ]
+}

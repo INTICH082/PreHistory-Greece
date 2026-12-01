@@ -1,0 +1,264 @@
+{
+  "notes": "Geographic anchor mapping for the 15 canonical provinces from data/provinces.json (800 BC - 400 BC).",
+  "provinces": [
+    {
+      "id": "attica",
+      "numeric_id": 1,
+      "color_hex": "#3B82F6",
+      "capital_name": "Афины",
+      "capital_name_en": "Athens",
+      "capital_coords": { "lat": 37.9715, "lon": 23.7257 },
+      "importance": 100,
+      "expansion_weight": 0.95,
+      "max_land_radius_km": 115,
+      "sub_seeds": [
+        { "name": "Marathon", "lat": 38.1536, "lon": 23.9631, "weight": 0.9 },
+        { "name": "Sounion", "lat": 37.6502, "lon": 24.0247, "weight": 0.9 },
+        { "name": "Chalcis (Euboea)", "lat": 38.4636, "lon": 23.5994, "weight": 0.85 },
+        { "name": "Karystos (Euboea)", "lat": 38.0160, "lon": 24.4200, "weight": 0.8 },
+        { "name": "Delos / Cyclades", "lat": 37.3960, "lon": 25.2710, "weight": 0.75 },
+        { "name": "Naxos", "lat": 37.1036, "lon": 25.3764, "weight": 0.75 },
+        { "name": "Melos", "lat": 36.7270, "lon": 24.4440, "weight": 0.75 }
+      ]
+    },
+    {
+      "id": "sparta",
+      "numeric_id": 2,
+      "color_hex": "#DC2626",
+      "capital_name": "Спарта",
+      "capital_name_en": "Sparta",
+      "capital_coords": { "lat": 37.0755, "lon": 22.4303 },
+      "importance": 100,
+      "expansion_weight": 1.05,
+      "max_land_radius_km": 48,
+      "force_landlocked": true,
+      "sub_seeds": [
+        { "name": "Sellasia", "lat": 37.1650, "lon": 22.4150, "weight": 1.0 },
+        { "name": "Amyklai", "lat": 37.0280, "lon": 22.4480, "weight": 1.0 },
+        { "name": "Tegea / Southern Arcadia", "lat": 37.4200, "lon": 22.4200, "weight": 0.90 }
+      ]
+    },
+    {
+      "id": "laconia",
+      "numeric_id": 3,
+      "color_hex": "#EA580C",
+      "capital_name": "Гитий",
+      "capital_name_en": "Gytheion",
+      "capital_coords": { "lat": 36.7611, "lon": 22.5644 },
+      "importance": 75,
+      "expansion_weight": 0.95,
+      "max_land_radius_km": 68,
+      "sub_seeds": [
+        { "name": "Cape Malea", "lat": 36.4450, "lon": 23.1950, "weight": 0.95 },
+        { "name": "Monemvasia / Epidaurus Limera", "lat": 36.6870, "lon": 23.0560, "weight": 0.95 },
+        { "name": "Mani Peninsula", "lat": 36.5200, "lon": 22.4100, "weight": 0.95 },
+        { "name": "Kythera", "lat": 36.2500, "lon": 22.9900, "weight": 0.8 }
+      ]
+    },
+    {
+      "id": "epirus",
+      "numeric_id": 4,
+      "color_hex": "#16A34A",
+      "capital_name": "Додона",
+      "capital_name_en": "Dodona",
+      "capital_coords": { "lat": 39.5464, "lon": 20.7878 },
+      "importance": 75,
+      "expansion_weight": 0.95,
+      "max_land_radius_km": 140,
+      "sub_seeds": [
+        { "name": "Ambracia", "lat": 39.1580, "lon": 20.9880, "weight": 0.9 },
+        { "name": "Buthrotum", "lat": 39.7450, "lon": 20.0200, "weight": 0.85 },
+        { "name": "Corcyra (Corfu)", "lat": 39.6070, "lon": 19.9210, "weight": 0.85 }
+      ]
+    },
+    {
+      "id": "macedonia",
+      "numeric_id": 5,
+      "color_hex": "#F59E0B",
+      "capital_name": "Пелла",
+      "capital_name_en": "Pella",
+      "capital_coords": { "lat": 40.7600, "lon": 22.5256 },
+      "importance": 95,
+      "expansion_weight": 0.92,
+      "max_land_radius_km": 175,
+      "sub_seeds": [
+        { "name": "Aegae (Vergina)", "lat": 40.4870, "lon": 22.3230, "weight": 0.95 },
+        { "name": "Dion / Olympus North", "lat": 40.1770, "lon": 22.4920, "weight": 0.9 },
+        { "name": "Heraclea Lyncestis", "lat": 41.0110, "lon": 21.3420, "weight": 0.85 }
+      ]
+    },
+    {
+      "id": "crete",
+      "numeric_id": 6,
+      "color_hex": "#0EA5E9",
+      "capital_name": "Кносс",
+      "capital_name_en": "Knossos",
+      "capital_coords": { "lat": 35.2981, "lon": 25.1631 },
+      "importance": 85,
+      "expansion_weight": 0.95,
+      "max_land_radius_km": 170,
+      "sub_seeds": [
+        { "name": "Kydonia (West Crete)", "lat": 35.5160, "lon": 24.0190, "weight": 0.9 },
+        { "name": "Phaistos", "lat": 35.0510, "lon": 24.8130, "weight": 0.9 },
+        { "name": "Lato / East Crete", "lat": 35.1780, "lon": 25.6540, "weight": 0.9 }
+      ]
+    },
+    {
+      "id": "thessaly",
+      "numeric_id": 7,
+      "color_hex": "#84CC16",
+      "capital_name": "Лариса",
+      "capital_name_en": "Larissa",
+      "capital_coords": { "lat": 39.6390, "lon": 22.4191 },
+      "importance": 85,
+      "expansion_weight": 0.95,
+      "max_land_radius_km": 120,
+      "sub_seeds": [
+        { "name": "Pherae / Pagasai", "lat": 39.3830, "lon": 22.7490, "weight": 0.95 },
+        { "name": "Trikka", "lat": 39.5550, "lon": 21.7680, "weight": 0.9 },
+        { "name": "Pharsalos", "lat": 39.2950, "lon": 22.3850, "weight": 0.9 },
+        { "name": "Skiathos / Sporades", "lat": 39.1640, "lon": 23.4900, "weight": 0.75 }
+      ]
+    },
+    {
+      "id": "argolis",
+      "numeric_id": 8,
+      "color_hex": "#F43F5E",
+      "capital_name": "Микены",
+      "capital_name_en": "Mycenae",
+      "capital_coords": { "lat": 37.7308, "lon": 22.7564 },
+      "importance": 85,
+      "expansion_weight": 1.0,
+      "max_land_radius_km": 70,
+      "sub_seeds": [
+        { "name": "Argos", "lat": 37.6333, "lon": 22.7286, "weight": 1.0 },
+        { "name": "Epidaurus", "lat": 37.5960, "lon": 23.0790, "weight": 0.95 },
+        { "name": "Troezen", "lat": 37.4980, "lon": 23.3680, "weight": 0.9 },
+        { "name": "Astros / Cynuria", "lat": 37.4050, "lon": 22.7600, "weight": 0.9 }
+      ]
+    },
+    {
+      "id": "corinthia",
+      "numeric_id": 9,
+      "color_hex": "#A855F7",
+      "capital_name": "Коринф",
+      "capital_name_en": "Corinth",
+      "capital_coords": { "lat": 37.9061, "lon": 22.8789 },
+      "importance": 90,
+      "expansion_weight": 0.92,
+      "max_land_radius_km": 150,
+      "sub_seeds": [
+        { "name": "Sikyon", "lat": 37.9830, "lon": 22.7110, "weight": 0.95 },
+        { "name": "Aigion", "lat": 38.2480, "lon": 22.0820, "weight": 0.95 },
+        { "name": "Patrai (Achaea)", "lat": 38.2466, "lon": 21.7346, "weight": 0.95 },
+        { "name": "Olympia (Elis)", "lat": 37.6380, "lon": 21.6300, "weight": 0.90 },
+        { "name": "Kleitor / Northern Arcadia", "lat": 37.8400, "lon": 22.1400, "weight": 0.92 }
+      ]
+    },
+    {
+      "id": "boeotia",
+      "numeric_id": 10,
+      "color_hex": "#6366F1",
+      "capital_name": "Фивы",
+      "capital_name_en": "Thebes",
+      "capital_coords": { "lat": 38.3206, "lon": 23.3189 },
+      "importance": 90,
+      "expansion_weight": 1.0,
+      "max_land_radius_km": 75,
+      "sub_seeds": [
+        { "name": "Orchomenos", "lat": 38.4930, "lon": 22.9760, "weight": 0.95 },
+        { "name": "Plataea", "lat": 38.2130, "lon": 23.2730, "weight": 0.95 },
+        { "name": "Tanagra", "lat": 38.3160, "lon": 23.5620, "weight": 0.95 }
+      ]
+    },
+    {
+      "id": "messenia",
+      "numeric_id": 11,
+      "color_hex": "#10B981",
+      "capital_name": "Мессена",
+      "capital_name_en": "Messene",
+      "capital_coords": { "lat": 37.1753, "lon": 21.9203 },
+      "importance": 80,
+      "expansion_weight": 0.98,
+      "max_land_radius_km": 75,
+      "sub_seeds": [
+        { "name": "Pylos", "lat": 36.9130, "lon": 21.6960, "weight": 0.95 },
+        { "name": "Methone", "lat": 36.8190, "lon": 21.7060, "weight": 0.9 },
+        { "name": "Kyparissia", "lat": 37.2500, "lon": 21.6700, "weight": 0.9 }
+      ]
+    },
+    {
+      "id": "ionia",
+      "numeric_id": 12,
+      "color_hex": "#EC4899",
+      "capital_name": "Милет",
+      "capital_name_en": "Miletus",
+      "capital_coords": { "lat": 37.5303, "lon": 27.2783 },
+      "importance": 95,
+      "expansion_weight": 0.88,
+      "max_land_radius_km": 190,
+      "sub_seeds": [
+        { "name": "Ephesus", "lat": 37.9411, "lon": 27.3419, "weight": 0.95 },
+        { "name": "Smyrna", "lat": 38.4580, "lon": 27.1430, "weight": 0.9 },
+        { "name": "Phocaea", "lat": 38.6700, "lon": 26.7560, "weight": 0.88 },
+        { "name": "Halicarnassus", "lat": 37.0379, "lon": 27.4241, "weight": 0.88 },
+        { "name": "Samos", "lat": 37.6900, "lon": 26.9400, "weight": 0.85 },
+        { "name": "Chios", "lat": 38.3700, "lon": 26.1350, "weight": 0.82 },
+        { "name": "Lesbos (Mytilene)", "lat": 39.1070, "lon": 26.5550, "weight": 0.8 }
+      ]
+    },
+    {
+      "id": "rhodes",
+      "numeric_id": 13,
+      "color_hex": "#14B8A6",
+      "capital_name": "Родос",
+      "capital_name_en": "Rhodes",
+      "capital_coords": { "lat": 36.4412, "lon": 28.2225 },
+      "importance": 85,
+      "expansion_weight": 0.95,
+      "max_land_radius_km": 115,
+      "sub_seeds": [
+        { "name": "Lindos", "lat": 36.0910, "lon": 28.0870, "weight": 0.95 },
+        { "name": "Kamiros", "lat": 36.3370, "lon": 27.9210, "weight": 0.95 },
+        { "name": "Karpathos", "lat": 35.5800, "lon": 27.1500, "weight": 0.85 },
+        { "name": "Kos", "lat": 36.8930, "lon": 27.2880, "weight": 0.82 }
+      ]
+    },
+    {
+      "id": "phocis",
+      "numeric_id": 14,
+      "color_hex": "#EAB308",
+      "capital_name": "Дельфы",
+      "capital_name_en": "Delphi",
+      "capital_coords": { "lat": 38.4824, "lon": 22.5010 },
+      "importance": 85,
+      "expansion_weight": 0.95,
+      "max_land_radius_km": 125,
+      "sub_seeds": [
+        { "name": "Thermopylae / Lamia", "lat": 38.7966, "lon": 22.5367, "weight": 0.9 },
+        { "name": "Naupaktos", "lat": 38.3910, "lon": 21.8270, "weight": 0.9 },
+        { "name": "Thermon (Aetolia)", "lat": 38.5700, "lon": 21.6680, "weight": 0.88 },
+        { "name": "Stratos (Acarnania)", "lat": 38.6720, "lon": 21.3180, "weight": 0.85 },
+        { "name": "Kephalonia", "lat": 38.1800, "lon": 20.5200, "weight": 0.78 }
+      ]
+    },
+    {
+      "id": "chalcidice_thrace",
+      "numeric_id": 15,
+      "color_hex": "#D97706",
+      "capital_name": "Олинф",
+      "capital_name_en": "Olynthus",
+      "capital_coords": { "lat": 40.2967, "lon": 23.3547 },
+      "importance": 85,
+      "expansion_weight": 0.9,
+      "max_land_radius_km": 230,
+      "sub_seeds": [
+        { "name": "Amphipolis", "lat": 40.8230, "lon": 23.8480, "weight": 0.95 },
+        { "name": "Abdera", "lat": 40.9330, "lon": 24.9720, "weight": 0.9 },
+        { "name": "Thasos", "lat": 40.7780, "lon": 24.7100, "weight": 0.88 },
+        { "name": "Ainos", "lat": 40.7250, "lon": 26.0840, "weight": 0.85 },
+        { "name": "Lemnos", "lat": 39.9100, "lon": 25.2400, "weight": 0.82 }
+      ]
+    }
+  ]
+}

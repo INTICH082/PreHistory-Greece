@@ -1,0 +1,63 @@
+{
+  "seed": 800,
+  "timeline": {
+    "start_year": -800,
+    "end_year": -400,
+    "total_turns": 200,
+    "years_per_turn": 2,
+    "has_era_splits": false
+  },
+  "cost_profiles": {
+    "foot": {
+      "a_slope": 3.5,
+      "b_roughness": 2.0,
+      "c_barrier": 5.0,
+      "river_cross_penalty": 1.8,
+      "mountain_threshold_m": 1100.0,
+      "mountain_penalty": 6.0
+    },
+    "trade": {
+      "a_slope": 5.0,
+      "b_roughness": 3.0,
+      "c_barrier": 7.0,
+      "river_cross_penalty": 1.2,
+      "mountain_threshold_m": 900.0,
+      "mountain_penalty": 10.0
+    },
+    "military": {
+      "a_slope": 4.2,
+      "b_roughness": 2.5,
+      "c_barrier": 6.0,
+      "river_cross_penalty": 2.5,
+      "mountain_threshold_m": 1000.0,
+      "mountain_penalty": 8.0
+    }
+  },
+  "territory_generation": {
+    "algorithm": "weighted_cost_voronoi_dijkstra",
+    "default_cost_profile": "foot",
+    "sea_crossing_cost_multiplier": 6.5,
+    "shallow_strait_cost_multiplier": 2.8,
+    "max_sea_bridge_distance_m": 35000.0,
+    "chaikin_iterations": 2,
+    "douglas_peucker_tolerance_m": 600.0,
+    "min_polygon_area_km2": 1.5,
+    "preserve_coastline": true,
+    "respect_coastal_flag": true,
+    "landlocked_coastal_buffer_m": 7500.0
+  },
+  "manual_overrides_file": "config/manual_overrides.json",
+  "control_points": [
+    { "name": "Athens", "name_ru": "Афины", "lat": 37.9715, "lon": 23.7257, "expected_province": "attica", "expect_land": true },
+    { "name": "Sparta", "name_ru": "Спарта", "lat": 37.0755, "lon": 22.4303, "expected_province": "sparta", "expect_land": true },
+    { "name": "Corinth", "name_ru": "Коринф", "lat": 37.9061, "lon": 22.8789, "expected_province": "corinthia", "expect_land": true },
+    { "name": "Thebes", "name_ru": "Фивы", "lat": 38.3206, "lon": 23.3189, "expected_province": "boeotia", "expect_land": true },
+    { "name": "Delphi", "name_ru": "Дельфы", "lat": 38.4824, "lon": 22.5010, "expected_province": "phocis", "expect_land": true },
+    { "name": "Mount Olympus", "name_ru": "Олимп", "lat": 40.0856, "lon": 22.3586, "expected_province": "macedonia", "expect_land": true, "min_elevation_m": 2200.0 },
+    { "name": "Thermopylae", "name_ru": "Фермопилы", "lat": 38.7966, "lon": 22.5367, "expected_province": "phocis", "expect_land": true },
+    { "name": "Miletus", "name_ru": "Милет", "lat": 37.5303, "lon": 27.2783, "expected_province": "ionia", "expect_land": true },
+    { "name": "Ephesus", "name_ru": "Эфес", "lat": 37.9411, "lon": 27.3419, "expected_province": "ionia", "expect_land": true },
+    { "name": "Rhodes", "name_ru": "Родос", "lat": 36.4412, "lon": 28.2225, "expected_province": "rhodes", "expect_land": true },
+    { "name": "Knossos (Crete)", "name_ru": "Крит (Кносс)", "lat": 35.2981, "lon": 25.1631, "expected_province": "crete", "expect_land": true }
+  ]
+}
