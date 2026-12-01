@@ -33,13 +33,6 @@ var _capitals_uv: Dictionary = {}
 var _id_image: Image
 var _map_shader_mat: ShaderMaterial
 
-const STARTING_GOVS := {
-	"sparta": "oligarchy",
-	"corinthia": "oligarchy",
-	"ionia": "democracy",
-	"phocis": "federation",
-}
-
 
 func _ready() -> void:
 	_load_map_metadata()
@@ -261,7 +254,7 @@ func _populate_country_list() -> void:
 		text_vbox.add_child(sub_lbl)
 		hbox.add_child(text_vbox)
 
-		var gov_id: String = str(STARTING_GOVS.get(pid, "monarchy"))
+		var gov_id: String = str(p.get("starting_government", "monarchy"))
 		var gov_tex := TextureRect.new()
 		gov_tex.custom_minimum_size = Vector2(26, 26)
 		gov_tex.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -320,7 +313,7 @@ func _refresh_dossier(country_id: String) -> void:
 		str(prov.get("capital", ""))
 	]
 
-	var gov_id: String = str(STARTING_GOVS.get(country_id, "monarchy"))
+	var gov_id: String = str(prov.get("starting_government", "monarchy"))
 	var gov: Dictionary = GameData.get_government(gov_id)
 	gov_icon.texture = GameAssets.get_government_icon(gov_id)
 	gov_info.text = "[b]%s[/b]\n[color=#9aa3ad]Стартовая форма правления[/color]" % str(gov.get("name", gov_id))

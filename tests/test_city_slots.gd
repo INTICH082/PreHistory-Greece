@@ -3,8 +3,21 @@ extends Node
 ## End-to-end test running inside SceneTree with autoloads GameData & GameState.
 
 func _ready() -> void:
+	GameState.autosave_enabled = false
+
 	if GameData.provinces.size() != 15 or GameData.cities.size() != 37:
 		push_error("Expected 15 provinces and 37 cities, got %d / %d" % [GameData.provinces.size(), GameData.cities.size()])
+		get_tree().quit(1)
+		return
+
+	if GameData.get_city_subprovince_id("athens").is_empty():
+		push_error("Expected athens to be mapped to a subprovince")
+		get_tree().quit(1)
+		return
+
+	var t_bronze: Dictionary = GameData.get_technology("army_01_bronze_spears")
+	if GameData.get_tech_cost(t_bronze) != 30:
+		push_error("Expected army_01_bronze_spears cost=30, got %d" % GameData.get_tech_cost(t_bronze))
 		get_tree().quit(1)
 		return
 
@@ -18,8 +31,26 @@ func _ready() -> void:
 		return
 
 	GameState.start_new_game("attica")
+	if str(GameState.countries["sparta"]["government"]) != "oligarchy":
+		push_error("Sparta should start with oligarchy from provinces.json")
+		get_tree().quit(1)
+		return
+
 	if GameState.get_city_max_slots("athens") != 6 or GameState.get_city_free_slots("athens") != 6:
 		push_error("Unexpected Athens slot count")
+		get_tree().quit(1)
+		return
+
+	# Verify ModifierEngine applies laws (high_taxes increases treasury income)
+	var base_treas: int = int(GameState.get_turn_income_preview("attica")["treasury"])
+	var law_res: Dictionary = GameState.change_law("attica", "taxation", "high_taxes")
+	if not bool(law_res.get("ok", false)):
+		push_error("Failed to adopt high_taxes: %s" % str(law_res))
+		get_tree().quit(1)
+		return
+	var tax_treas: int = int(GameState.get_turn_income_preview("attica")["treasury"])
+	if tax_treas <= base_treas:
+		push_error("Expected high_taxes to increase treasury income (%d -> %d)" % [base_treas, tax_treas])
 		get_tree().quit(1)
 		return
 
@@ -40,11 +71,25 @@ func _ready() -> void:
 		get_tree().quit(1)
 		return
 
+	# Verify trade stock grows from province deposits
+	var attica_stock: Dictionary = GameState.countries["attica"]["trade_stock"]
+	if int(attica_stock.get("silver", 0)) <= 0 or int(attica_stock.get("marble", 0)) <= 0:
+		push_error("Expected Attica trade_stock silver/marble to increase after 1 turn")
+		get_tree().quit(1)
+		return
+
 	# Give extra production for upgrade test and verify upgrade reuses the occupied slot
 	GameState.countries["attica"]["resources"]["production"] = 100
 	var upg: Dictionary = GameState.start_construction_in_city("attica", "athens", "farm")
 	if not bool(upg.get("ok", false)) or GameState.get_city_used_slots("athens") != 1:
 		push_error("Upgrade should reuse existing slot: %s" % str(upg))
+		get_tree().quit(1)
+		return
+
+	# Verify cancel construction & demolish
+	var cancel_res: Dictionary = GameState.cancel_construction_in_city("attica", "athens")
+	if not bool(cancel_res.get("ok", false)):
+		push_error("Cancel construction failed")
 		get_tree().quit(1)
 		return
 
@@ -54,7 +99,6 @@ func _ready() -> void:
 	await get_tree().process_frame
 	await get_tree().process_frame
 
-	# Verify biomes and all 7 map modes switch cleanly without errors
 	if GameData.biomes.size() != 6:
 		push_error("Expected 6 biomes in GameData")
 		get_tree().quit(1)
@@ -73,7 +117,6 @@ func _ready() -> void:
 			get_tree().quit(1)
 			return
 
-	# Verify 4096x4096 config, 3-6 mini-provinces per province, RoadNetwork, Army split, 1t vs 3t capture
 	var wm: WorldManager = map_inst as WorldManager
 	if int(wm.map_config.get("grid_width", 0)) != 4096 or int(wm.map_config.get("grid_height", 0)) != 4096:
 		push_error("Expected 4096x4096 map grid")
@@ -157,5 +200,26 @@ func _ready() -> void:
 		get_tree().quit(1)
 		return
 
-	print("E2E test PASSED: 4K map, 60 mini-provinces, 1t/3t capture, Total War split armies, road routing & world_map.tscn ok.")
+	# Verify Peace Treaty & Save/Load roundtrip
+	var peace_res: Dictionary = DiplomacyWarSystem.conclude_peace("attica", "boeotia", "white_peace", GameState)
+	if not bool(peace_res.get("ok", false)) or GameState.are_at_war("attica", "boeotia"):
+		push_error("Peace treaty failed: %s" % str(peace_res))
+		get_tree().quit(1)
+		return
+
+	var saved_turn: int = GameState.current_turn
+	var sres: Dictionary = SaveLoadSystem.save_game("test_e2e_slot", GameState)
+	if not bool(sres.get("ok", false)):
+		push_error("Save failed: %s" % str(sres))
+		get_tree().quit(1)
+		return
+	GameState.current_turn = 99
+	var lres: Dictionary = SaveLoadSystem.load_game("test_e2e_slot", GameState)
+	SaveLoadSystem.delete_save("test_e2e_slot")
+	if not bool(lres.get("ok", false)) or GameState.current_turn != saved_turn:
+		push_error("Load failed or turn mismatch: %s" % str(lres))
+		get_tree().quit(1)
+		return
+
+	print("E2E test PASSED: 4K map, 60 mini-provinces, 1t/3t capture, modifiers, trade, peace, save/load & world_map.tscn ok.")
 	get_tree().quit(0)

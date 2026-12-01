@@ -4,12 +4,16 @@ extends Node
 
 var config: Dictionary = {}
 var primary_resources: Array = []
+var primary_resources_by_id: Dictionary = {}
 var trade_resources: Array = []
+var trade_resources_by_id: Dictionary = {}
 var provinces: Array = []
 var provinces_by_id: Dictionary = {}
 var cities: Array = []
 var cities_by_id: Dictionary = {}
 var cities_by_province: Dictionary = {}
+var city_to_subprovince: Dictionary = {}
+var cities_by_subprovince: Dictionary = {}
 var governments: Array = []
 var governments_by_id: Dictionary = {}
 var laws: Array = []
@@ -36,7 +40,16 @@ func load_all_data() -> void:
 
 	var res_data: Dictionary = _load_json("res://data/resources.json")
 	primary_resources = res_data.get("primary_resources", [])
+	primary_resources_by_id.clear()
+	for pr_var in primary_resources:
+		var pr: Dictionary = pr_var
+		primary_resources_by_id[str(pr["id"])] = pr
+
 	trade_resources = res_data.get("trade_resources", [])
+	trade_resources_by_id.clear()
+	for tr_var in trade_resources:
+		var tr: Dictionary = tr_var
+		trade_resources_by_id[str(tr["id"])] = tr
 
 	var prov_data: Dictionary = _load_json("res://data/provinces.json")
 	provinces = prov_data.get("provinces", [])
@@ -107,6 +120,8 @@ func _load_map_subsystems() -> void:
 	subprovinces_by_id.clear()
 	subprovinces_by_numeric_id.clear()
 	subprovinces_by_province.clear()
+	city_to_subprovince.clear()
+	cities_by_subprovince.clear()
 	for p_var in provinces:
 		var p: Dictionary = p_var
 		subprovinces_by_province[str(p["id"])] = []
@@ -122,12 +137,18 @@ func _load_map_subsystems() -> void:
 			if sid.is_empty():
 				continue
 			subprovinces_by_id[sid] = s
+			cities_by_subprovince[sid] = []
 			if nid > 0:
 				subprovinces_by_numeric_id[nid] = s
 			if not subprovinces_by_province.has(pid):
 				subprovinces_by_province[pid] = []
 			var slist: Array = subprovinces_by_province[pid]
 			slist.append(s)
+
+			var linked_city: String = str(s.get("city_id", ""))
+			if not linked_city.is_empty() and cities_by_id.has(linked_city):
+				city_to_subprovince[linked_city] = sid
+				(cities_by_subprovince[sid] as Array).append(cities_by_id[linked_city])
 
 	if FileAccess.file_exists("res://data/map/road_network.json"):
 		road_network_data = _load_json("res://data/map/road_network.json")
@@ -163,6 +184,22 @@ func get_province_cities(province_id: String) -> Array:
 	return cities_by_province.get(province_id, [])
 
 
+func get_city_subprovince_id(city_id: String) -> String:
+	return str(city_to_subprovince.get(city_id, ""))
+
+
+func get_subprovince_cities(sub_id: String) -> Array:
+	return cities_by_subprovince.get(sub_id, [])
+
+
+func get_primary_resource(resource_id: String) -> Dictionary:
+	return primary_resources_by_id.get(resource_id, {})
+
+
+func get_trade_resource(resource_id: String) -> Dictionary:
+	return trade_resources_by_id.get(resource_id, {})
+
+
 func get_government(gov_id: String) -> Dictionary:
 	return governments_by_id.get(gov_id, {})
 
@@ -173,6 +210,14 @@ func get_law(law_id: String) -> Dictionary:
 
 func get_technology(tech_id: String) -> Dictionary:
 	return technologies_by_id.get(tech_id, {})
+
+
+func get_tech_cost(tech: Dictionary) -> int:
+	return int(tech.get("cost", tech.get("cost_knowledge", 50)))
+
+
+func get_tech_order(tech: Dictionary) -> int:
+	return int(tech.get("order", tech.get("tier", 1)))
 
 
 func get_building(building_id: String) -> Dictionary:

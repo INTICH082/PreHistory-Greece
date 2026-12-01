@@ -103,15 +103,24 @@ func set_selected_army(army_id: String) -> void:
 func pick_army_near_uv(uv: Vector2, max_dist_uv: float = 0.025) -> String:
 	var best_id: String = ""
 	var best_d: float = max_dist_uv
+	var best_is_player: bool = false
 	for aid_var in GameState.armies.keys():
 		var aid: String = str(aid_var)
 		var army: Dictionary = GameState.armies[aid]
+		var acid: String = str(army.get("country_id", ""))
+		var sub_id: String = str(army.get("subprovince_id", ""))
+		var parent_pid: String = str(GameData.get_subprovince(sub_id).get("parent_province_id", ""))
+		if GameState.is_game_active and acid != GameState.player_country_id and not GameState.is_province_explored(GameState.player_country_id, parent_pid):
+			continue
 		var uv_arr: Array = army.get("current_uv", [0.5, 0.5])
 		var a_uv: Vector2 = Vector2(float(uv_arr[0]), float(uv_arr[1]))
 		var d: float = uv.distance_to(a_uv)
-		if d < best_d:
-			best_d = d
-			best_id = aid
+		var is_p: bool = (acid == GameState.player_country_id)
+		if d < max_dist_uv:
+			if best_id.is_empty() or (is_p and not best_is_player) or (is_p == best_is_player and d < best_d):
+				best_d = d
+				best_id = aid
+				best_is_player = is_p
 	return best_id
 
 

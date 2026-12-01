@@ -10,6 +10,7 @@ var camera: Camera3D
 var coords: MapCoordinates
 var terrain_manager: TerrainManager
 var territory_manager: TerritoryManager
+var intercept_left_click: Callable = Callable()
 
 var _press_pos: Vector2 = Vector2.ZERO
 var _is_left_down: bool = false
@@ -53,6 +54,9 @@ func _unhandled_input(event: InputEvent) -> void:
 					if bool(hit.get("valid", false)):
 						var hit_uv: Vector2 = hit["uv"]
 						var hit_world: Vector3 = hit["world"]
+						if intercept_left_click.is_valid() and bool(intercept_left_click.call(hit_uv)):
+							_is_left_down = false
+							return
 						var nid: int = territory_manager.get_numeric_id_at_uv(hit_uv)
 						var snid: int = territory_manager.get_subprovince_numeric_id_at_uv(hit_uv)
 						territory_manager.set_selected_numeric_id(nid)
