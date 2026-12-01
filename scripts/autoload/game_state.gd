@@ -2,9 +2,13 @@ extends Node
 
 ## Глобальное состояние текущей игровой партии.
 
+const RoadNetworkType = preload("res://scripts/world/road_network.gd")
+
 signal turn_changed(turn: int, year: int)
 signal city_updated(city_id: String)
 signal country_updated(country_id: String)
+signal mini_province_captured(sub_id: String, old_owner: String, new_owner: String)
+signal armies_updated()
 signal fog_updated()
 signal game_ended(result_type: String, details: Dictionary)
 
@@ -17,6 +21,13 @@ var is_game_active: bool = false
 var countries: Dictionary = {}
 ## Владение провинциями: province_id -> owner_country_id
 var province_owners: Dictionary = {}
+## Владение мини-провинциями: subprovince_id -> owner_country_id
+var mini_province_owners: Dictionary = {}
+## Прогресс захвата мини-провинций: subprovince_id -> { "attacker_id": String, "turns": int, "required": int }
+var mini_province_capture_progress: Dictionary = {}
+## Войска (Total War-модели армий с разделением): army_id -> Dictionary
+var armies: Dictionary = {}
+var _next_army_seq: int = 1
 ## Постройки в городах: city_id -> { building_id -> level }
 var city_buildings: Dictionary = {}
 ## Очередь строительства в городах: city_id -> { "building_id": String, "target_level": int, "turns_left": int }
@@ -37,6 +48,10 @@ func start_new_game(chosen_country_id: String) -> void:
 	is_game_active = true
 	countries.clear()
 	province_owners.clear()
+	mini_province_owners.clear()
+	mini_province_capture_progress.clear()
+	armies.clear()
+	_next_army_seq = 1
 	city_buildings.clear()
 	city_construction_queue.clear()
 	province_buildings.clear()
@@ -56,7 +71,15 @@ func start_new_game(chosen_country_id: String) -> void:
 				exp_list.append(nid)
 		explored_provinces[cid] = exp_list
 
+	for sub_var in GameData.subprovinces:
+		var sub: Dictionary = sub_var
+		var sid: String = str(sub.get("id", ""))
+		var parent_pid: String = str(sub.get("parent_province_id", ""))
+		if not sid.is_empty():
+			mini_province_owners[sid] = parent_pid
+
 	_init_starting_diplomacy()
+	_init_starting_armies()
 
 	for city_var in GameData.cities:
 		var city: Dictionary = city_var
@@ -64,6 +87,7 @@ func start_new_game(chosen_country_id: String) -> void:
 		city_buildings[city_id] = {}
 		city_construction_queue[city_id] = {}
 
+	armies_updated.emit()
 	turn_changed.emit(current_turn, current_year)
 
 
@@ -163,6 +187,7 @@ func end_player_turn() -> void:
 
 	_apply_turn_economy()
 	_advance_city_constructions()
+	_advance_army_marches_and_captures()
 
 	var timeline: Dictionary = GameData.config.get("timeline", {})
 	var max_turns: int = int(timeline.get("total_turns", 200))
@@ -755,3 +780,335 @@ func get_country_ranks(country_id: String) -> Dictionary:
 				break
 		out[metric] = rank
 	return out
+
+
+func _init_starting_armies() -> void:
+	for prov_var in GameData.provinces:
+		var prov: Dictionary = prov_var
+		var cid: String = str(prov.get("id", ""))
+		var subs: Array = GameData.get_province_subprovinces(cid)
+		var cap_sub: Dictionary = {}
+		for s_var in subs:
+			var s: Dictionary = s_var
+			if bool(s.get("is_capital", false)):
+				cap_sub = s
+				break
+		if cap_sub.is_empty() and not subs.is_empty():
+			cap_sub = subs[0] as Dictionary
+		if cap_sub.is_empty():
+			continue
+		var cap_name: String = str(cap_sub.get("name", cid))
+		_spawn_army_internal(cid, str(cap_sub["id"]), 1000, "Войско (%s)" % cap_name, Vector2.ZERO)
+
+
+func _spawn_army_internal(country_id: String, sub_id: String, strength: int, army_name: String, uv_offset: Vector2) -> Dictionary:
+	var aid: String = "army_%d" % _next_army_seq
+	_next_army_seq += 1
+	var sub: Dictionary = GameData.get_subprovince(sub_id)
+	var center_arr: Array = sub.get("center_uv", [0.5, 0.5])
+	var base_uv: Vector2 = Vector2(float(center_arr[0]), float(center_arr[1])) + uv_offset
+	var entry: Dictionary = {
+		"id": aid,
+		"country_id": country_id,
+		"name": army_name,
+		"subprovince_id": sub_id,
+		"current_uv": [base_uv.x, base_uv.y],
+		"strength": strength,
+		"moves_left": 2,
+		"max_moves": 2,
+		"route_nodes": [],
+	}
+	armies[aid] = entry
+	return entry
+
+
+func get_subprovince_owner(sub_id: String) -> String:
+	if mini_province_owners.has(sub_id):
+		return str(mini_province_owners[sub_id])
+	var sub: Dictionary = GameData.get_subprovince(sub_id)
+	return str(sub.get("parent_province_id", ""))
+
+
+func get_subprovince_capture_required(sub_id: String) -> int:
+	var sub: Dictionary = GameData.get_subprovince(sub_id)
+	if sub.is_empty():
+		return 1
+	return int(sub.get("capture_turns_required", 3 if bool(sub.get("is_capital", false)) else 1))
+
+
+func get_subprovince_capture_state(sub_id: String) -> Dictionary:
+	return mini_province_capture_progress.get(sub_id, {})
+
+
+func get_country_armies(country_id: String) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	for aid_var in armies.keys():
+		var a: Dictionary = armies[aid_var]
+		if str(a.get("country_id", "")) == country_id:
+			out.append(a)
+	return out
+
+
+func get_armies_in_subprovince(sub_id: String) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	for aid_var in armies.keys():
+		var a: Dictionary = armies[aid_var]
+		if str(a.get("subprovince_id", "")) == sub_id:
+			out.append(a)
+	return out
+
+
+func recruit_army(country_id: String, sub_id: String) -> Dictionary:
+	if get_subprovince_owner(sub_id) != country_id:
+		return {"ok": false, "reason": "Можно нанимать только в своей мини-провинции"}
+	var country: Dictionary = countries.get(country_id, {})
+	if country.is_empty():
+		return {"ok": false, "reason": "Неизвестная держава"}
+	var res: Dictionary = country.get("resources", {})
+	if float(res.get("treasury", 0)) < 120.0:
+		return {"ok": false, "reason": "Нужно 120 Казны"}
+	if float(res.get("food", 0)) < 40.0:
+		return {"ok": false, "reason": "Нужно 40 Пищи"}
+	res["treasury"] = float(res.get("treasury", 0)) - 120.0
+	res["food"] = float(res.get("food", 0)) - 40.0
+
+	var local_count: int = get_armies_in_subprovince(sub_id).size()
+	var angle: float = float(local_count) * 2.1
+	var offset: Vector2 = Vector2(cos(angle), sin(angle)) * (0.004 if local_count > 0 else 0.0)
+	var sub: Dictionary = GameData.get_subprovince(sub_id)
+	var created: Dictionary = _spawn_army_internal(country_id, sub_id, 500, "Отряд (%s)" % str(sub.get("name", sub_id)), offset)
+	armies_updated.emit()
+	country_updated.emit(country_id)
+	return {"ok": true, "army": created}
+
+
+func split_army(army_id: String, ratio: float = 0.5) -> Dictionary:
+	if not armies.has(army_id):
+		return {"ok": false, "reason": "Армия не найдена"}
+	var army: Dictionary = armies[army_id]
+	var total_str: int = int(army.get("strength", 0))
+	if total_str < 200:
+		return {"ok": false, "reason": "Слишком мало воинов для разделения (мин. 200)"}
+	var split_str: int = clampi(int(round(float(total_str) * ratio)), 100, total_str - 100)
+	army["strength"] = total_str - split_str
+	var sub_id: String = str(army.get("subprovince_id", ""))
+	var cid: String = str(army.get("country_id", ""))
+	var local_count: int = get_armies_in_subprovince(sub_id).size()
+	var angle: float = float(local_count) * 1.9 + 0.7
+	var offset: Vector2 = Vector2(cos(angle), sin(angle)) * 0.0055
+	var created: Dictionary = _spawn_army_internal(cid, sub_id, split_str, "Авангард (%s)" % str(GameData.get_subprovince(sub_id).get("name", sub_id)), offset)
+	created["moves_left"] = int(army.get("moves_left", 0))
+	armies_updated.emit()
+	return {"ok": true, "original": army, "new_army": created}
+
+
+func merge_armies(army_id_a: String, army_id_b: String) -> Dictionary:
+	if army_id_a == army_id_b or not armies.has(army_id_a) or not armies.has(army_id_b):
+		return {"ok": false, "reason": "Выберите две разные армии"}
+	var a: Dictionary = armies[army_id_a]
+	var b: Dictionary = armies[army_id_b]
+	if str(a.get("country_id", "")) != str(b.get("country_id", "")):
+		return {"ok": false, "reason": "Нельзя объединять армии разных держав"}
+	if str(a.get("subprovince_id", "")) != str(b.get("subprovince_id", "")):
+		return {"ok": false, "reason": "Армии должны находиться в одной мини-провинции"}
+	a["strength"] = int(a.get("strength", 0)) + int(b.get("strength", 0))
+	a["moves_left"] = mini(int(a.get("moves_left", 0)), int(b.get("moves_left", 0)))
+	armies.erase(army_id_b)
+	armies_updated.emit()
+	return {"ok": true, "merged": a}
+
+
+func order_army_move(army_id: String, target_sub_id: String, road_net: RoadNetworkType) -> Dictionary:
+	if not armies.has(army_id):
+		return {"ok": false, "reason": "Армия не найдена"}
+	if road_net == null:
+		return {"ok": false, "reason": "Дорожная сеть не загружена"}
+	var army: Dictionary = armies[army_id]
+	var cid: String = str(army.get("country_id", ""))
+	var from_sub_id: String = str(army.get("subprovince_id", ""))
+	if from_sub_id == target_sub_id:
+		army["route_nodes"] = []
+		armies_updated.emit()
+		return {"ok": true, "arrived_sub_id": target_sub_id, "waypoints": [], "remaining": 0}
+
+	var target_owner: String = get_subprovince_owner(target_sub_id)
+	if not target_owner.is_empty() and target_owner != cid and not are_allied(cid, target_owner) and not are_at_war(cid, target_owner):
+		var o_name: String = str(GameData.get_province(target_owner).get("country_name", target_owner))
+		return {"ok": false, "reason": "Объявите войну державе %s для вторжения" % o_name}
+
+	var path_res: Dictionary = road_net.find_shortest_path(from_sub_id, target_sub_id)
+	if not bool(path_res.get("ok", false)):
+		return {"ok": false, "reason": "Нет доступного пути по дорогам или морю"}
+
+	var node_ids: Array = path_res.get("node_ids", [])
+	var remaining_route: Array[String] = []
+	for i in range(1, node_ids.size()):
+		remaining_route.append(str(node_ids[i]))
+
+	var moves_avail: int = int(army.get("moves_left", 0))
+	var moved_pts: Array[Vector2] = []
+	if moves_avail <= 0:
+		army["route_nodes"] = remaining_route
+		armies_updated.emit()
+		return {"ok": true, "arrived_sub_id": from_sub_id, "waypoints": moved_pts, "remaining": remaining_route.size(), "queued": true}
+
+	var steps: int = mini(moves_avail, remaining_route.size())
+	var cur_id: String = from_sub_id
+	for _s in range(steps):
+		var nxt_id: String = remaining_route[0]
+		remaining_route.remove_at(0)
+		var seg: Array[Vector2] = road_net.get_edge_points(cur_id, nxt_id)
+		for pt in seg:
+			moved_pts.append(pt)
+		cur_id = nxt_id
+
+	army["moves_left"] = moves_avail - steps
+	army["subprovince_id"] = cur_id
+	army["route_nodes"] = remaining_route
+	var dest_sub: Dictionary = GameData.get_subprovince(cur_id)
+	var center_arr: Array = dest_sub.get("center_uv", [0.5, 0.5])
+	var offset_idx: int = get_armies_in_subprovince(cur_id).size()
+	var spread: Vector2 = Vector2(cos(float(offset_idx) * 2.1), sin(float(offset_idx) * 2.1)) * (0.004 if offset_idx > 1 else 0.0)
+	army["current_uv"] = [float(center_arr[0]) + spread.x, float(center_arr[1]) + spread.y]
+
+	var dest_parent_pid: String = str(dest_sub.get("parent_province_id", ""))
+	if not dest_parent_pid.is_empty():
+		on_army_moved(cid, dest_parent_pid)
+
+	armies_updated.emit()
+	return {
+		"ok": true,
+		"arrived_sub_id": cur_id,
+		"waypoints": moved_pts,
+		"remaining": remaining_route.size(),
+		"total_cost": float(path_res.get("total_cost", 0.0)),
+	}
+
+
+func _advance_army_marches_and_captures() -> void:
+	var road_net: RoadNetworkType = null
+	if not GameData.road_network_data.is_empty():
+		road_net = RoadNetworkType.new()
+		road_net.configure(GameData.road_network_data)
+
+	# Continue queued multi-turn marches first
+	for aid_var in armies.keys():
+		var aid: String = str(aid_var)
+		var army: Dictionary = armies[aid]
+		var route: Array = army.get("route_nodes", [])
+		var cid: String = str(army.get("country_id", ""))
+		if not route.is_empty() and road_net != null:
+			var max_m: int = int(army.get("max_moves", 2))
+			var steps: int = mini(max_m, route.size())
+			var cur_id: String = str(army.get("subprovince_id", ""))
+			for _s in range(steps):
+				var nxt_id: String = str(route[0])
+				route.remove_at(0)
+				cur_id = nxt_id
+			army["subprovince_id"] = cur_id
+			army["route_nodes"] = route
+			var dest_sub: Dictionary = GameData.get_subprovince(cur_id)
+			var c_arr: Array = dest_sub.get("center_uv", [0.5, 0.5])
+			army["current_uv"] = [float(c_arr[0]), float(c_arr[1])]
+			var p_pid: String = str(dest_sub.get("parent_province_id", ""))
+			if not p_pid.is_empty():
+				on_army_moved(cid, p_pid)
+		army["moves_left"] = int(army.get("max_moves", 2))
+
+	_resolve_subprovince_battles_and_captures()
+	armies_updated.emit()
+
+
+func _resolve_subprovince_battles_and_captures() -> void:
+	for sub_var in GameData.subprovinces:
+		var sub: Dictionary = sub_var
+		var sub_id: String = str(sub.get("id", ""))
+		if sub_id.is_empty():
+			continue
+		var owner_id: String = get_subprovince_owner(sub_id)
+		var local_armies: Array[Dictionary] = get_armies_in_subprovince(sub_id)
+		if local_armies.is_empty():
+			mini_province_capture_progress.erase(sub_id)
+			continue
+
+		var defenders: Array[Dictionary] = []
+		var invaders: Array[Dictionary] = []
+		for a in local_armies:
+			var a_cid: String = str(a.get("country_id", ""))
+			if a_cid == owner_id or are_allied(a_cid, owner_id):
+				defenders.append(a)
+			else:
+				invaders.append(a)
+
+		if not defenders.is_empty() and not invaders.is_empty():
+			var biome_fx: Dictionary = get_biome_modifiers(str(sub.get("dominant_biome", "mediterranean_hills")))
+			var att_mult: float = 1.0 + float(biome_fx.get("attacker_mod", 0.0))
+			var def_mult: float = 1.0 + float(biome_fx.get("defender_mod", 0.0))
+			var def_power: float = 0.0
+			for d in defenders:
+				def_power += float(d.get("strength", 0)) * def_mult
+			var att_power: float = 0.0
+			for inv in invaders:
+				att_power += float(inv.get("strength", 0)) * att_mult
+			if att_power > def_power:
+				var loss_ratio: float = clampf(def_power / maxf(att_power, 1.0) * 0.65, 0.1, 0.85)
+				for d in defenders:
+					armies.erase(str(d["id"]))
+				for inv in invaders:
+					inv["strength"] = maxi(50, int(round(float(inv.get("strength", 0)) * (1.0 - loss_ratio))))
+				defenders.clear()
+			else:
+				var loss_ratio: float = clampf(att_power / maxf(def_power, 1.0) * 0.65, 0.1, 0.85)
+				for inv in invaders:
+					armies.erase(str(inv["id"]))
+				for d in defenders:
+					d["strength"] = maxi(50, int(round(float(d.get("strength", 0)) * (1.0 - loss_ratio))))
+				invaders.clear()
+
+		if invaders.is_empty():
+			mini_province_capture_progress.erase(sub_id)
+			continue
+
+		# 1 turn for normal mini-province, 3 turns for capital mini-province
+		var attacker_id: String = str(invaders[0].get("country_id", ""))
+		var required_turns: int = get_subprovince_capture_required(sub_id)
+		var prog: Dictionary = mini_province_capture_progress.get(sub_id, {})
+		var cur_turns: int = 0
+		if str(prog.get("attacker_id", "")) == attacker_id:
+			cur_turns = int(prog.get("turns", 0))
+		cur_turns += 1
+
+		if cur_turns >= required_turns:
+			var old_owner: String = owner_id
+			mini_province_owners[sub_id] = attacker_id
+			mini_province_capture_progress.erase(sub_id)
+			_sync_macro_province_ownership(str(sub.get("parent_province_id", "")), attacker_id)
+			mini_province_captured.emit(sub_id, old_owner, attacker_id)
+			country_updated.emit(attacker_id)
+			if not old_owner.is_empty():
+				country_updated.emit(old_owner)
+		else:
+			mini_province_capture_progress[sub_id] = {
+				"attacker_id": attacker_id,
+				"turns": cur_turns,
+				"required": required_turns,
+			}
+
+
+func _sync_macro_province_ownership(parent_pid: String, candidate_owner: String) -> void:
+	if parent_pid.is_empty():
+		return
+	var subs: Array = GameData.get_province_subprovinces(parent_pid)
+	if subs.is_empty():
+		return
+	var counts: Dictionary = {}
+	var cap_owner: String = ""
+	for s_var in subs:
+		var s: Dictionary = s_var
+		var o: String = get_subprovince_owner(str(s["id"]))
+		counts[o] = int(counts.get(o, 0)) + 1
+		if bool(s.get("is_capital", false)):
+			cap_owner = o
+	var owned_cnt: int = int(counts.get(candidate_owner, 0))
+	if owned_cnt == subs.size() or (cap_owner == candidate_owner and owned_cnt * 2 > subs.size()):
+		province_owners[parent_pid] = candidate_owner

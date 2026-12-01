@@ -15,6 +15,8 @@ var terrain_manager: TerrainManager
 var camera: MapCamera
 
 var _label_entries: Array[Dictionary] = []
+var _country_labels_3d: Array[Dictionary] = []
+var _road_net_mesh: MeshInstance3D
 
 
 func setup(
@@ -22,7 +24,7 @@ func setup(
 	p_terrain: TerrainManager,
 	p_camera: MapCamera,
 	history_manager: HistoryManager,
-	_territory_manager: TerritoryManager
+	territory_manager: TerritoryManager
 ) -> void:
 	coords = p_coords
 	terrain_manager = p_terrain
@@ -45,8 +47,9 @@ func setup(
 	_build_secondary_city_markers(secs)
 	_build_landmark_markers(history_manager.historical_sites)
 	_build_vector_lines("res://data/map/rivers.json", "rivers", rivers_mesh_path, Color(0.24, 0.62, 0.88, 0.85), 0.25)
-	_build_vector_lines("res://data/map/roads.json", "roads", roads_mesh_path, Color(0.78, 0.63, 0.34, 0.72), 0.22)
+	_build_strategic_road_network("res://data/map/road_network.json")
 	_build_city_labels(all_cities)
+	_build_country_labels_3d(territory_manager)
 
 
 func _build_capital_markers(capitals: Array) -> void:
@@ -192,6 +195,139 @@ func _build_vector_lines(json_path: String, root_key: String, target_path: NodeP
 	mi.material_override = mat
 
 
+func _build_strategic_road_network(json_path: String) -> void:
+	var roads_node: MeshInstance3D = get_node_or_null(roads_mesh_path) as MeshInstance3D
+	if roads_node == null:
+		return
+	if not FileAccess.file_exists(json_path):
+		_build_vector_lines("res://data/map/roads.json", "roads", roads_mesh_path, Color(0.78, 0.63, 0.34, 0.72), 0.25)
+		return
+
+	var f: FileAccess = FileAccess.open(json_path, FileAccess.READ)
+	var parsed: Variant = JSON.parse_string(f.get_as_text())
+	if typeof(parsed) != TYPE_DICTIONARY:
+		return
+	var data: Dictionary = parsed as Dictionary
+	var edges: Array = data.get("edges", [])
+
+	var land_verts: PackedVector3Array = PackedVector3Array()
+	var sea_verts: PackedVector3Array = PackedVector3Array()
+	var road_half_w: float = 0.65
+
+	for e_var in edges:
+		var e: Dictionary = e_var
+		var is_sea: bool = bool(e.get("is_sea_route", false))
+		var pts: Array = e.get("points_uv", [])
+		if pts.size() < 2:
+			continue
+		for i in range(pts.size() - 1):
+			var p0: Array = pts[i]
+			var p1: Array = pts[i + 1]
+			var xz0: Vector2 = coords.uv_to_world_xz(float(p0[0]), float(p0[1]))
+			var xz1: Vector2 = coords.uv_to_world_xz(float(p1[0]), float(p1[1]))
+			var y0: float = maxf(terrain_manager.sample_world_y(float(p0[0]), float(p0[1])), 0.0) + 0.38
+			var y1: float = maxf(terrain_manager.sample_world_y(float(p1[0]), float(p1[1])), 0.0) + 0.38
+			if is_sea:
+				if i % 2 == 0:
+					sea_verts.append(Vector3(xz0.x, 0.28, xz0.y))
+					sea_verts.append(Vector3(xz1.x, 0.28, xz1.y))
+			else:
+				var dir: Vector2 = xz1 - xz0
+				if dir.length_squared() < 0.0001:
+					continue
+				var perp: Vector2 = Vector2(-dir.y, dir.x).normalized() * road_half_w
+				var a: Vector3 = Vector3(xz0.x - perp.x, y0, xz0.y - perp.y)
+				var b: Vector3 = Vector3(xz0.x + perp.x, y0, xz0.y + perp.y)
+				var c: Vector3 = Vector3(xz1.x + perp.x, y1, xz1.y + perp.y)
+				var d: Vector3 = Vector3(xz1.x - perp.x, y1, xz1.y - perp.y)
+				land_verts.append(a); land_verts.append(b); land_verts.append(c)
+				land_verts.append(a); land_verts.append(c); land_verts.append(d)
+
+	if not land_verts.is_empty():
+		var arrays: Array = []
+		arrays.resize(Mesh.ARRAY_MAX)
+		arrays[Mesh.ARRAY_VERTEX] = land_verts
+		var mesh: ArrayMesh = ArrayMesh.new()
+		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+		var mat: StandardMaterial3D = StandardMaterial3D.new()
+		mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		mat.albedo_color = Color(0.74, 0.59, 0.35, 0.86)
+		mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+		roads_node.mesh = mesh
+		roads_node.material_override = mat
+
+	if not sea_verts.is_empty():
+		var sea_mi: MeshInstance3D = MeshInstance3D.new()
+		sea_mi.name = "SeaRoutes"
+		var s_arrays: Array = []
+		s_arrays.resize(Mesh.ARRAY_MAX)
+		s_arrays[Mesh.ARRAY_VERTEX] = sea_verts
+		var s_mesh: ArrayMesh = ArrayMesh.new()
+		s_mesh.add_surface_from_arrays(Mesh.PRIMITIVE_LINES, s_arrays)
+		var s_mat: StandardMaterial3D = StandardMaterial3D.new()
+		s_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		s_mat.albedo_color = Color(0.55, 0.82, 0.96, 0.45)
+		s_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		sea_mi.mesh = s_mesh
+		sea_mi.material_override = s_mat
+		roads_node.add_child(sea_mi)
+
+
+func _build_country_labels_3d(territory_manager: TerritoryManager) -> void:
+	for entry in _country_labels_3d:
+		var old_n: Node3D = entry["node"] as Node3D
+		if old_n != null:
+			old_n.queue_free()
+	_country_labels_3d.clear()
+
+	if territory_manager == null:
+		return
+
+	var disp_font: Font = load("res://assets/fonts/greek_freak_display.tres") as Font
+	for pid_var in territory_manager.provinces_by_id.keys():
+		var pid: String = str(pid_var)
+		var prov: Dictionary = territory_manager.provinces_by_id[pid]
+		var gp: Dictionary = GameData.get_province(pid)
+		var cname: String = str(gp.get("country_name", prov.get("country_name", pid))).to_upper()
+		var luv: Array = prov.get("label_uv", prov.get("capital_uv", [0.5, 0.5]))
+		var lu: float = float(luv[0])
+		var lv: float = float(luv[1])
+		var angle_deg: float = clampf(float(prov.get("label_angle_deg", 0.0)), -68.0, 68.0)
+		var span_uv: float = float(prov.get("label_span_uv", 0.08))
+
+		var xz: Vector2 = coords.uv_to_world_xz(lu, lv)
+		var wy: float = maxf(terrain_manager.sample_world_y(lu, lv), 0.0)
+
+		var lbl3d: Label3D = Label3D.new()
+		lbl3d.name = "CountryLabel_%s" % pid
+		lbl3d.text = cname
+		if disp_font != null:
+			lbl3d.font = disp_font
+		lbl3d.font_size = 96
+		lbl3d.outline_size = 18
+		lbl3d.pixel_size = 0.09
+		lbl3d.modulate = Color(0.98, 0.94, 0.82, 0.78)
+		lbl3d.outline_modulate = Color(0.05, 0.04, 0.03, 0.88)
+		lbl3d.no_depth_test = true
+		lbl3d.render_priority = 4
+		lbl3d.billboard = BaseMaterial3D.BILLBOARD_DISABLED
+		lbl3d.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		lbl3d.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		lbl3d.position = Vector3(xz.x, wy + 6.5, xz.y)
+		lbl3d.rotation = Vector3(-PI * 0.5, -deg_to_rad(angle_deg), 0.0)
+
+		var target_w: float = clampf(span_uv * coords.world_width * 0.72, 22.0, 150.0)
+		var raw_w: float = 120.0
+		if disp_font != null:
+			raw_w = maxf(disp_font.get_string_size(cname, HORIZONTAL_ALIGNMENT_CENTER, -1, 96).x * lbl3d.pixel_size, 1.0)
+		var sc: float = clampf(target_w / raw_w, 0.55, 4.2)
+		lbl3d.scale = Vector3(sc, sc, 1.0)
+
+		add_child(lbl3d)
+		_country_labels_3d.append({"node": lbl3d, "province_id": pid})
+
+
 func _build_city_labels(all_cities: Array) -> void:
 	var container: Control = get_node_or_null(labels_container_path) as Control
 	if container == null:
@@ -229,29 +365,8 @@ func _build_city_labels(all_cities: Array) -> void:
 			"label": lbl,
 			"world_pos": Vector3(xz.x, wy + (5.2 if is_cap else 3.4), xz.y),
 			"is_capital": is_cap,
-			"is_country": false,
 			"province_id": str(city.get("province_id", ""))
 		})
-
-		if is_cap:
-			var pid: String = str(city.get("province_id", ""))
-			var prov_data: Dictionary = GameData.get_province(pid)
-			var clbl: Label = Label.new()
-			clbl.text = str(prov_data.get("country_name", city.get("country_name", ""))).to_upper()
-			clbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-			clbl.add_theme_font_size_override("font_size", 18)
-			clbl.add_theme_color_override("font_color", Color(0.96, 0.89, 0.68, 0.86))
-			clbl.add_theme_color_override("font_outline_color", Color(0.03, 0.03, 0.04, 0.92))
-			clbl.add_theme_constant_override("outline_size", 6)
-			clbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			container.add_child(clbl)
-			_label_entries.append({
-				"label": clbl,
-				"world_pos": Vector3(xz.x, wy + 13.5, xz.y - 6.0),
-				"is_capital": true,
-				"is_country": true,
-				"province_id": pid
-			})
 
 
 func _process(_delta: float) -> void:
@@ -260,6 +375,23 @@ func _process(_delta: float) -> void:
 	var landmarks_mm: MultiMeshInstance3D = get_node_or_null(landmarks_multimesh_path) as MultiMeshInstance3D
 	if landmarks_mm != null:
 		landmarks_mm.visible = camera.size < 260.0
+
+	for centry in _country_labels_3d:
+		var lbl3d: Label3D = centry["node"] as Label3D
+		var cpid: String = str(centry["province_id"])
+		if lbl3d == null:
+			continue
+		var is_exp: bool = (
+			not GameState.is_game_active
+			or cpid.is_empty()
+			or GameState.is_province_explored(GameState.player_country_id, cpid)
+		)
+		lbl3d.visible = is_exp
+		if is_exp:
+			# Smooth EU4/HOI4 opacity: crisp from strategic view, gentle fade up close
+			var alpha: float = clampf((camera.size - 55.0) / 140.0, 0.25, 0.80)
+			lbl3d.modulate.a = alpha
+			lbl3d.outline_modulate.a = alpha * 0.95
 
 	var show_secondary_labels: bool = camera.size < 470.0
 	var vp_size: Vector2 = get_viewport().get_visible_rect().size

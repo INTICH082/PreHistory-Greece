@@ -28,12 +28,12 @@
       "is_coastal_actual": true,
       "dominant_biome": "island_archipelago",
       "biome_shares": {
-        "coastal_plain": 0.116,
-        "fertile_valley": 0.074,
-        "mediterranean_hills": 0.008,
-        "forested_highlands": 0.065,
-        "mountain_ridge": 0.017,
-        "island_archipelago": 0.72
+        "coastal_plain": 0.111,
+        "fertile_valley": 0.063,
+        "mediterranean_hills": 0.015,
+        "forested_highlands": 0.06,
+        "mountain_ridge": 0.046,
+        "island_archipelago": 0.704
       },
       "land_neighbors_actual": [
         "boeotia",
@@ -45,31 +45,33 @@
         "ionia",
         "crete"
       ],
-      "area_km2": 8559.37,
+      "area_km2": 8732.16,
       "capital_uv": [
         0.47556,
         0.53772
       ],
       "label_uv": [
         0.49289,
-        0.47778
+        0.47774
       ],
+      "label_angle_deg": -51.12,
+      "label_span_uv": 0.2884,
       "valid_from": -800,
       "valid_to": -400,
       "boundary_status": "procedural_reconstruction",
       "locked_boundary": false,
       "confidence": 0.72,
       "terrain_stats": {
-        "mean_elevation_m": 244.4,
-        "max_elevation_m": 1638.7,
-        "fertility": 0.386,
-        "forest_cover": 0.47,
-        "pasture": 0.455,
-        "passability": 0.618,
-        "water_availability": 0.244,
-        "fishing_potential": 0.83,
-        "mineral_potential": 0.403,
-        "trade_potential": 0.924
+        "mean_elevation_m": 243.6,
+        "max_elevation_m": 1699.7,
+        "fertility": 0.385,
+        "forest_cover": 0.469,
+        "pasture": 0.392,
+        "passability": 0.556,
+        "water_availability": 0.248,
+        "fishing_potential": 0.445,
+        "mineral_potential": 0.402,
+        "trade_potential": 0.911
       }
     },
     {
@@ -83,10 +85,10 @@
       "is_coastal_actual": false,
       "dominant_biome": "forested_highlands",
       "biome_shares": {
-        "fertile_valley": 0.083,
-        "mediterranean_hills": 0.001,
-        "forested_highlands": 0.588,
-        "mountain_ridge": 0.329
+        "fertile_valley": 0.088,
+        "mediterranean_hills": 0.002,
+        "forested_highlands": 0.53,
+        "mountain_ridge": 0.379
       },
       "land_neighbors_actual": [
         "argolis",
@@ -99,31 +101,33 @@
         "messenia",
         "argolis"
       ],
-      "area_km2": 4470.15,
+      "area_km2": 4375.04,
       "capital_uv": [
         0.35846,
         0.6374
       ],
       "label_uv": [
-        0.3517,
-        0.60773
+        0.35142,
+        0.60791
       ],
+      "label_angle_deg": -55.0,
+      "label_span_uv": 0.0913,
       "valid_from": -800,
       "valid_to": -400,
       "boundary_status": "procedural_reconstruction",
       "locked_boundary": false,
       "confidence": 0.72,
       "terrain_stats": {
-        "mean_elevation_m": 792.8,
-        "max_elevation_m": 2228.9,
-        "fertility": 0.158,
+        "mean_elevation_m": 788.1,
+        "max_elevation_m": 2328.0,
+        "fertility": 0.157,
         "forest_cover": 0.538,
-        "pasture": 0.393,
-        "passability": 0.359,
+        "pasture": 0.353,
+        "passability": 0.323,
         "water_availability": 0.037,
         "fishing_potential": 0.0,
-        "mineral_potential": 0.746,
-        "trade_potential": 0.422
+        "mineral_potential": 0.743,
+        "trade_potential": 0.415
       }
     },
     {
@@ -137,12 +141,12 @@
       "is_coastal_actual": true,
       "dominant_biome": "forested_highlands",
       "biome_shares": {
-        "coastal_plain": 0.266,
-        "fertile_valley": 0.153,
-        "mediterranean_hills": 0.09,
-        "forested_highlands": 0.314,
-        "mountain_ridge": 0.045,
-        "island_archipelago": 0.132
+        "coastal_plain": 0.25,
+        "fertile_valley": 0.132,
+        "mediterranean_hills": 0.122,
+        "forested_highlands": 0.282,
+        "mountain_ridge": 0.084,
+        "island_archipelago": 0.13
       },
       "land_neighbors_actual": [
         "argolis",
@@ -154,31 +158,33 @@
         "argolis",
         "crete"
       ],
-      "area_km2": 2423.81,
+      "area_km2": 2432.04,
       "capital_uv": [
         0.37001,
         0.67297
       ],
       "label_uv": [
-        0.3602,
-        0.67528
+        0.40493,
+        0.67504
       ],
+      "label_angle_deg": -53.87,
+      "label_span_uv": 0.0849,
       "valid_from": -800,
       "valid_to": -400,
       "boundary_status": "procedural_reconstruction",
       "locked_boundary": false,
       "confidence": 0.72,
       "terrain_stats": {
-        "mean_elevation_m": 309.0,
-        "max_elevation_m": 1604.8,
-        "fertility": 0.348,
-        "forest_cover": 0.498,
-        "pasture": 0.439,
-        "passability": 0.568,
-        "water_availability": 0.234,
-        "fishing_potential": 0.641,
-        "mineral_potential": 0.443,
-        "trade_potential": 0.914
+        "mean_elevation_m": 311.3,
+        "max_elevation_m": 1814.4,
+        "fertility": 0.351,
+        "forest_cover": 0.499,
+        "pasture": 0.385,
+        "passability": 0.516,
+        "water_availability": 0.236,
+        "fishing_potential": 0.329,
+        "mineral_potential": 0.445,
+        "trade_potential": 0.903
       }
     },
     {
@@ -192,14 +198,15 @@
       "is_coastal_actual": true,
       "dominant_biome": "forested_highlands",
       "biome_shares": {
-        "coastal_plain": 0.105,
-        "fertile_valley": 0.236,
-        "mediterranean_hills": 0.022,
-        "forested_highlands": 0.365,
-        "mountain_ridge": 0.243,
-        "island_archipelago": 0.03
+        "coastal_plain": 0.103,
+        "fertile_valley": 0.223,
+        "mediterranean_hills": 0.046,
+        "forested_highlands": 0.305,
+        "mountain_ridge": 0.294,
+        "island_archipelago": 0.029
       },
       "land_neighbors_actual": [
+        "chalcidice_thrace",
         "macedonia",
         "phocis",
         "thessaly"
@@ -209,31 +216,33 @@
         "thessaly",
         "phocis"
       ],
-      "area_km2": 32520.6,
+      "area_km2": 32307.93,
       "capital_uv": [
         0.22007,
         0.35557
       ],
       "label_uv": [
-        0.13464,
-        0.22602
+        0.13764,
+        0.21536
       ],
+      "label_angle_deg": -55.0,
+      "label_span_uv": 0.34,
       "valid_from": -800,
       "valid_to": -400,
       "boundary_status": "procedural_reconstruction",
       "locked_boundary": false,
       "confidence": 0.72,
       "terrain_stats": {
-        "mean_elevation_m": 539.7,
-        "max_elevation_m": 2492.8,
-        "fertility": 0.359,
-        "forest_cover": 0.524,
-        "pasture": 0.371,
-        "passability": 0.469,
+        "mean_elevation_m": 542.9,
+        "max_elevation_m": 2550.7,
+        "fertility": 0.352,
+        "forest_cover": 0.52,
+        "pasture": 0.321,
+        "passability": 0.424,
         "water_availability": 0.516,
-        "fishing_potential": 0.141,
-        "mineral_potential": 0.587,
-        "trade_potential": 0.894
+        "fishing_potential": 0.073,
+        "mineral_potential": 0.589,
+        "trade_potential": 0.885
       }
     },
     {
@@ -247,11 +256,11 @@
       "is_coastal_actual": true,
       "dominant_biome": "forested_highlands",
       "biome_shares": {
-        "coastal_plain": 0.016,
-        "fertile_valley": 0.111,
-        "mediterranean_hills": 0.001,
-        "forested_highlands": 0.497,
-        "mountain_ridge": 0.374
+        "coastal_plain": 0.017,
+        "fertile_valley": 0.114,
+        "mediterranean_hills": 0.003,
+        "forested_highlands": 0.464,
+        "mountain_ridge": 0.402
       },
       "land_neighbors_actual": [
         "chalcidice_thrace",
@@ -263,31 +272,33 @@
         "thessaly",
         "chalcidice_thrace"
       ],
-      "area_km2": 66097.99,
+      "area_km2": 66004.9,
       "capital_uv": [
         0.37373,
         0.22282
       ],
       "label_uv": [
-        0.28845,
-        0.16602
+        0.28801,
+        0.16534
       ],
+      "label_angle_deg": -55.0,
+      "label_span_uv": 0.2652,
       "valid_from": -800,
       "valid_to": -400,
       "boundary_status": "procedural_reconstruction",
       "locked_boundary": false,
       "confidence": 0.72,
       "terrain_stats": {
-        "mean_elevation_m": 811.1,
-        "max_elevation_m": 2773.7,
-        "fertility": 0.318,
-        "forest_cover": 0.578,
-        "pasture": 0.393,
-        "passability": 0.388,
-        "water_availability": 0.552,
-        "fishing_potential": 0.01,
-        "mineral_potential": 0.757,
-        "trade_potential": 0.878
+        "mean_elevation_m": 809.1,
+        "max_elevation_m": 2831.8,
+        "fertility": 0.307,
+        "forest_cover": 0.577,
+        "pasture": 0.36,
+        "passability": 0.356,
+        "water_availability": 0.548,
+        "fishing_potential": 0.005,
+        "mineral_potential": 0.756,
+        "trade_potential": 0.871
       }
     },
     {
@@ -301,8 +312,8 @@
       "is_coastal_actual": true,
       "dominant_biome": "island_archipelago",
       "biome_shares": {
-        "mountain_ridge": 0.165,
-        "island_archipelago": 0.835
+        "mountain_ridge": 0.201,
+        "island_archipelago": 0.799
       },
       "land_neighbors_actual": [],
       "game_neighbors": [
@@ -310,31 +321,33 @@
         "attica",
         "rhodes"
       ],
-      "area_km2": 8346.76,
+      "area_km2": 8343.22,
       "capital_uv": [
         0.60731,
         0.83789
       ],
       "label_uv": [
-        0.54357,
-        0.83719
+        0.54358,
+        0.83716
       ],
+      "label_angle_deg": -8.57,
+      "label_span_uv": 0.218,
       "valid_from": -800,
       "valid_to": -400,
       "boundary_status": "procedural_reconstruction",
       "locked_boundary": false,
       "confidence": 0.72,
       "terrain_stats": {
-        "mean_elevation_m": 480.6,
-        "max_elevation_m": 2362.0,
-        "fertility": 0.283,
+        "mean_elevation_m": 480.9,
+        "max_elevation_m": 2417.0,
+        "fertility": 0.284,
         "forest_cover": 0.514,
-        "pasture": 0.426,
-        "passability": 0.484,
-        "water_availability": 0.188,
-        "fishing_potential": 0.349,
-        "mineral_potential": 0.55,
-        "trade_potential": 0.897
+        "pasture": 0.369,
+        "passability": 0.432,
+        "water_availability": 0.19,
+        "fishing_potential": 0.177,
+        "mineral_potential": 0.551,
+        "trade_potential": 0.886
       }
     },
     {
@@ -348,12 +361,12 @@
       "is_coastal_actual": true,
       "dominant_biome": "forested_highlands",
       "biome_shares": {
-        "coastal_plain": 0.032,
-        "fertile_valley": 0.312,
-        "mediterranean_hills": 0.009,
-        "forested_highlands": 0.418,
-        "mountain_ridge": 0.215,
-        "island_archipelago": 0.014
+        "coastal_plain": 0.028,
+        "fertile_valley": 0.307,
+        "mediterranean_hills": 0.025,
+        "forested_highlands": 0.387,
+        "mountain_ridge": 0.239,
+        "island_archipelago": 0.013
       },
       "land_neighbors_actual": [
         "epirus",
@@ -366,31 +379,33 @@
         "phocis",
         "boeotia"
       ],
-      "area_km2": 18066.33,
+      "area_km2": 17763.18,
       "capital_uv": [
         0.36238,
         0.34886
       ],
       "label_uv": [
-        0.32968,
-        0.34512
+        0.33103,
+        0.34885
       ],
+      "label_angle_deg": -31.95,
+      "label_span_uv": 0.1739,
       "valid_from": -800,
       "valid_to": -400,
       "boundary_status": "procedural_reconstruction",
       "locked_boundary": false,
       "confidence": 0.72,
       "terrain_stats": {
-        "mean_elevation_m": 563.8,
-        "max_elevation_m": 2572.6,
-        "fertility": 0.391,
-        "forest_cover": 0.566,
-        "pasture": 0.455,
-        "passability": 0.515,
-        "water_availability": 0.514,
-        "fishing_potential": 0.092,
-        "mineral_potential": 0.602,
-        "trade_potential": 0.903
+        "mean_elevation_m": 560.5,
+        "max_elevation_m": 2640.1,
+        "fertility": 0.385,
+        "forest_cover": 0.563,
+        "pasture": 0.415,
+        "passability": 0.479,
+        "water_availability": 0.512,
+        "fishing_potential": 0.047,
+        "mineral_potential": 0.6,
+        "trade_potential": 0.896
       }
     },
     {
@@ -404,12 +419,12 @@
       "is_coastal_actual": true,
       "dominant_biome": "forested_highlands",
       "biome_shares": {
-        "coastal_plain": 0.191,
-        "fertile_valley": 0.102,
-        "mediterranean_hills": 0.073,
-        "forested_highlands": 0.537,
-        "mountain_ridge": 0.05,
-        "island_archipelago": 0.047
+        "coastal_plain": 0.181,
+        "fertile_valley": 0.106,
+        "mediterranean_hills": 0.097,
+        "forested_highlands": 0.452,
+        "mountain_ridge": 0.116,
+        "island_archipelago": 0.048
       },
       "land_neighbors_actual": [
         "corinthia",
@@ -422,31 +437,33 @@
         "laconia",
         "messenia"
       ],
-      "area_km2": 3568.24,
+      "area_km2": 3591.54,
       "capital_uv": [
         0.38884,
         0.5641
       ],
       "label_uv": [
-        0.43858,
-        0.59512
+        0.43879,
+        0.59527
       ],
+      "label_angle_deg": -20.22,
+      "label_span_uv": 0.0814,
       "valid_from": -800,
       "valid_to": -400,
       "boundary_status": "procedural_reconstruction",
       "locked_boundary": false,
       "confidence": 0.72,
       "terrain_stats": {
-        "mean_elevation_m": 398.1,
-        "max_elevation_m": 1725.6,
-        "fertility": 0.29,
-        "forest_cover": 0.534,
-        "pasture": 0.427,
-        "passability": 0.502,
-        "water_availability": 0.176,
-        "fishing_potential": 0.436,
-        "mineral_potential": 0.499,
-        "trade_potential": 0.9
+        "mean_elevation_m": 400.2,
+        "max_elevation_m": 1749.4,
+        "fertility": 0.292,
+        "forest_cover": 0.533,
+        "pasture": 0.365,
+        "passability": 0.447,
+        "water_availability": 0.178,
+        "fishing_potential": 0.224,
+        "mineral_potential": 0.5,
+        "trade_potential": 0.889
       }
     },
     {
@@ -460,11 +477,12 @@
       "is_coastal_actual": true,
       "dominant_biome": "forested_highlands",
       "biome_shares": {
-        "coastal_plain": 0.2,
-        "fertile_valley": 0.175,
-        "mediterranean_hills": 0.026,
-        "forested_highlands": 0.388,
-        "mountain_ridge": 0.21
+        "coastal_plain": 0.199,
+        "fertile_valley": 0.165,
+        "mediterranean_hills": 0.041,
+        "forested_highlands": 0.318,
+        "mountain_ridge": 0.277,
+        "island_archipelago": 0.0
       },
       "land_neighbors_actual": [
         "argolis",
@@ -480,31 +498,33 @@
         "argolis",
         "phocis"
       ],
-      "area_km2": 9135.53,
+      "area_km2": 9195.81,
       "capital_uv": [
         0.40002,
         0.54451
       ],
       "label_uv": [
-        0.32674,
-        0.54595
+        0.32702,
+        0.54539
       ],
+      "label_angle_deg": 3.79,
+      "label_span_uv": 0.1353,
       "valid_from": -800,
       "valid_to": -400,
       "boundary_status": "procedural_reconstruction",
       "locked_boundary": false,
       "confidence": 0.72,
       "terrain_stats": {
-        "mean_elevation_m": 525.4,
-        "max_elevation_m": 2271.8,
-        "fertility": 0.274,
+        "mean_elevation_m": 528.7,
+        "max_elevation_m": 2335.1,
+        "fertility": 0.273,
         "forest_cover": 0.48,
-        "pasture": 0.396,
-        "passability": 0.491,
+        "pasture": 0.351,
+        "passability": 0.449,
         "water_availability": 0.139,
-        "fishing_potential": 0.182,
-        "mineral_potential": 0.578,
-        "trade_potential": 0.898
+        "fishing_potential": 0.093,
+        "mineral_potential": 0.58,
+        "trade_potential": 0.89
       }
     },
     {
@@ -518,12 +538,11 @@
       "is_coastal_actual": true,
       "dominant_biome": "forested_highlands",
       "biome_shares": {
-        "coastal_plain": 0.104,
-        "fertile_valley": 0.34,
-        "mediterranean_hills": 0.038,
-        "forested_highlands": 0.403,
-        "mountain_ridge": 0.071,
-        "island_archipelago": 0.044
+        "coastal_plain": 0.106,
+        "fertile_valley": 0.351,
+        "mediterranean_hills": 0.06,
+        "forested_highlands": 0.378,
+        "mountain_ridge": 0.105
       },
       "land_neighbors_actual": [
         "attica",
@@ -536,31 +555,33 @@
         "phocis",
         "thessaly"
       ],
-      "area_km2": 4979.54,
+      "area_km2": 4778.46,
       "capital_uv": [
         0.4396,
         0.49824
       ],
       "label_uv": [
-        0.42175,
-        0.49005
+        0.42503,
+        0.4917
       ],
+      "label_angle_deg": -28.59,
+      "label_span_uv": 0.0965,
       "valid_from": -800,
       "valid_to": -400,
       "boundary_status": "procedural_reconstruction",
       "locked_boundary": false,
       "confidence": 0.72,
       "terrain_stats": {
-        "mean_elevation_m": 358.3,
-        "max_elevation_m": 2300.7,
-        "fertility": 0.339,
-        "forest_cover": 0.509,
-        "pasture": 0.503,
-        "passability": 0.592,
-        "water_availability": 0.149,
-        "fishing_potential": 0.208,
-        "mineral_potential": 0.474,
-        "trade_potential": 0.918
+        "mean_elevation_m": 367.0,
+        "max_elevation_m": 2353.3,
+        "fertility": 0.34,
+        "forest_cover": 0.511,
+        "pasture": 0.462,
+        "passability": 0.551,
+        "water_availability": 0.144,
+        "fishing_potential": 0.072,
+        "mineral_potential": 0.479,
+        "trade_potential": 0.91
       }
     },
     {
@@ -574,11 +595,11 @@
       "is_coastal_actual": true,
       "dominant_biome": "forested_highlands",
       "biome_shares": {
-        "coastal_plain": 0.201,
-        "fertile_valley": 0.242,
-        "mediterranean_hills": 0.042,
-        "forested_highlands": 0.448,
-        "mountain_ridge": 0.058,
+        "coastal_plain": 0.196,
+        "fertile_valley": 0.235,
+        "mediterranean_hills": 0.055,
+        "forested_highlands": 0.384,
+        "mountain_ridge": 0.122,
         "island_archipelago": 0.008
       },
       "land_neighbors_actual": [
@@ -590,31 +611,33 @@
         "sparta",
         "argolis"
       ],
-      "area_km2": 2950.12,
+      "area_km2": 2969.71,
       "capital_uv": [
         0.31273,
         0.62527
       ],
       "label_uv": [
-        0.30932,
-        0.63241
+        0.31037,
+        0.63297
       ],
+      "label_angle_deg": -55.0,
+      "label_span_uv": 0.063,
       "valid_from": -800,
       "valid_to": -400,
       "boundary_status": "procedural_reconstruction",
       "locked_boundary": false,
       "confidence": 0.72,
       "terrain_stats": {
-        "mean_elevation_m": 377.4,
-        "max_elevation_m": 1647.2,
-        "fertility": 0.327,
-        "forest_cover": 0.514,
-        "pasture": 0.479,
-        "passability": 0.571,
-        "water_availability": 0.156,
-        "fishing_potential": 0.269,
-        "mineral_potential": 0.486,
-        "trade_potential": 0.914
+        "mean_elevation_m": 383.3,
+        "max_elevation_m": 1655.4,
+        "fertility": 0.325,
+        "forest_cover": 0.512,
+        "pasture": 0.42,
+        "passability": 0.518,
+        "water_availability": 0.158,
+        "fishing_potential": 0.138,
+        "mineral_potential": 0.49,
+        "trade_potential": 0.904
       }
     },
     {
@@ -628,12 +651,12 @@
       "is_coastal_actual": true,
       "dominant_biome": "forested_highlands",
       "biome_shares": {
-        "coastal_plain": 0.056,
-        "fertile_valley": 0.222,
-        "mediterranean_hills": 0.006,
-        "forested_highlands": 0.473,
-        "mountain_ridge": 0.198,
-        "island_archipelago": 0.044
+        "coastal_plain": 0.055,
+        "fertile_valley": 0.216,
+        "mediterranean_hills": 0.018,
+        "forested_highlands": 0.446,
+        "mountain_ridge": 0.223,
+        "island_archipelago": 0.043
       },
       "land_neighbors_actual": [
         "chalcidice_thrace",
@@ -644,31 +667,33 @@
         "rhodes",
         "chalcidice_thrace"
       ],
-      "area_km2": 79081.61,
+      "area_km2": 79380.7,
       "capital_uv": [
         0.79376,
         0.58223
       ],
       "label_uv": [
-        0.87555,
-        0.4661
+        0.87826,
+        0.44061
       ],
+      "label_angle_deg": -54.41,
+      "label_span_uv": 0.3074,
       "valid_from": -800,
       "valid_to": -400,
       "boundary_status": "procedural_reconstruction",
       "locked_boundary": false,
       "confidence": 0.72,
       "terrain_stats": {
-        "mean_elevation_m": 576.6,
-        "max_elevation_m": 2443.8,
-        "fertility": 0.387,
-        "forest_cover": 0.585,
-        "pasture": 0.46,
-        "passability": 0.514,
-        "water_availability": 0.499,
-        "fishing_potential": 0.097,
-        "mineral_potential": 0.61,
-        "trade_potential": 0.903
+        "mean_elevation_m": 577.6,
+        "max_elevation_m": 2471.2,
+        "fertility": 0.379,
+        "forest_cover": 0.583,
+        "pasture": 0.413,
+        "passability": 0.466,
+        "water_availability": 0.495,
+        "fishing_potential": 0.05,
+        "mineral_potential": 0.611,
+        "trade_potential": 0.893
       }
     },
     {
@@ -682,12 +707,12 @@
       "is_coastal_actual": true,
       "dominant_biome": "island_archipelago",
       "biome_shares": {
-        "coastal_plain": 0.116,
-        "fertile_valley": 0.149,
-        "mediterranean_hills": 0.034,
-        "forested_highlands": 0.219,
-        "mountain_ridge": 0.218,
-        "island_archipelago": 0.263
+        "coastal_plain": 0.104,
+        "fertile_valley": 0.129,
+        "mediterranean_hills": 0.072,
+        "forested_highlands": 0.189,
+        "mountain_ridge": 0.236,
+        "island_archipelago": 0.27
       },
       "land_neighbors_actual": [
         "ionia"
@@ -696,31 +721,33 @@
         "crete",
         "ionia"
       ],
-      "area_km2": 9812.54,
+      "area_km2": 9391.15,
       "capital_uv": [
         0.88377,
         0.70129
       ],
       "label_uv": [
-        0.97407,
-        0.66556
+        0.97875,
+        0.66948
       ],
+      "label_angle_deg": 19.07,
+      "label_span_uv": 0.2303,
       "valid_from": -800,
       "valid_to": -400,
       "boundary_status": "procedural_reconstruction",
       "locked_boundary": false,
       "confidence": 0.72,
       "terrain_stats": {
-        "mean_elevation_m": 484.9,
-        "max_elevation_m": 2335.3,
+        "mean_elevation_m": 467.6,
+        "max_elevation_m": 2390.5,
         "fertility": 0.336,
-        "forest_cover": 0.477,
-        "pasture": 0.36,
-        "passability": 0.481,
-        "water_availability": 0.373,
-        "fishing_potential": 0.524,
-        "mineral_potential": 0.553,
-        "trade_potential": 0.896
+        "forest_cover": 0.476,
+        "pasture": 0.31,
+        "passability": 0.436,
+        "water_availability": 0.376,
+        "fishing_potential": 0.284,
+        "mineral_potential": 0.542,
+        "trade_potential": 0.887
       }
     },
     {
@@ -732,14 +759,14 @@
       "color_hex": "#EAB308",
       "is_coastal_expected": true,
       "is_coastal_actual": true,
-      "dominant_biome": "forested_highlands",
+      "dominant_biome": "mountain_ridge",
       "biome_shares": {
-        "coastal_plain": 0.088,
-        "fertile_valley": 0.143,
-        "mediterranean_hills": 0.024,
-        "forested_highlands": 0.368,
-        "mountain_ridge": 0.27,
-        "island_archipelago": 0.107
+        "coastal_plain": 0.089,
+        "fertile_valley": 0.126,
+        "mediterranean_hills": 0.047,
+        "forested_highlands": 0.298,
+        "mountain_ridge": 0.341,
+        "island_archipelago": 0.101
       },
       "land_neighbors_actual": [
         "boeotia",
@@ -753,31 +780,33 @@
         "boeotia",
         "corinthia"
       ],
-      "area_km2": 11619.15,
+      "area_km2": 11791.6,
       "capital_uv": [
         0.36738,
         0.47917
       ],
       "label_uv": [
-        0.31885,
-        0.44951
+        0.31388,
+        0.44882
       ],
+      "label_angle_deg": 18.85,
+      "label_span_uv": 0.1793,
       "valid_from": -800,
       "valid_to": -400,
       "boundary_status": "procedural_reconstruction",
       "locked_boundary": false,
       "confidence": 0.72,
       "terrain_stats": {
-        "mean_elevation_m": 595.1,
-        "max_elevation_m": 2355.4,
-        "fertility": 0.292,
+        "mean_elevation_m": 595.9,
+        "max_elevation_m": 2422.4,
+        "fertility": 0.291,
         "forest_cover": 0.53,
-        "pasture": 0.338,
-        "passability": 0.403,
-        "water_availability": 0.406,
-        "fishing_potential": 0.25,
+        "pasture": 0.288,
+        "passability": 0.36,
+        "water_availability": 0.41,
+        "fishing_potential": 0.128,
         "mineral_potential": 0.622,
-        "trade_potential": 0.881
+        "trade_potential": 0.872
       }
     },
     {
@@ -791,14 +820,15 @@
       "is_coastal_actual": true,
       "dominant_biome": "fertile_valley",
       "biome_shares": {
-        "coastal_plain": 0.085,
-        "fertile_valley": 0.423,
-        "mediterranean_hills": 0.004,
-        "forested_highlands": 0.322,
-        "mountain_ridge": 0.129,
+        "coastal_plain": 0.083,
+        "fertile_valley": 0.417,
+        "mediterranean_hills": 0.012,
+        "forested_highlands": 0.309,
+        "mountain_ridge": 0.144,
         "island_archipelago": 0.036
       },
       "land_neighbors_actual": [
+        "epirus",
         "ionia",
         "macedonia"
       ],
@@ -806,31 +836,33 @@
         "macedonia",
         "ionia"
       ],
-      "area_km2": 121894.69,
+      "area_km2": 122367.67,
       "capital_uv": [
         0.44436,
         0.2758
       ],
       "label_uv": [
-        0.67521,
-        0.15963
+        0.67511,
+        0.16011
       ],
+      "label_angle_deg": -16.78,
+      "label_span_uv": 0.34,
       "valid_from": -800,
       "valid_to": -400,
       "boundary_status": "procedural_reconstruction",
       "locked_boundary": false,
       "confidence": 0.72,
       "terrain_stats": {
-        "mean_elevation_m": 427.8,
-        "max_elevation_m": 2768.0,
-        "fertility": 0.464,
-        "forest_cover": 0.515,
-        "pasture": 0.518,
-        "passability": 0.639,
-        "water_availability": 0.472,
-        "fishing_potential": 0.086,
-        "mineral_potential": 0.517,
-        "trade_potential": 0.928
+        "mean_elevation_m": 429.8,
+        "max_elevation_m": 2860.1,
+        "fertility": 0.455,
+        "forest_cover": 0.516,
+        "pasture": 0.478,
+        "passability": 0.598,
+        "water_availability": 0.473,
+        "fishing_potential": 0.044,
+        "mineral_potential": 0.519,
+        "trade_potential": 0.92
       }
     }
   ]

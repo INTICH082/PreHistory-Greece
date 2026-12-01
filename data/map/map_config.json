@@ -1,8 +1,8 @@
 {
   "region_name": "Ancient Greece (15 Provinces)",
   "projection": "+proj=laea +lat_0=38.5 +lon_0=24.0 +datum=WGS84 +units=m +no_defs",
-  "grid_width": 2048,
-  "grid_height": 2048,
+  "grid_width": 4096,
+  "grid_height": 4096,
   "laea_bounds_m": {
     "xmin": -493068.96600291424,
     "ymin": -514504.3587406918,
@@ -18,8 +18,8 @@
     "lat_max": 42.1
   },
   "elevation_range_m": {
-    "min": -5122.35,
-    "max": 2773.74
+    "min": -5123.1,
+    "max": 2860.06
   },
   "chunk_grid": [
     8,
@@ -53,6 +53,8 @@
     "terrain_classification": "res://assets/map/terrain_classification.png",
     "territory_id_map": "res://assets/map/territory_id_map.png",
     "territory_borders": "res://assets/map/territory_borders.png",
-    "territory_palette": "res://assets/map/territory_palette.png"
+    "territory_palette": "res://assets/map/territory_palette.png",
+    "subprovince_id_map": "res://assets/map/subprovince_id_map.png",
+    "subprovince_borders": "res://assets/map/subprovince_borders.png"
   }
 }

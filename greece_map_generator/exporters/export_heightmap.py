@@ -31,7 +31,7 @@ def export_heightmaps(cfg: GeneratorConfig) -> dict[str, Path]:
     # For 2.5D Godot mesh: smooth high-frequency 1-pixel DEM noise so zoomed-in terrain stays
     # clean and readable while preserving real mountain ranges vs plains and sea level.
     land_elev = np.where(land, np.maximum(elev, 0.0), 0.0).astype(np.float32)
-    smooth_land = gaussian_filter(land_elev, sigma=2.4, mode="nearest")
+    smooth_land = gaussian_filter(land_elev, sigma=3.2, mode="nearest")
     # Compress extreme alpine spikes gently so lower hills & valleys remain distinct without towering cliffs
     visual_elev = np.where(land, np.power(np.maximum(smooth_land, 1.0), 0.88) * 1.6, -2.0).astype(np.float32)
 

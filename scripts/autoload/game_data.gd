@@ -20,6 +20,11 @@ var buildings: Array = []
 var buildings_by_id: Dictionary = {}
 var biomes: Array = []
 var biomes_by_id: Dictionary = {}
+var subprovinces: Array = []
+var subprovinces_by_id: Dictionary = {}
+var subprovinces_by_numeric_id: Dictionary = {}
+var subprovinces_by_province: Dictionary = {}
+var road_network_data: Dictionary = {}
 
 
 func _ready() -> void:
@@ -94,6 +99,41 @@ func load_all_data() -> void:
 		var bio: Dictionary = bio_var
 		biomes_by_id[str(bio["id"])] = bio
 
+	_load_map_subsystems()
+
+
+func _load_map_subsystems() -> void:
+	subprovinces.clear()
+	subprovinces_by_id.clear()
+	subprovinces_by_numeric_id.clear()
+	subprovinces_by_province.clear()
+	for p_var in provinces:
+		var p: Dictionary = p_var
+		subprovinces_by_province[str(p["id"])] = []
+
+	if FileAccess.file_exists("res://data/map/subprovinces.json"):
+		var sub_data: Dictionary = _load_json("res://data/map/subprovinces.json")
+		subprovinces = sub_data.get("subprovinces", [])
+		for s_var in subprovinces:
+			var s: Dictionary = s_var
+			var sid: String = str(s.get("id", ""))
+			var nid: int = int(s.get("numeric_id", 0))
+			var pid: String = str(s.get("parent_province_id", s.get("province_id", "")))
+			if sid.is_empty():
+				continue
+			subprovinces_by_id[sid] = s
+			if nid > 0:
+				subprovinces_by_numeric_id[nid] = s
+			if not subprovinces_by_province.has(pid):
+				subprovinces_by_province[pid] = []
+			var slist: Array = subprovinces_by_province[pid]
+			slist.append(s)
+
+	if FileAccess.file_exists("res://data/map/road_network.json"):
+		road_network_data = _load_json("res://data/map/road_network.json")
+	else:
+		road_network_data = {}
+
 
 func _load_json(path: String) -> Dictionary:
 	if not FileAccess.file_exists(path):
@@ -141,3 +181,15 @@ func get_building(building_id: String) -> Dictionary:
 
 func get_biome(biome_id: String) -> Dictionary:
 	return biomes_by_id.get(biome_id, {})
+
+
+func get_subprovince(sub_id: String) -> Dictionary:
+	return subprovinces_by_id.get(sub_id, {})
+
+
+func get_subprovince_by_numeric_id(nid: int) -> Dictionary:
+	return subprovinces_by_numeric_id.get(nid, {})
+
+
+func get_province_subprovinces(province_id: String) -> Array:
+	return subprovinces_by_province.get(province_id, [])

@@ -5,20 +5,29 @@ extends Node
 
 signal province_selected(province_data: Dictionary)
 signal province_hovered(province_data: Dictionary)
+signal subprovince_selected(sub_data: Dictionary)
+signal subprovince_hovered(sub_data: Dictionary)
 signal palette_updated
 signal map_mode_changed(mode_id: String)
 
 var provinces_by_id: Dictionary = {}
 var provinces_by_numeric_id: Dictionary = {}
+var subprovinces_by_id: Dictionary = {}
+var subprovinces_by_numeric_id: Dictionary = {}
 var id_image: Image
+var sub_id_image: Image
 var palette_image: Image
 var palette_texture: ImageTexture
+var sub_palette_image: Image
+var sub_palette_texture: ImageTexture
 var fog_image: Image
 var fog_texture: ImageTexture
 var terrain_material: ShaderMaterial
 
 var selected_numeric_id: int = 0
 var hovered_numeric_id: int = 0
+var selected_subprovince_id: int = 0
+var hovered_subprovince_id: int = 0
 var current_map_mode: String = "political"
 var user_political_opacity: float = 0.42
 
@@ -26,27 +35,44 @@ var user_political_opacity: float = 0.42
 func setup(map_config: Dictionary, t_mat: ShaderMaterial) -> void:
 	terrain_material = t_mat
 	_load_territories_json("res://data/map/territories.json")
+	_load_subprovinces_json("res://data/map/subprovinces.json")
 
 	var assets: Dictionary = map_config.get("assets", {})
 	id_image = _load_image_raw(str(assets.get("territory_id_map", "res://assets/map/territory_id_map.png")))
+	var sub_map_path: String = str(assets.get("subprovince_id_map", "res://assets/map/subprovince_id_map.png"))
+	if FileAccess.file_exists(sub_map_path):
+		sub_id_image = _load_image_raw(sub_map_path)
+	else:
+		sub_id_image = id_image
+
 	palette_image = _load_image_raw(str(assets.get("territory_palette", "res://assets/map/territory_palette.png")))
 	if palette_image == null:
 		palette_image = Image.create(256, 1, false, Image.FORMAT_RGBA8)
 	palette_texture = ImageTexture.create_from_image(palette_image)
+
+	sub_palette_image = Image.create(256, 1, false, Image.FORMAT_RGBA8)
+	sub_palette_texture = ImageTexture.create_from_image(sub_palette_image)
 
 	fog_image = Image.create(256, 256, false, Image.FORMAT_RGBA8)
 	fog_image.fill(Color(1.0, 1.0, 1.0, 1.0))
 	fog_texture = ImageTexture.create_from_image(fog_image)
 
 	if terrain_material != null:
-		terrain_material.set_shader_parameter("territory_palette_tex", palette_texture)
+		terrain_material.set_shader_parameter("subprovince_palette_tex", sub_palette_texture)
 		terrain_material.set_shader_parameter("fog_mask_tex", fog_texture)
 		terrain_material.set_shader_parameter("use_fog", true)
 		if id_image != null:
 			terrain_material.set_shader_parameter("territory_id_tex", ImageTexture.create_from_image(id_image))
+		if sub_id_image != null:
+			terrain_material.set_shader_parameter("subprovince_id_tex", ImageTexture.create_from_image(sub_id_image))
 
-	if not GameState.fog_updated.is_connected(refresh_fog_mask):
-		GameState.fog_updated.connect(refresh_fog_mask)
+	if is_inside_tree():
+		var gs_node: Node = get_node_or_null("/root/GameState")
+		if gs_node != null:
+			if not gs_node.is_connected("fog_updated", refresh_fog_mask):
+				gs_node.connect("fog_updated", refresh_fog_mask)
+			if not gs_node.is_connected("mini_province_captured", _on_mini_province_captured):
+				gs_node.connect("mini_province_captured", _on_mini_province_captured)
 
 	refresh_ownership_colors()
 	refresh_fog_mask()
@@ -55,7 +81,8 @@ func setup(map_config: Dictionary, t_mat: ShaderMaterial) -> void:
 func refresh_fog_mask() -> void:
 	if fog_image == null or id_image == null:
 		return
-	var player_id: String = GameState.player_country_id
+	var gs_node: Node = get_node_or_null("/root/GameState") if is_inside_tree() else null
+	var player_id: String = str(gs_node.get("player_country_id")) if gs_node != null else ""
 	var iw: int = id_image.get_width()
 	var ih: int = id_image.get_height()
 	for fy in range(256):
@@ -68,7 +95,7 @@ func refresh_fog_mask() -> void:
 				var nid: int = int(round(c.r * 255.0)) + int(round(c.g * 255.0)) * 256
 				if nid > 0 and provinces_by_numeric_id.has(nid):
 					var pid: String = str(provinces_by_numeric_id[nid].get("id", ""))
-					var explored: bool = player_id.is_empty() or GameState.is_province_explored(player_id, pid)
+					var explored: bool = player_id.is_empty() or gs_node == null or bool(gs_node.call("is_province_explored", player_id, pid))
 					val = 1.0 if explored else 0.0
 			fog_image.set_pixel(fx, fy, Color(val, val, val, 1.0))
 	if fog_texture != null:
@@ -90,6 +117,29 @@ func _load_territories_json(path: String) -> void:
 		var p: Dictionary = p_var
 		provinces_by_id[str(p["id"])] = p
 		provinces_by_numeric_id[int(p["numeric_id"])] = p
+
+
+func _on_mini_province_captured(_sub_id: String, _old_owner: String, _new_owner: String) -> void:
+	refresh_ownership_colors()
+	refresh_fog_mask()
+
+
+func _load_subprovinces_json(path: String) -> void:
+	subprovinces_by_id.clear()
+	subprovinces_by_numeric_id.clear()
+	if not FileAccess.file_exists(path):
+		return
+	var f: FileAccess = FileAccess.open(path, FileAccess.READ)
+	if f == null:
+		return
+	var parsed: Variant = JSON.parse_string(f.get_as_text())
+	if typeof(parsed) != TYPE_DICTIONARY:
+		return
+	var parsed_dict: Dictionary = parsed as Dictionary
+	for s_var in parsed_dict.get("subprovinces", []):
+		var s: Dictionary = s_var
+		subprovinces_by_id[str(s.get("id", ""))] = s
+		subprovinces_by_numeric_id[int(s.get("numeric_id", 0))] = s
 
 
 func _load_image_raw(path: String) -> Image:
@@ -122,6 +172,28 @@ func get_province_at_uv(uv: Vector2) -> Dictionary:
 	return provinces_by_numeric_id.get(nid, {})
 
 
+func get_subprovince_numeric_id_at_uv(uv: Vector2) -> int:
+	if sub_id_image == null:
+		return get_numeric_id_at_uv(uv)
+	if uv.x < 0.0 or uv.x > 1.0 or uv.y < 0.0 or uv.y > 1.0:
+		return 0
+	var px: int = clampi(int(floor(uv.x * float(sub_id_image.get_width()))), 0, sub_id_image.get_width() - 1)
+	var py: int = clampi(int(floor(uv.y * float(sub_id_image.get_height()))), 0, sub_id_image.get_height() - 1)
+	var col: Color = sub_id_image.get_pixel(px, py)
+	if col.a < 0.5:
+		return 0
+	var low: int = int(round(col.r * 255.0))
+	var high: int = int(round(col.g * 255.0))
+	return low + (high * 256)
+
+
+func get_subprovince_at_uv(uv: Vector2) -> Dictionary:
+	var snid: int = get_subprovince_numeric_id_at_uv(uv)
+	if snid <= 0:
+		return {}
+	return subprovinces_by_numeric_id.get(snid, {})
+
+
 func set_hovered_numeric_id(nid: int) -> void:
 	if nid == hovered_numeric_id:
 		return
@@ -131,6 +203,15 @@ func set_hovered_numeric_id(nid: int) -> void:
 	province_hovered.emit(provinces_by_numeric_id.get(nid, {}))
 
 
+func set_hovered_subprovince_id(snid: int) -> void:
+	if snid == hovered_subprovince_id:
+		return
+	hovered_subprovince_id = snid
+	if terrain_material != null:
+		terrain_material.set_shader_parameter("hovered_subprovince_id", hovered_subprovince_id)
+	subprovince_hovered.emit(subprovinces_by_numeric_id.get(snid, {}))
+
+
 func set_selected_numeric_id(nid: int) -> void:
 	selected_numeric_id = nid
 	if terrain_material != null:
@@ -138,6 +219,13 @@ func set_selected_numeric_id(nid: int) -> void:
 	province_selected.emit(provinces_by_numeric_id.get(nid, {}))
 	if current_map_mode in ["diplomacy", "empire"]:
 		refresh_ownership_colors()
+
+
+func set_selected_subprovince_id(snid: int) -> void:
+	selected_subprovince_id = snid
+	if terrain_material != null:
+		terrain_material.set_shader_parameter("selected_subprovince_id", selected_subprovince_id)
+	subprovince_selected.emit(subprovinces_by_numeric_id.get(snid, {}))
 
 
 func set_political_opacity(alpha: float) -> void:
@@ -186,10 +274,28 @@ func refresh_ownership_colors(owners_override: Dictionary = {}) -> void:
 		palette_image.set_pixel(nid, 0, col)
 
 	palette_texture.update(palette_image)
+
+	if sub_palette_image != null and sub_palette_texture != null:
+		var mini_owners: Dictionary = {}
+		if gs != null:
+			var mo_var: Variant = gs.get("mini_province_owners")
+			if typeof(mo_var) == TYPE_DICTIONARY:
+				mini_owners = mo_var as Dictionary
+		for snid_var in subprovinces_by_numeric_id.keys():
+			var snid: int = int(snid_var)
+			var sub: Dictionary = subprovinces_by_numeric_id[snid]
+			var sid: String = str(sub.get("id", ""))
+			var parent_pid: String = str(sub.get("parent_province_id", ""))
+			var sub_owner: String = str(mini_owners.get(sid, owners.get(parent_pid, parent_pid)))
+			var bio_override: String = str(sub.get("dominant_biome", "")) if current_map_mode == "biomes" else ""
+			var scol: Color = _compute_province_mode_color(parent_pid, sub_owner, focus_country, gs, bio_override)
+			sub_palette_image.set_pixel(snid, 0, scol)
+		sub_palette_texture.update(sub_palette_image)
+
 	palette_updated.emit()
 
 
-func _compute_province_mode_color(pid: String, owner_id: String, focus_country: String, gs: Node) -> Color:
+func _compute_province_mode_color(pid: String, owner_id: String, focus_country: String, gs: Node, biome_override: String = "") -> Color:
 	var prov: Dictionary = provinces_by_id.get(pid, {})
 	match current_map_mode:
 		"diplomacy":
@@ -265,7 +371,7 @@ func _compute_province_mode_color(pid: String, owner_id: String, focus_country: 
 				_: return Color("#9CA3AF")
 
 		"biomes":
-			var bio_id: String = str(prov.get("dominant_biome", "mediterranean_hills"))
+			var bio_id: String = biome_override if not biome_override.is_empty() else str(prov.get("dominant_biome", "mediterranean_hills"))
 			var gd: Node = get_node_or_null("/root/GameData") if is_inside_tree() else null
 			if gd != null:
 				var bio: Dictionary = gd.call("get_biome", bio_id)

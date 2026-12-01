@@ -16,6 +16,7 @@
         { "name": "Sounion", "lat": 37.6502, "lon": 24.0247, "weight": 0.9 },
         { "name": "Chalcis (Euboea)", "lat": 38.4636, "lon": 23.5994, "weight": 0.85 },
         { "name": "Karystos (Euboea)", "lat": 38.0160, "lon": 24.4200, "weight": 0.8 },
+        { "name": "Skyros", "lat": 38.8900, "lon": 24.5500, "weight": 0.95 },
         { "name": "Delos / Cyclades", "lat": 37.3960, "lon": 25.2710, "weight": 0.75 },
         { "name": "Naxos", "lat": 37.1036, "lon": 25.3764, "weight": 0.75 },
         { "name": "Melos", "lat": 36.7270, "lon": 24.4440, "weight": 0.75 }

@@ -1,154 +1,154 @@
 {
   "provinces": [
-    {
-      "id": "attica",
-      "province_name": "Аттика",
-      "country_name": "Афины",
-      "capital": "Афины",
-      "neighbors": ["boeotia", "corinthia", "ionia", "crete"],
-      "is_coastal": true,
-      "starting_population": { "citizens": 38000, "senators": 300, "slaves_foreigners": 12000 },
-      "trade_resource_deposits": { "marble": 3, "silver": 3, "timber": 1 }
-    },
-    {
-      "id": "sparta",
-      "province_name": "Спарта",
-      "country_name": "Спарта",
-      "capital": "Спарта",
-      "neighbors": ["laconia", "messenia", "argolis"],
-      "is_coastal": false,
-      "starting_population": { "citizens": 18000, "senators": 180, "slaves_foreigners": 22000 },
-      "trade_resource_deposits": { "iron": 3, "bronze": 2 }
-    },
-    {
-      "id": "laconia",
-      "province_name": "Лакония",
-      "country_name": "Лакония",
-      "capital": "Гитий",
-      "neighbors": ["sparta", "argolis", "crete"],
-      "is_coastal": true,
-      "starting_population": { "citizens": 14000, "senators": 120, "slaves_foreigners": 5500 },
-      "trade_resource_deposits": { "bronze": 2, "iron": 2, "marble": 1 }
-    },
-    {
-      "id": "epirus",
-      "province_name": "Эпир",
-      "country_name": "Эпир",
-      "capital": "Додона",
-      "neighbors": ["macedonia", "thessaly", "phocis"],
-      "is_coastal": true,
-      "starting_population": { "citizens": 22000, "senators": 160, "slaves_foreigners": 4000 },
-      "trade_resource_deposits": { "timber": 3, "bronze": 2 }
-    },
-    {
-      "id": "macedonia",
-      "province_name": "Македония",
-      "country_name": "Македония",
-      "capital": "Пелла",
-      "neighbors": ["epirus", "thessaly", "chalcidice_thrace"],
-      "is_coastal": true,
-      "starting_population": { "citizens": 42000, "senators": 240, "slaves_foreigners": 9000 },
-      "trade_resource_deposits": { "gold": 3, "timber": 3, "silver": 2 }
-    },
-    {
-      "id": "crete",
-      "province_name": "Крит",
-      "country_name": "Крит",
-      "capital": "Кносс",
-      "neighbors": ["laconia", "attica", "rhodes"],
-      "is_coastal": true,
-      "starting_population": { "citizens": 26000, "senators": 220, "slaves_foreigners": 7500 },
-      "trade_resource_deposits": { "timber": 3, "bronze": 2 }
-    },
-    {
-      "id": "thessaly",
-      "province_name": "Фессалия",
-      "country_name": "Фессалия",
-      "capital": "Лариса",
-      "neighbors": ["macedonia", "epirus", "phocis", "boeotia"],
-      "is_coastal": true,
-      "starting_population": { "citizens": 34000, "senators": 260, "slaves_foreigners": 8500 },
-      "trade_resource_deposits": { "iron": 2, "marble": 2, "timber": 2 }
-    },
-    {
-      "id": "argolis",
-      "province_name": "Арголида",
-      "country_name": "Микены",
-      "capital": "Микены",
-      "neighbors": ["corinthia", "sparta", "laconia", "messenia"],
-      "is_coastal": true,
-      "starting_population": { "citizens": 21000, "senators": 190, "slaves_foreigners": 6000 },
-      "trade_resource_deposits": { "bronze": 3, "marble": 2, "iron": 1 }
-    },
-    {
-      "id": "corinthia",
-      "province_name": "Коринфия",
-      "country_name": "Коринф",
-      "capital": "Коринф",
-      "neighbors": ["attica", "boeotia", "argolis", "phocis"],
-      "is_coastal": true,
-      "starting_population": { "citizens": 29000, "senators": 250, "slaves_foreigners": 10000 },
-      "trade_resource_deposits": { "bronze": 2, "silver": 2, "timber": 2 }
-    },
-    {
-      "id": "boeotia",
-      "province_name": "Беотия",
-      "country_name": "Фивы",
-      "capital": "Фивы",
-      "neighbors": ["attica", "corinthia", "phocis", "thessaly"],
-      "is_coastal": true,
-      "starting_population": { "citizens": 30000, "senators": 230, "slaves_foreigners": 7000 },
-      "trade_resource_deposits": { "marble": 2, "iron": 2, "timber": 1 }
-    },
-    {
-      "id": "messenia",
-      "province_name": "Мессения",
-      "country_name": "Мессения",
-      "capital": "Мессена",
-      "neighbors": ["sparta", "argolis"],
-      "is_coastal": true,
-      "starting_population": { "citizens": 16000, "senators": 140, "slaves_foreigners": 6500 },
-      "trade_resource_deposits": { "iron": 3, "timber": 2 }
-    },
-    {
-      "id": "ionia",
-      "province_name": "Иония",
-      "country_name": "Милет",
-      "capital": "Милет",
-      "neighbors": ["attica", "rhodes", "chalcidice_thrace"],
-      "is_coastal": true,
-      "starting_population": { "citizens": 36000, "senators": 320, "slaves_foreigners": 11000 },
-      "trade_resource_deposits": { "gold": 2, "silver": 2, "marble": 2 }
-    },
-    {
-      "id": "rhodes",
-      "province_name": "Родос",
-      "country_name": "Родос",
-      "capital": "Родос",
-      "neighbors": ["crete", "ionia"],
-      "is_coastal": true,
-      "starting_population": { "citizens": 15000, "senators": 150, "slaves_foreigners": 4500 },
-      "trade_resource_deposits": { "timber": 2, "marble": 1 }
-    },
-    {
-      "id": "phocis",
-      "province_name": "Фокида",
-      "country_name": "Дельфы",
-      "capital": "Дельфы",
-      "neighbors": ["epirus", "thessaly", "boeotia", "corinthia"],
-      "is_coastal": true,
-      "starting_population": { "citizens": 12000, "senators": 130, "slaves_foreigners": 3000 },
-      "trade_resource_deposits": { "silver": 2, "marble": 2 }
-    },
-    {
-      "id": "chalcidice_thrace",
-      "province_name": "Халкидика и Фракия",
-      "country_name": "Олинф",
-      "capital": "Олинф",
-      "neighbors": ["macedonia", "ionia"],
-      "is_coastal": true,
-      "starting_population": { "citizens": 24000, "senators": 180, "slaves_foreigners": 6000 },
-      "trade_resource_deposits": { "gold": 3, "timber": 3, "silver": 2 }
-    }
+	{
+	  "id": "attica",
+	  "province_name": "Аттика",
+	  "country_name": "Афины",
+	  "capital": "Афины",
+	  "neighbors": ["boeotia", "corinthia", "ionia", "crete"],
+	  "is_coastal": true,
+	  "starting_population": { "citizens": 38000, "senators": 300, "slaves_foreigners": 12000 },
+	  "trade_resource_deposits": { "marble": 3, "silver": 3, "timber": 1 }
+	},
+	{
+	  "id": "sparta",
+	  "province_name": "Спарта",
+	  "country_name": "Спарта",
+	  "capital": "Спарта",
+	  "neighbors": ["laconia", "messenia", "argolis"],
+	  "is_coastal": false,
+	  "starting_population": { "citizens": 18000, "senators": 180, "slaves_foreigners": 22000 },
+	  "trade_resource_deposits": { "iron": 3, "bronze": 2 }
+	},
+	{
+	  "id": "laconia",
+	  "province_name": "Лакония",
+	  "country_name": "Лакония",
+	  "capital": "Гитий",
+	  "neighbors": ["sparta", "argolis", "crete"],
+	  "is_coastal": true,
+	  "starting_population": { "citizens": 14000, "senators": 120, "slaves_foreigners": 5500 },
+	  "trade_resource_deposits": { "bronze": 2, "iron": 2, "marble": 1 }
+	},
+	{
+	  "id": "epirus",
+	  "province_name": "Эпир",
+	  "country_name": "Эпир",
+	  "capital": "Додона",
+	  "neighbors": ["macedonia", "thessaly", "phocis"],
+	  "is_coastal": true,
+	  "starting_population": { "citizens": 22000, "senators": 160, "slaves_foreigners": 4000 },
+	  "trade_resource_deposits": { "timber": 3, "bronze": 2 }
+	},
+	{
+	  "id": "macedonia",
+	  "province_name": "Македония",
+	  "country_name": "Македония",
+	  "capital": "Пелла",
+	  "neighbors": ["epirus", "thessaly", "chalcidice_thrace"],
+	  "is_coastal": true,
+	  "starting_population": { "citizens": 42000, "senators": 240, "slaves_foreigners": 9000 },
+	  "trade_resource_deposits": { "gold": 3, "timber": 3, "silver": 2 }
+	},
+	{
+	  "id": "crete",
+	  "province_name": "Крит",
+	  "country_name": "Крит",
+	  "capital": "Кносс",
+	  "neighbors": ["laconia", "attica", "rhodes"],
+	  "is_coastal": true,
+	  "starting_population": { "citizens": 26000, "senators": 220, "slaves_foreigners": 7500 },
+	  "trade_resource_deposits": { "timber": 3, "bronze": 2 }
+	},
+	{
+	  "id": "thessaly",
+	  "province_name": "Фессалия",
+	  "country_name": "Фессалия",
+	  "capital": "Лариса",
+	  "neighbors": ["macedonia", "epirus", "phocis", "boeotia"],
+	  "is_coastal": true,
+	  "starting_population": { "citizens": 34000, "senators": 260, "slaves_foreigners": 8500 },
+	  "trade_resource_deposits": { "iron": 2, "marble": 2, "timber": 2 }
+	},
+	{
+	  "id": "argolis",
+	  "province_name": "Арголида",
+	  "country_name": "Микены",
+	  "capital": "Микены",
+	  "neighbors": ["corinthia", "sparta", "laconia", "messenia"],
+	  "is_coastal": true,
+	  "starting_population": { "citizens": 21000, "senators": 190, "slaves_foreigners": 6000 },
+	  "trade_resource_deposits": { "bronze": 3, "marble": 2, "iron": 1 }
+	},
+	{
+	  "id": "corinthia",
+	  "province_name": "Коринфия",
+	  "country_name": "Коринф",
+	  "capital": "Коринф",
+	  "neighbors": ["attica", "boeotia", "argolis", "phocis"],
+	  "is_coastal": true,
+	  "starting_population": { "citizens": 29000, "senators": 250, "slaves_foreigners": 10000 },
+	  "trade_resource_deposits": { "bronze": 2, "silver": 2, "timber": 2 }
+	},
+	{
+	  "id": "boeotia",
+	  "province_name": "Беотия",
+	  "country_name": "Фивы",
+	  "capital": "Фивы",
+	  "neighbors": ["attica", "corinthia", "phocis", "thessaly"],
+	  "is_coastal": true,
+	  "starting_population": { "citizens": 30000, "senators": 230, "slaves_foreigners": 7000 },
+	  "trade_resource_deposits": { "marble": 2, "iron": 2, "timber": 1 }
+	},
+	{
+	  "id": "messenia",
+	  "province_name": "Мессения",
+	  "country_name": "Мессения",
+	  "capital": "Мессена",
+	  "neighbors": ["sparta", "argolis"],
+	  "is_coastal": true,
+	  "starting_population": { "citizens": 16000, "senators": 140, "slaves_foreigners": 6500 },
+	  "trade_resource_deposits": { "iron": 3, "timber": 2 }
+	},
+	{
+	  "id": "ionia",
+	  "province_name": "Иония",
+	  "country_name": "Милет",
+	  "capital": "Милет",
+	  "neighbors": ["attica", "rhodes", "chalcidice_thrace"],
+	  "is_coastal": true,
+	  "starting_population": { "citizens": 36000, "senators": 320, "slaves_foreigners": 11000 },
+	  "trade_resource_deposits": { "gold": 2, "silver": 2, "marble": 2 }
+	},
+	{
+	  "id": "rhodes",
+	  "province_name": "Родос",
+	  "country_name": "Родос",
+	  "capital": "Родос",
+	  "neighbors": ["crete", "ionia"],
+	  "is_coastal": true,
+	  "starting_population": { "citizens": 15000, "senators": 150, "slaves_foreigners": 4500 },
+	  "trade_resource_deposits": { "timber": 2, "marble": 1 }
+	},
+	{
+	  "id": "phocis",
+	  "province_name": "Фокида",
+	  "country_name": "Дельфы",
+	  "capital": "Дельфы",
+	  "neighbors": ["epirus", "thessaly", "boeotia", "corinthia"],
+	  "is_coastal": true,
+	  "starting_population": { "citizens": 12000, "senators": 130, "slaves_foreigners": 3000 },
+	  "trade_resource_deposits": { "silver": 2, "marble": 2 }
+	},
+	{
+	  "id": "chalcidice_thrace",
+	  "province_name": "Халкидика и Фракия",
+	  "country_name": "Олинф",
+	  "capital": "Олинф",
+	  "neighbors": ["macedonia", "ionia"],
+	  "is_coastal": true,
+	  "starting_population": { "citizens": 24000, "senators": 180, "slaves_foreigners": 6000 },
+	  "trade_resource_deposits": { "gold": 3, "timber": 3, "silver": 2 }
+	}
   ]
 }

@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3]
+[gd_scene load_steps=14 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/world_manager.gd" id="1_world"]
 [ext_resource type="Script" path="res://scripts/world/map_camera.gd" id="2_cam"]
@@ -9,6 +9,7 @@
 [ext_resource type="Script" path="res://scripts/territories/territory_selector.gd" id="7_sel"]
 [ext_resource type="Script" path="res://scripts/ui/game_modals.gd" id="8_modals"]
 [ext_resource type="Script" path="res://scripts/ui/settings_modal.gd" id="9_settings"]
+[ext_resource type="Script" path="res://scripts/world/army_manager.gd" id="10_army"]
 
 [sub_resource type="ProceduralSkyMaterial" id="SkyMat_1"]
 sky_top_color = Color(0.28, 0.48, 0.72, 1)
@@ -77,6 +78,9 @@ script = ExtResource("6_hist")
 [node name="SecondaryCities" type="MultiMeshInstance3D" parent="Objects"]
 
 [node name="Landmarks" type="MultiMeshInstance3D" parent="Objects"]
+
+[node name="ArmyManager" type="Node3D" parent="Objects"]
+script = ExtResource("10_army")
 
 [node name="Interaction" type="Node" parent="."]
 

@@ -58,6 +58,7 @@
     { "name": "Miletus", "name_ru": "Милет", "lat": 37.5303, "lon": 27.2783, "expected_province": "ionia", "expect_land": true },
     { "name": "Ephesus", "name_ru": "Эфес", "lat": 37.9411, "lon": 27.3419, "expected_province": "ionia", "expect_land": true },
     { "name": "Rhodes", "name_ru": "Родос", "lat": 36.4412, "lon": 28.2225, "expected_province": "rhodes", "expect_land": true },
-    { "name": "Knossos (Crete)", "name_ru": "Крит (Кносс)", "lat": 35.2981, "lon": 25.1631, "expected_province": "crete", "expect_land": true }
+    { "name": "Knossos (Crete)", "name_ru": "Крит (Кносс)", "lat": 35.2981, "lon": 25.1631, "expected_province": "crete", "expect_land": true },
+    { "name": "Skyros", "name_ru": "Скирос", "lat": 38.8900, "lon": 24.5500, "expected_province": "attica", "expect_land": true }
   ]
 }

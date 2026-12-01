@@ -29,6 +29,7 @@ from exporters.export_id_map import export_territory_id_maps
 from exporters.export_textures import export_relief_textures
 from historical.ancient_roads import build_ancient_roads
 from historical.regions import get_province_definitions
+from historical.road_network import build_road_network
 from historical.settlements import build_settlements
 from processors.bathymetry import build_bathymetry_and_merged_heightmap
 from processors.coastline import build_coastline_and_land_mask
@@ -39,6 +40,7 @@ from processors.terrain_analysis import compute_terrain_analysis
 from territories.boundaries import apply_manual_overrides
 from territories.cost_map import build_cost_maps
 from territories.polygon_tools import vectorize_and_clean_territories
+from territories.subprovinces import generate_subprovinces
 from territories.weighted_voronoi import generate_weighted_voronoi_territories
 from validation.check_historical_data import write_validation_report
 
@@ -90,6 +92,9 @@ def run_stage(stage: str, cfg: GeneratorConfig, dem_product: str, force_import: 
         export_heightmaps(cfg)
         export_relief_textures(cfg)
         export_territory_id_maps(gdf, cfg)
+        generate_subprovinces(cfg)
+        export_territory_id_maps(gdf, cfg)
+        build_road_network(cfg)
         export_vector_layers(gdf, cfg)
         export_godot_databases(gdf, cfg)
         report = write_validation_report(cfg)

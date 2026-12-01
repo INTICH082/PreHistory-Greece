@@ -79,6 +79,8 @@ def export_godot_databases(gdf: gpd.GeoDataFrame, cfg: GeneratorConfig) -> dict[
             "territory_id_map": "res://assets/map/territory_id_map.png",
             "territory_borders": "res://assets/map/territory_borders.png",
             "territory_palette": "res://assets/map/territory_palette.png",
+            "subprovince_id_map": "res://assets/map/subprovince_id_map.png",
+            "subprovince_borders": "res://assets/map/subprovince_borders.png",
         },
     }
     map_cfg_path = cfg.godot_data_dir / "map_config.json"
@@ -99,16 +101,36 @@ def export_godot_databases(gdf: gpd.GeoDataFrame, cfg: GeneratorConfig) -> dict[
         coastal_px = int(np.sum(mask & (dist_sea <= cfg.grid.pixel_width_m * 1.6)))
         is_coastal_actual = coastal_px > 0
 
-        # Label anchor: representative point inside largest polygon part
-        geom = row["geometry"]
-        if geom is not None and not geom.is_empty:
-            rep_pt = geom.representative_point()
-            if geom.geom_type == "MultiPolygon":
-                largest = max(geom.geoms, key=lambda g: g.area)
-                rep_pt = largest.representative_point()
-            lu, lv = cfg.grid.laea_to_uv(rep_pt.x, rep_pt.y)
+        # Label anchor & HOI4-style country span/orientation from PCA on province pixels
+        ys_p, xs_p = np.where(mask)
+        if px_count > 10:
+            # Find core mainland/largest cluster anchor for label center
+            geom = row["geometry"]
+            if geom is not None and not geom.is_empty:
+                target_g = max(geom.geoms, key=lambda g: g.area) if geom.geom_type == "MultiPolygon" else geom
+                rep_pt = target_g.representative_point()
+                lu, lv = cfg.grid.laea_to_uv(rep_pt.x, rep_pt.y)
+                # PCA on target polygon sampled coordinates for HOI4/EU4 label angle & span
+                b_minx, b_miny, b_maxx, b_maxy = target_g.bounds
+                span_x = (b_maxx - b_minx) / (cfg.grid.xmax - cfg.grid.xmin)
+                span_y = (b_maxy - b_miny) / (cfg.grid.ymax - cfg.grid.ymin)
+                # Sample pixel coordinates inside this province near the largest polygon
+                cov = np.cov(xs_p.astype(np.float64), ys_p.astype(np.float64))
+                eigvals, eigvecs = np.linalg.eigh(cov)
+                major_vec = eigvecs[:, int(np.argmax(eigvals))]
+                # Keep text upright (left-to-right): flip if pointing left
+                if major_vec[0] < 0.0:
+                    major_vec = -major_vec
+                # In image coords Y points south (+Z in Godot), so screen-flat Y rotation = -atan2(dy, dx)
+                raw_angle = float(np.degrees(np.arctan2(-major_vec[1], major_vec[0])))
+                label_angle_deg = float(np.clip(raw_angle, -55.0, 55.0))
+                # Major-axis span in UV units (~3.4 * sqrt(max eigenvalue))
+                label_span_uv = float(np.clip(3.2 * np.sqrt(max(float(np.max(eigvals)), 1.0)) / float(cfg.grid.width), 0.05, 0.34))
+                _ = (span_x, span_y)
+            else:
+                lu, lv, label_angle_deg, label_span_uv = 0.5, 0.5, 0.0, 0.08
         else:
-            lu, lv = 0.5, 0.5
+            lu, lv, label_angle_deg, label_span_uv = 0.5, 0.5, 0.0, 0.08
 
         p_meta = provinces_by_id.get(pid, {})
         cap = p_meta.get("capital_coords", {})
@@ -164,6 +186,8 @@ def export_godot_databases(gdf: gpd.GeoDataFrame, cfg: GeneratorConfig) -> dict[
                 "area_km2": round(px_count * px_area_km2, 2),
                 "capital_uv": [round(cu, 5), round(cv, 5)],
                 "label_uv": [round(lu, 5), round(lv, 5)],
+                "label_angle_deg": round(label_angle_deg, 2),
+                "label_span_uv": round(label_span_uv, 4),
                 "valid_from": -800,
                 "valid_to": -400,
                 "boundary_status": row["boundary_status"],
@@ -205,9 +229,34 @@ def export_godot_databases(gdf: gpd.GeoDataFrame, cfg: GeneratorConfig) -> dict[
             entry["sampled_territory_numeric_id"] = int(id_map[ri, ci])
         settle_out.write_text(json.dumps(sdata, ensure_ascii=False, indent=2), encoding="utf-8")
 
-    logger.info("Exported Godot databases: map_config.json, territories.json, settlements.json")
+    # Export mini-provinces database (subprovinces.json) with biome metadata
+    sub_tif = cfg.intermediate_dir / "subprovince_id_map.tif"
+    sub_meta_path = cfg.intermediate_dir / "subprovinces_meta.json"
+    sub_out_path = cfg.godot_data_dir / "subprovinces.json"
+    if sub_tif.exists() and sub_meta_path.exists():
+        with rasterio.open(sub_tif) as sds:
+            sub_arr = sds.read(1)
+        sub_list = json.loads(sub_meta_path.read_text(encoding="utf-8")).get("subprovinces", [])
+        for sp in sub_list:
+            snid = int(sp["numeric_id"])
+            smask = sub_arr == snid
+            spx = int(np.sum(smask))
+            dom_bio = "mediterranean_hills"
+            if spx > 0:
+                bv, bc = np.unique(biome_grid[smask], return_counts=True)
+                best_i = int(bv[int(np.argmax(bc))])
+                if 0 <= best_i < len(BIOME_IDS):
+                    dom_bio = BIOME_IDS[best_i]
+            sp["dominant_biome"] = dom_bio
+        sub_out_path.write_text(
+            json.dumps({"total_subprovinces": len(sub_list), "subprovinces": sub_list}, ensure_ascii=False, indent=2),
+            encoding="utf-8",
+        )
+
+    logger.info("Exported Godot databases: map_config.json, territories.json, subprovinces.json, settlements.json")
     return {
         "map_config": map_cfg_path,
         "territories": terr_path,
+        "subprovinces": sub_out_path,
         "settlements": settle_out,
     }

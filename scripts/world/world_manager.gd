@@ -3,12 +3,16 @@ extends Node3D
 
 ## Coordinates the 2.5D Greece map scene, GameData/GameState cities & slots, and interactive HUD.
 
+const ArmyManagerType = preload("res://scripts/world/army_manager.gd")
+const RoadNetworkType = preload("res://scripts/world/road_network.gd")
+
 @onready var camera: MapCamera = $Camera3D
 @onready var terrain_manager: TerrainManager = $Terrain/TerrainManager
 @onready var territory_manager: TerritoryManager = $MapLayers/TerritoryManager
 @onready var history_manager: HistoryManager = $Objects/HistoryManager
 @onready var territory_selector: TerritorySelector = $Interaction/TerritorySelector
 @onready var map_renderer: MapRenderer = $MapLayers/MapRenderer
+@onready var army_manager: ArmyManagerType = $Objects/ArmyManager
 
 @onready var player_flag: TextureRect = $UI/TopBar/Margin/HBox/PlayerFlag
 @onready var player_gov_icon: TextureRect = $UI/TopBar/Margin/HBox/PlayerGovIcon
@@ -83,16 +87,25 @@ extends Node3D
 @onready var secondary_cities_layer: MultiMeshInstance3D = $Objects/SecondaryCities
 
 var coords: MapCoordinates = MapCoordinates.new()
+var road_network: RoadNetworkType = RoadNetworkType.new()
 var map_config: Dictionary = {}
 var terrain_material: ShaderMaterial
 var ocean_material: ShaderMaterial
 var _selected_province_id: String = ""
+var _selected_subprovince_id: String = ""
 var _selected_city_id: String = ""
 var _resource_value_labels: Dictionary = {}
 var _toast_tween: Tween
 var _minimap_mat: ShaderMaterial
 var _minimap_dragging: bool = false
 var _selected_foreign_id: String = ""
+var _army_hud_panel: PanelContainer
+var _army_hud_label: RichTextLabel
+var _army_split_btn: Button
+var _army_merge_btn: Button
+var _army_cancel_btn: Button
+var _side_army_box: VBoxContainer
+var _foreign_march_btn: Button
 
 
 func _ready() -> void:
@@ -102,6 +115,10 @@ func _ready() -> void:
 		return
 
 	coords.configure(map_config)
+	var rn_data: Dictionary = GameData.road_network_data
+	if rn_data.is_empty():
+		rn_data = _load_json("res://data/map/road_network.json")
+	road_network.configure(rn_data)
 
 	if not GameState.is_game_active:
 		GameState.start_new_game("attica")
@@ -113,13 +130,28 @@ func _ready() -> void:
 	camera.configure(coords)
 	territory_selector.setup(camera, coords, terrain_manager, territory_manager)
 	map_renderer.setup(coords, terrain_manager, camera, history_manager, territory_manager)
+	if army_manager != null:
+		army_manager.setup(coords, terrain_manager, road_network, camera, map_labels_layer)
 
 	camera.view_changed.connect(_on_camera_view_changed)
 	territory_manager.province_hovered.connect(_on_province_hovered)
 	territory_manager.province_selected.connect(_on_province_selected)
+	territory_manager.subprovince_hovered.connect(_on_subprovince_hovered)
+	territory_manager.subprovince_selected.connect(_on_subprovince_selected)
 	territory_selector.uv_picked.connect(_on_uv_picked)
+	territory_selector.move_order_requested.connect(_on_move_order_requested)
+	if army_manager != null:
+		army_manager.army_selected.connect(_on_army_selected)
 	GameState.turn_changed.connect(_on_turn_changed)
 	GameState.city_updated.connect(_on_city_updated)
+	GameState.armies_updated.connect(_refresh_army_hud)
+	GameState.mini_province_captured.connect(func(sub_id: String, _old_o: String, new_o: String) -> void:
+		var sdata: Dictionary = GameData.get_subprovince(sub_id)
+		var cname: String = str(GameData.get_province(new_o).get("country_name", new_o))
+		_show_toast("Область «%s» перешла под контроль %s" % [str(sdata.get("name", sub_id)), cname])
+		_refresh_army_hud()
+		_refresh_foreign_panel()
+	)
 	GameState.country_updated.connect(func(_cid: String) -> void:
 		_update_header(GameState.current_turn, GameState.current_year)
 		if not _selected_province_id.is_empty():
@@ -132,6 +164,8 @@ func _ready() -> void:
 	_setup_nav_rail()
 	_setup_minimap()
 	_setup_foreign_panel()
+	_setup_army_hud()
+	_setup_side_army_controls()
 	if close_side_btn != null:
 		close_side_btn.pressed.connect(func() -> void:
 			_set_side_panel_open(false)
@@ -232,7 +266,7 @@ func _setup_minimap() -> void:
 	_minimap_mat.set_shader_parameter("albedo_relief_tex", relief_tex)
 	_minimap_mat.set_shader_parameter("water_depth_tex", _load_tex(str(assets.get("water_depth", ""))))
 	_minimap_mat.set_shader_parameter("territory_id_tex", _load_tex(str(assets.get("territory_id_map", ""))))
-	_minimap_mat.set_shader_parameter("territory_palette_tex", _load_tex(str(assets.get("territory_palette", ""))))
+	_minimap_mat.set_shader_parameter("territory_palette_tex", territory_manager.palette_texture)
 	_minimap_mat.set_shader_parameter("territory_borders_tex", _load_tex(str(assets.get("territory_borders", ""))))
 	_minimap_mat.set_shader_parameter("fog_mask_tex", territory_manager.fog_texture)
 	_minimap_mat.set_shader_parameter("use_fog", true)
@@ -396,6 +430,18 @@ func _setup_foreign_panel() -> void:
 		btn_open_dip.pressed.connect(func() -> void:
 			_open_modal("diplomacy")
 		)
+	if foreign_panel != null:
+		var fv: VBoxContainer = btn_open_dip.get_parent() as VBoxContainer if btn_open_dip != null else null
+		if fv != null:
+			_foreign_march_btn = Button.new()
+			_foreign_march_btn.text = "⚔ Марш выбранной армии сюда"
+			_foreign_march_btn.theme_type_variation = &"PrimaryButton"
+			_foreign_march_btn.visible = false
+			_foreign_march_btn.pressed.connect(func() -> void:
+				if not _selected_subprovince_id.is_empty():
+					_issue_army_march_to(_selected_subprovince_id)
+			)
+			fv.add_child(_foreign_march_btn)
 
 
 func _refresh_foreign_panel() -> void:
@@ -422,13 +468,24 @@ func _refresh_foreign_panel() -> void:
 
 	var status_str: String = "[color=#d96b64]⚔ Война[/color]" if at_war else ("[color=#5cba86]★ Союзник[/color]" if allied else "Нейтралитет")
 	var rel_col: String = "#5cba86" if rel >= 20 else ("#d96b64" if rel <= -20 else "#e8c97e")
+	var sub_txt: String = ""
+	if not _selected_subprovince_id.is_empty():
+		var sub_d: Dictionary = GameData.get_subprovince(_selected_subprovince_id)
+		var req_t: int = GameState.get_subprovince_capture_required(_selected_subprovince_id)
+		var cap_st: Dictionary = GameState.get_subprovince_capture_state(_selected_subprovince_id)
+		var siege_str: String = ""
+		if not cap_st.is_empty():
+			siege_str = " | [color=#facc15]Осада: %d/%d ход.[/color]" % [int(cap_st.get("turns", 0)), req_t]
+		sub_txt = "\nОбласть: [b]%s[/b] (захват: %d х.)%s" % [str(sub_d.get("name", _selected_subprovince_id)), req_t, siege_str]
 	if foreign_info_label != null:
 		foreign_info_label.text = (
-			"Статус: %s   |   Отношения: [color=%s]%+d[/color]\n" % [status_str, rel_col, rel]
+			"Статус: %s   |   Отношения: [color=%s]%+d[/color]%s\n" % [status_str, rel_col, rel, sub_txt]
 			+ "Провинций: %d  |  Городов: %d  |  Военная мощь: %.1f" % [
 				int(st.get("provinces", 1)), int(st.get("cities", 1)), float(st.get("military", 1.0))
 			]
 		)
+	if _foreign_march_btn != null:
+		_foreign_march_btn.visible = (army_manager != null and not army_manager.selected_army_id.is_empty() and not _selected_subprovince_id.is_empty())
 	if btn_alliance != null:
 		btn_alliance.text = "Разорвать союз" if allied else "Заключить союз (20 Вл.)"
 		btn_alliance.disabled = at_war
@@ -526,7 +583,8 @@ func _create_materials() -> void:
 	terrain_material.shader = load("res://shaders/terrain.gdshader")
 	terrain_material.set_shader_parameter("albedo_relief_tex", _load_tex(str(assets.get("albedo_relief", ""))))
 	terrain_material.set_shader_parameter("normal_map_tex", _load_tex(str(assets.get("normal_map", ""))))
-	terrain_material.set_shader_parameter("territory_borders_tex", _load_tex(str(assets.get("territory_borders", ""))))
+	var b_path: String = str(assets.get("subprovince_borders", assets.get("territory_borders", "")))
+	terrain_material.set_shader_parameter("subprovince_borders_tex", _load_tex(b_path))
 
 	ocean_material = ShaderMaterial.new()
 	ocean_material.shader = load("res://shaders/water.gdshader")
@@ -619,11 +677,53 @@ func _on_province_hovered(prov: Dictionary) -> void:
 		]
 
 
+func _on_subprovince_hovered(sub: Dictionary) -> void:
+	if hover_label == null or sub.is_empty():
+		return
+	var parent_pid: String = str(sub.get("parent_province_id", ""))
+	if not GameState.is_province_explored(GameState.player_country_id, parent_pid):
+		hover_label.text = "Неизведанные земли — отправьте войска для разведки"
+		return
+	var sid: String = str(sub.get("id", ""))
+	var owner_id: String = GameState.get_subprovince_owner(sid)
+	var owner_prov: Dictionary = GameData.get_province(owner_id)
+	var prov: Dictionary = GameData.get_province(parent_pid)
+	var bio_id: String = str(sub.get("dominant_biome", "mediterranean_hills"))
+	var bio: Dictionary = GameData.get_biome(bio_id)
+	var req_t: int = GameState.get_subprovince_capture_required(sid)
+	var cap_tag: String = "★ Столица (%d х.)" % req_t if bool(sub.get("is_capital", false)) else "Область (%d х.)" % req_t
+	hover_label.text = "%s — [%s] %s (%s) | Биом: %s" % [
+		str(prov.get("province_name", parent_pid)),
+		str(sub.get("name", sid)),
+		cap_tag,
+		str(owner_prov.get("country_name", owner_id)),
+		str(bio.get("name", bio_id))
+	]
+
+
+func _on_subprovince_selected(sub: Dictionary) -> void:
+	_selected_subprovince_id = str(sub.get("id", ""))
+	_refresh_army_hud()
+	if not _selected_province_id.is_empty():
+		var p: Dictionary = territory_manager.provinces_by_id.get(_selected_province_id, {})
+		if not p.is_empty():
+			_on_province_selected(p)
+
+
 func _on_uv_picked(uv: Vector2, _hit_world: Vector3) -> void:
+	if army_manager != null:
+		var picked_aid: String = army_manager.pick_army_near_uv(uv, 0.024)
+		if not picked_aid.is_empty():
+			var a: Dictionary = GameState.armies.get(picked_aid, {})
+			if str(a.get("country_id", "")) == GameState.player_country_id:
+				army_manager.set_selected_army(picked_aid)
+				_show_toast("Выбрана армия: %s (ПКМ по карте — марш по дороге)" % str(a.get("name", "")))
+				return
+
 	if _selected_province_id.is_empty():
 		return
-	var owner_id: String = str(GameState.province_owners.get(_selected_province_id, _selected_province_id))
-	if owner_id != GameState.player_country_id:
+	var active_owner: String = GameState.get_subprovince_owner(_selected_subprovince_id) if not _selected_subprovince_id.is_empty() else str(GameState.province_owners.get(_selected_province_id, _selected_province_id))
+	if active_owner != GameState.player_country_id:
 		return
 
 	# If click is close to a specific city inside the player's province, open City/Construction panel for it!
@@ -649,10 +749,43 @@ func _on_uv_picked(uv: Vector2, _hit_world: Vector3) -> void:
 				_set_side_panel_open(true)
 				break
 	else:
-		# Clicked on own country's territory (outside a city) -> open Country panel!
+		# Clicked on own country's territory (outside a city) -> open SidePanel if closed, or Country modal if already open!
 		if not (side_panel != null and side_panel.visible):
 			if modals_layer == null or modals_layer.get_current_modal_id() != "country":
 				_open_modal("country")
+
+
+func _on_move_order_requested(uv: Vector2, _hit_world: Vector3) -> void:
+	if army_manager == null or army_manager.selected_army_id.is_empty():
+		return
+	var dest_sub: Dictionary = territory_manager.get_subprovince_at_uv(uv)
+	if dest_sub.is_empty():
+		_show_toast("Укажите сушу или порт мини-провинции для марша", true)
+		return
+	_issue_army_march_to(str(dest_sub.get("id", "")))
+
+
+func _issue_army_march_to(target_sub_id: String) -> void:
+	if army_manager == null or army_manager.selected_army_id.is_empty() or target_sub_id.is_empty():
+		return
+	var aid: String = army_manager.selected_army_id
+	var res: Dictionary = GameState.order_army_move(aid, target_sub_id, road_network)
+	if not bool(res.get("ok", false)):
+		_show_toast(str(res.get("reason", "Нельзя переместить армию")), true)
+		return
+	var pts: Array = res.get("waypoints", [])
+	var pts_vec: Array[Vector2] = []
+	for p_var in pts:
+		pts_vec.append(p_var as Vector2)
+	if pts_vec.size() >= 2:
+		army_manager.animate_army_along_points(aid, pts_vec)
+	var dest_name: String = str(GameData.get_subprovince(target_sub_id).get("name", target_sub_id))
+	var rem: int = int(res.get("remaining", 0))
+	if rem > 0:
+		_show_toast("Армия выступила к «%s» (осталось этапов пути: %d)" % [dest_name, rem])
+	else:
+		_show_toast("Армия прибыла в «%s»" % dest_name)
+	_refresh_army_hud()
 
 
 func _on_province_selected(prov: Dictionary) -> void:
@@ -678,7 +811,9 @@ func _on_province_selected(prov: Dictionary) -> void:
 		_show_toast("Неизведанные земли — отправьте войска для разведки", true)
 		return
 	var gp: Dictionary = GameData.get_province(pid)
-	var owner_id: String = str(GameState.province_owners.get(pid, pid))
+	var owner_id: String = GameState.get_subprovince_owner(_selected_subprovince_id) if not _selected_subprovince_id.is_empty() else str(GameState.province_owners.get(pid, pid))
+	if owner_id.is_empty():
+		owner_id = str(GameState.province_owners.get(pid, pid))
 	if owner_id != GameState.player_country_id:
 		_set_side_panel_open(false)
 		if modals_layer != null and modals_layer.visible:
@@ -763,7 +898,17 @@ func _on_province_selected(prov: Dictionary) -> void:
 			", ".join(mod_parts) if not mod_parts.is_empty() else "без штрафов"
 		]
 	)
+	if not _selected_subprovince_id.is_empty():
+		var sub_d: Dictionary = GameData.get_subprovince(_selected_subprovince_id)
+		var req_t: int = GameState.get_subprovince_capture_required(_selected_subprovince_id)
+		var cap_st: Dictionary = GameState.get_subprovince_capture_state(_selected_subprovince_id)
+		var cap_tag: String = "★ Столица (%d х.)" % req_t if bool(sub_d.get("is_capital", false)) else "Область (%d х.)" % req_t
+		var siege_line: String = ""
+		if not cap_st.is_empty():
+			siege_line = " • [color=#facc15]Осада %d/%d[/color]" % [int(cap_st.get("turns", 0)), req_t]
+		province_info_label.text += "\nМини-провинция: [b]%s[/b] [%s]%s" % [str(sub_d.get("name", _selected_subprovince_id)), cap_tag, siege_line]
 
+	_refresh_side_army_box()
 	_populate_city_dropdown(pid)
 
 
@@ -969,3 +1114,189 @@ func _on_apply_owner_pressed() -> void:
 	var prov: Dictionary = territory_manager.provinces_by_id.get(_selected_province_id, {})
 	if not prov.is_empty():
 		_on_province_selected(prov)
+
+
+func _setup_army_hud() -> void:
+	var ui_layer: CanvasLayer = $UI
+	if ui_layer == null:
+		return
+	_army_hud_panel = PanelContainer.new()
+	_army_hud_panel.name = "SelectedArmyHUD"
+	_army_hud_panel.visible = false
+	_army_hud_panel.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+	_army_hud_panel.offset_left = -260
+	_army_hud_panel.offset_right = 260
+	_army_hud_panel.offset_top = -104
+	_army_hud_panel.offset_bottom = -42
+	ui_layer.add_child(_army_hud_panel)
+
+	var mg := MarginContainer.new()
+	mg.add_theme_constant_override("margin_left", 12)
+	mg.add_theme_constant_override("margin_right", 12)
+	mg.add_theme_constant_override("margin_top", 8)
+	mg.add_theme_constant_override("margin_bottom", 8)
+	_army_hud_panel.add_child(mg)
+
+	var hb := HBoxContainer.new()
+	hb.add_theme_constant_override("separation", 10)
+	mg.add_child(hb)
+
+	_army_hud_label = RichTextLabel.new()
+	_army_hud_label.bbcode_enabled = true
+	_army_hud_label.fit_content = true
+	_army_hud_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_army_hud_label.scroll_active = false
+	hb.add_child(_army_hud_label)
+
+	_army_split_btn = Button.new()
+	_army_split_btn.text = "Разделить"
+	_army_split_btn.tooltip_text = "Разделить войско пополам (две модели как в Total War)"
+	_army_split_btn.pressed.connect(func() -> void:
+		if army_manager == null or army_manager.selected_army_id.is_empty():
+			return
+		var res: Dictionary = GameState.split_army(army_manager.selected_army_id, 0.5)
+		if bool(res.get("ok", false)):
+			_show_toast("Войско разделено на два отряда")
+			_refresh_army_hud()
+			_refresh_side_army_box()
+		else:
+			_show_toast(str(res.get("reason", "Нельзя разделить")), true)
+	)
+	hb.add_child(_army_split_btn)
+
+	_army_merge_btn = Button.new()
+	_army_merge_btn.text = "Объединить"
+	_army_merge_btn.tooltip_text = "Объединить все дружественные отряды в этой мини-провинции"
+	_army_merge_btn.pressed.connect(func() -> void:
+		if army_manager == null or army_manager.selected_army_id.is_empty():
+			return
+		var sel_id: String = army_manager.selected_army_id
+		var a: Dictionary = GameState.armies.get(sel_id, {})
+		var sid: String = str(a.get("subprovince_id", ""))
+		var local: Array[Dictionary] = GameState.get_armies_in_subprovince(sid)
+		var merged_any: bool = false
+		for other in local:
+			var oid: String = str(other["id"])
+			if oid != sel_id and str(other.get("country_id", "")) == GameState.player_country_id:
+				var mres: Dictionary = GameState.merge_armies(sel_id, oid)
+				if bool(mres.get("ok", false)):
+					merged_any = true
+		if merged_any:
+			_show_toast("Войска объединены")
+			_refresh_army_hud()
+			_refresh_side_army_box()
+		else:
+			_show_toast("Нет других ваших отрядов в этой области", true)
+	)
+	hb.add_child(_army_merge_btn)
+
+	_army_cancel_btn = Button.new()
+	_army_cancel_btn.text = "✕"
+	_army_cancel_btn.pressed.connect(func() -> void:
+		if army_manager != null:
+			army_manager.set_selected_army("")
+	)
+	hb.add_child(_army_cancel_btn)
+
+
+func _setup_side_army_controls() -> void:
+	if side_panel == null or province_info_label == null:
+		return
+	var parent_v: Control = province_info_label.get_parent() as Control
+	if parent_v == null:
+		return
+	_side_army_box = VBoxContainer.new()
+	_side_army_box.name = "SideArmyBox"
+	_side_army_box.add_theme_constant_override("separation", 4)
+	parent_v.add_child(_side_army_box)
+	var idx: int = province_info_label.get_index()
+	parent_v.move_child(_side_army_box, idx + 1)
+
+
+func _refresh_side_army_box() -> void:
+	if _side_army_box == null:
+		return
+	for ch in _side_army_box.get_children():
+		ch.queue_free()
+
+	var target_sub_id: String = _selected_subprovince_id
+	if target_sub_id.is_empty() and not _selected_province_id.is_empty():
+		var subs: Array = GameData.get_province_subprovinces(_selected_province_id)
+		if not subs.is_empty():
+			target_sub_id = str((subs[0] as Dictionary).get("id", ""))
+	if target_sub_id.is_empty():
+		return
+
+	var sub_owner: String = GameState.get_subprovince_owner(target_sub_id)
+	var hb := HBoxContainer.new()
+	hb.add_theme_constant_override("separation", 6)
+	_side_army_box.add_child(hb)
+
+	var local_armies: Array[Dictionary] = GameState.get_armies_in_subprovince(target_sub_id)
+	var player_local: Array[Dictionary] = []
+	for a in local_armies:
+		if str(a.get("country_id", "")) == GameState.player_country_id:
+			player_local.append(a)
+
+	for a in player_local:
+		var aid: String = str(a["id"])
+		var btn := Button.new()
+		btn.text = "⚔ %d" % int(a.get("strength", 0))
+		btn.tooltip_text = "%s (нажмите, затем ПКМ по цели марша)" % str(a.get("name", ""))
+		btn.pressed.connect(func() -> void:
+			if army_manager != null:
+				army_manager.set_selected_army(aid)
+		)
+		hb.add_child(btn)
+
+	if sub_owner == GameState.player_country_id:
+		var rec_btn := Button.new()
+		rec_btn.text = "+ Нанять (500 | 120🪙 40🌾)"
+		rec_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		rec_btn.pressed.connect(func() -> void:
+			var res: Dictionary = GameState.recruit_army(GameState.player_country_id, target_sub_id)
+			if bool(res.get("ok", false)):
+				_show_toast("Набран отряд (+500 воинов)")
+				_refresh_side_army_box()
+				_refresh_army_hud()
+			else:
+				_show_toast(str(res.get("reason", "Нельзя нанять")), true)
+		)
+		hb.add_child(rec_btn)
+
+
+func _on_army_selected(_army_id: String) -> void:
+	_refresh_army_hud()
+	_refresh_foreign_panel()
+
+
+func _refresh_army_hud() -> void:
+	if _army_hud_panel == null or army_manager == null:
+		return
+	var aid: String = army_manager.selected_army_id
+	if aid.is_empty() or not GameState.armies.has(aid):
+		_army_hud_panel.visible = false
+		if _foreign_march_btn != null:
+			_foreign_march_btn.visible = false
+		return
+
+	var a: Dictionary = GameState.armies[aid]
+	var sid: String = str(a.get("subprovince_id", ""))
+	var sub_name: String = str(GameData.get_subprovince(sid).get("name", sid))
+	var moves_l: int = int(a.get("moves_left", 0))
+	var max_m: int = int(a.get("max_moves", 2))
+	var strength: int = int(a.get("strength", 0))
+
+	_army_hud_panel.visible = true
+	if _army_hud_label != null:
+		_army_hud_label.text = "[b]%s[/b] — %d воинов\nСтоит: %s | Ходы: %d/%d | [color=#e8c97e]ПКМ по карте — марш[/color]" % [
+			str(a.get("name", "Армия")), strength, sub_name, moves_l, max_m
+		]
+	if _army_split_btn != null:
+		_army_split_btn.disabled = strength < 200
+	if _army_merge_btn != null:
+		var local_cnt: int = 0
+		for other in GameState.get_armies_in_subprovince(sid):
+			if str(other.get("country_id", "")) == GameState.player_country_id:
+				local_cnt += 1
+		_army_merge_btn.disabled = local_cnt < 2

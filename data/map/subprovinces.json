@@ -1,0 +1,1463 @@
+{
+  "total_subprovinces": 60,
+  "subprovinces": [
+    {
+      "id": "attica_1",
+      "numeric_id": 1,
+      "parent_province_id": "attica",
+      "name": "Афины",
+      "is_capital": true,
+      "capture_turns_required": 3,
+      "city_id": "athens",
+      "center_uv": [
+        0.47556,
+        0.53772
+      ],
+      "label_uv": [
+        0.48389,
+        0.53857
+      ],
+      "area_km2": 1464.51,
+      "neighbors": [
+        "attica_2",
+        "attica_3",
+        "boeotia_1",
+        "boeotia_3"
+      ],
+      "dominant_biome": "coastal_plain"
+    },
+    {
+      "id": "attica_2",
+      "numeric_id": 2,
+      "parent_province_id": "attica",
+      "name": "Пирей",
+      "is_capital": false,
+      "capture_turns_required": 1,
+      "city_id": "piraeus",
+      "center_uv": [
+        0.46846,
+        0.54091
+      ],
+      "label_uv": [
+        0.45752,
+        0.52393
+      ],
+      "area_km2": 566.01,
+      "neighbors": [
+        "attica_1",
+        "attica_3",
+        "boeotia_1",
+        "boeotia_2",
+        "corinthia_1"
+      ],
+      "dominant_biome": "coastal_plain"
+    },
+    {
+      "id": "attica_3",
+      "numeric_id": 3,
+      "parent_province_id": "attica",
+      "name": "Марафон",
+      "is_capital": false,
+      "capture_turns_required": 1,
+      "city_id": "marathon",
+      "center_uv": [
+        0.49672,
+        0.51725
+      ],
+      "label_uv": [
+        0.48389,
+        0.47314
+      ],
+      "area_km2": 5209.31,
+      "neighbors": [
+        "attica_1",
+        "attica_2",
+        "boeotia_1",
+        "boeotia_2",
+        "boeotia_3"
+      ],
+      "dominant_biome": "island_archipelago"
+    },
+    {
+      "id": "attica_4",
+      "numeric_id": 4,
+      "parent_province_id": "attica",
+      "name": "Аттика (4)",
+      "is_capital": false,
+      "capture_turns_required": 1,
+      "city_id": null,
+      "center_uv": [
+        0.6333,
+        0.63916
+      ],
+      "label_uv": [
+        0.6333,
+        0.63916
+      ],
+      "area_km2": 1492.33,
+      "neighbors": [],
+      "dominant_biome": "island_archipelago"
+    },
+    {
+      "id": "sparta_1",
+      "numeric_id": 5,
+      "parent_province_id": "sparta",
+      "name": "Спарта",
+      "is_capital": true,
+      "capture_turns_required": 3,
+      "city_id": "sparta",
+      "center_uv": [
+        0.35846,
+        0.6374
+      ],
+      "label_uv": [
+        0.36377,
+        0.64014
+      ],
+      "area_km2": 2510.52,
+      "neighbors": [
+        "argolis_2",
+        "laconia_1",
+        "messenia_1",
+        "messenia_3",
+        "sparta_3"
+      ],
+      "dominant_biome": "forested_highlands"
+    },
+    {
+      "id": "sparta_2",
+      "numeric_id": 6,
+      "parent_province_id": "sparta",
+      "name": "Спарта (2)",
+      "is_capital": false,
+      "capture_turns_required": 1,
+      "city_id": null,
+      "center_uv": [
+        0.35303,
+        0.56982
+      ],
+      "label_uv": [
+        0.35303,
+        0.56982
+      ],
+      "area_km2": 554.6,
+      "neighbors": [
+        "argolis_1",
+        "argolis_2",
+        "corinthia_2",
+        "corinthia_4",
+        "sparta_3"
+      ],
+      "dominant_biome": "mountain_ridge"
+    },
+    {
+      "id": "sparta_3",
+      "numeric_id": 7,
+      "parent_province_id": "sparta",
+      "name": "Спарта (3)",
+      "is_capital": false,
+      "capture_turns_required": 1,
+      "city_id": null,
+      "center_uv": [
+        0.3374,
+        0.59326
+      ],
+      "label_uv": [
+        0.3374,
+        0.59326
+      ],
+      "area_km2": 1309.92,
+      "neighbors": [
+        "argolis_2",
+        "corinthia_4",
+        "messenia_1",
+        "sparta_1",
+        "sparta_2"
+      ],
+      "dominant_biome": "forested_highlands"
+    },
+    {
+      "id": "laconia_1",
+      "numeric_id": 8,
+      "parent_province_id": "laconia",
+      "name": "Гитий",
+      "is_capital": true,
+      "capture_turns_required": 3,
+      "city_id": "gytheion",
+      "center_uv": [
+        0.37001,
+        0.67297
+      ],
+      "label_uv": [
+        0.36084,
+        0.67139
+      ],
+      "area_km2": 1178.05,
+      "neighbors": [
+        "argolis_2",
+        "laconia_2",
+        "messenia_3",
+        "sparta_1"
+      ],
+      "dominant_biome": "forested_highlands"
+    },
+    {
+      "id": "laconia_2",
+      "numeric_id": 9,
+      "parent_province_id": "laconia",
+      "name": "Эпидавр Лимера",
+      "is_capital": false,
+      "capture_turns_required": 1,
+      "city_id": "epidaurus_limera",
+      "center_uv": [
+        0.41164,
+        0.68061
+      ],
+      "label_uv": [
+        0.40479,
+        0.66846
+      ],
+      "area_km2": 1237.87,
+      "neighbors": [
+        "laconia_1"
+      ],
+      "dominant_biome": "forested_highlands"
+    },
+    {
+      "id": "laconia_3",
+      "numeric_id": 10,
+      "parent_province_id": "laconia",
+      "name": "Лакония (3)",
+      "is_capital": false,
+      "capture_turns_required": 1,
+      "city_id": null,
+      "center_uv": [
+        0.43604,
+        0.77393
+      ],
+      "label_uv": [
+        0.43604,
+        0.77393
+      ],
+      "area_km2": 16.11,
+      "neighbors": [],
+      "dominant_biome": "island_archipelago"
+    },
+    {
+      "id": "epirus_1",
+      "numeric_id": 11,
+      "parent_province_id": "epirus",
+      "name": "Додона",
+      "is_capital": true,
+      "capture_turns_required": 3,
+      "city_id": "dodona",
+      "center_uv": [
+        0.22007,
+        0.35557
+      ],
+      "label_uv": [
+        0.20264,
+        0.31885
+      ],
+      "area_km2": 9429.46,
+      "neighbors": [
+        "epirus_2",
+        "epirus_4",
+        "macedonia_1",
+        "thessaly_3"
+      ],
+      "dominant_biome": "mountain_ridge"
+    },
+    {
+      "id": "epirus_2",
+      "numeric_id": 12,
+      "parent_province_id": "epirus",
+      "name": "Амбракия",
+      "is_capital": false,
+      "capture_turns_required": 1,
+      "city_id": "ambracia",
+      "center_uv": [
+        0.23606,
+        0.39987
+      ],
+      "label_uv": [
+        0.25244,
+        0.39014
+      ],
+      "area_km2": 4701.78,
+      "neighbors": [
+        "epirus_1",
+        "phocis_3",
+        "phocis_4",
+        "thessaly_3"
+      ],
+      "dominant_biome": "forested_highlands"
+    },
+    {
+      "id": "epirus_3",
+      "numeric_id": 13,
+      "parent_province_id": "epirus",
+      "name": "Эпир (3)",
+      "is_capital": false,
+      "capture_turns_required": 1,
+      "city_id": null,
+      "center_uv": [
+        0.11572,
+        0.03564
+      ],
+      "label_uv": [
+        0.11572,
+        0.03564
+      ],
+      "area_km2": 6985.43,
+      "neighbors": [
+        "epirus_4",
+        "epirus_5",
+        "macedonia_4",
+        "macedonia_5"
+      ],
+      "dominant_biome": "mountain_ridge"
+    },
+    {
+      "id": "epirus_4",
+      "numeric_id": 14,
+      "parent_province_id": "epirus",
+      "name": "Эпир (4)",
+      "is_capital": false,
+      "capture_turns_required": 1,
+      "city_id": null,
+      "center_uv": [
+        0.14502,
+        0.24658
+      ],
+      "label_uv": [
+        0.14502,
+        0.24658
+      ],
+      "area_km2": 11166.28,
+      "neighbors": [
+        "epirus_1",
+        "epirus_3",
+        "macedonia_1",
+        "macedonia_5"
+      ],
+      "dominant_biome": "fertile_valley"
+    },
+    {
+      "id": "epirus_5",
+      "numeric_id": 15,
+      "parent_province_id": "epirus",
+      "name": "Эпир (5)",
+      "is_capital": false,
+      "capture_turns_required": 1,
+      "city_id": null,
+      "center_uv": [
+        0.15479,
+        0.00049
+      ],
+      "label_uv": [
+        0.15479,
+        0.00049
+      ],
+      "area_km2": 24.98,
+      "neighbors": [
+        "epirus_3",
+        "macedonia_4"
+      ],
+      "dominant_biome": "mountain_ridge"
+    },
+    {
+      "id": "macedonia_1",
+      "numeric_id": 16,
+      "parent_province_id": "macedonia",
+      "name": "Пелла",
+      "is_capital": true,
+      "capture_turns_required": 3,
+      "city_id": "pella",
+      "center_uv": [
+        0.37373,
+        0.22282
+      ],
+      "label_uv": [
+        0.25146,
+        0.18213
+      ],
+      "area_km2": 41134.63,
+      "neighbors": [
+        "chalcidice_thrace_1",
+        "chalcidice_thrace_2",
+        "epirus_1",
+        "epirus_4",
+        "macedonia_2",
+        "macedonia_5",
+        "thessaly_3"
+      ],
+      "dominant_biome": "forested_highlands"
+    },
+    {
+      "id": "macedonia_2",
+      "numeric_id": 17,
+      "parent_province_id": "macedonia",
+      "name": "Эги",
+      "is_capital": false,
+      "capture_turns_required": 1,
+      "city_id": "aegae",
+      "center_uv": [
+        0.3558,
+        0.25325
+      ],
+      "label_uv": [
+        0.34033,
+        0.24854
+      ],
+      "area_km2": 3258.95,
+      "neighbors": [
+        "macedonia_1",
+        "macedonia_3",
+        "thessaly_1",
+        "thessaly_3"
+      ],
+      "dominant_biome": "forested_highlands"
+    },
+    {
+      "id": "macedonia_3",
+      "numeric_id": 18,
+      "parent_province_id": "macedonia",
+      "name": "Дион",
+      "is_capital": false,
+      "capture_turns_required": 1,
+      "city_id": "dion",
+      "center_uv": [
+        0.36974,
+        0.2884
+      ],
+      "label_uv": [
+        0.35986,
+        0.28369
+      ],
+      "area_km2": 1648.54,
+      "neighbors": [
+        "macedonia_2",
+        "thessaly_1"
+      ],
+      "dominant_biome": "mountain_ridge"
+    },
+    {
+      "id": "macedonia_4",
+      "numeric_id": 19,
+      "parent_province_id": "macedonia",
+      "name": "Македония (4)",
+      "is_capital": false,
+      "capture_turns_required": 1,
+      "city_id": null,
+      "center_uv": [
+        0.1792,
+        0.02881
+      ],
+      "label_uv": [
+        0.1792,
+        0.02881
+      ],
+      "area_km2": 2417.43,
+      "neighbors": [
+        "epirus_3",
+        "epirus_5",
+        "macedonia_5"
+      ],
+      "dominant_biome": "mountain_ridge"
+    },
+    {
+      "id": "macedonia_5",
+      "numeric_id": 20,
+      "parent_province_id": "macedonia",
+      "name": "Македония (5)",
+      "is_capital": false,
+      "capture_turns_required": 1,
+      "city_id": null,
+      "center_uv": [
+        0.25439,
+        0.04834
+      ],
+      "label_uv": [
+        0.25439,
+        0.04834
+      ],
+      "area_km2": 17545.35,
+      "neighbors": [
+        "chalcidice_thrace_2",
+        "chalcidice_thrace_5",
+        "epirus_3",
+        "epirus_4",
+        "macedonia_1",
+        "macedonia_4"
+      ],
+      "dominant_biome": "forested_highlands"
+    },
+    {
+      "id": "crete_1",
+      "numeric_id": 21,
+      "parent_province_id": "crete",
+      "name": "Кносс",
+      "is_capital": true,
+      "capture_turns_required": 3,
+      "city_id": "knossos",
+      "center_uv": [
+        0.60731,
+        0.83789
+      ],
+      "label_uv": [
+        0.62158,
+        0.84717
+      ],
+      "area_km2": 3422.46,
+      "neighbors": [
+        "crete_3"
+      ],
+      "dominant_biome": "island_archipelago"
+    },
+    {
+      "id": "crete_2",
+      "numeric_id": 22,
+      "parent_province_id": "crete",
+      "name": "Кидония",
+      "is_capital": false,
+      "capture_turns_required": 1,
+      "city_id": "kydonia",
+      "center_uv": [
+        0.50175,
+        0.81405
+      ],
+      "label_uv": [
+        0.49268,
+        0.82959
+      ],
+      "area_km2": 2680.87,
+      "neighbors": [
+        "crete_3"
+      ],
+      "dominant_biome": "island_archipelago"
+    },
+    {
+      "id": "crete_3",
+      "numeric_id": 23,
+      "parent_province_id": "crete",
+      "name": "Фест",
+      "is_capital": false,
+      "capture_turns_required": 1,
+      "city_id": "phaistos",
+      "center_uv": [
+        0.57524,
+        0.86602
+      ],
+      "label_uv": [
+        0.58447,
+        0.86377
+      ],
+      "area_km2": 2239.89,
+      "neighbors": [
+        "crete_1",
+        "crete_2"
+      ],
+      "dominant_biome": "island_archipelago"
+    },
+    {
+      "id": "thessaly_1",
+      "numeric_id": 24,
+      "parent_province_id": "thessaly",
+      "name": "Лариса",
+      "is_capital": true,
+      "capture_turns_required": 3,
+      "city_id": "larissa",
+      "center_uv": [
+        0.36238,
+        0.34886
+      ],
+      "label_uv": [
+        0.36377,
+        0.34229
+      ],
+      "area_km2": 4537.22,
+      "neighbors": [
+        "macedonia_2",
+        "macedonia_3",
+        "thessaly_2",
+        "thessaly_3"
+      ],
+      "dominant_biome": "fertile_valley"
+    },
+    {
+      "id": "thessaly_2",
+      "numeric_id": 25,
+      "parent_province_id": "thessaly",
+      "name": "Феры",
+      "is_capital": false,
+      "capture_turns_required": 1,
+      "city_id": "pherae",
+      "center_uv": [
+        0.3907,
+        0.37812
+      ],
+      "label_uv": [
+        0.38037,
+        0.396
+      ],
+      "area_km2": 3067.14,
+      "neighbors": [
+        "phocis_1",
+        "thessaly_1",
+        "thessaly_3"
+      ],
+      "dominant_biome": "forested_highlands"
+    },
+    {
+      "id": "thessaly_3",
+      "numeric_id": 26,
+      "parent_province_id": "thessaly",
+      "name": "Трикка",
+      "is_capital": false,
+      "capture_turns_required": 1,
+      "city_id": "trikka",
+      "center_uv": [
+        0.30549,
+        0.35714
+      ],
+      "label_uv": [
+        0.3042,
+        0.36084
+      ],
+      "area_km2": 9919.72,
+      "neighbors": [
+        "epirus_1",
+        "epirus_2",
+        "macedonia_1",
+        "macedonia_2",
+        "phocis_1",
+        "phocis_3",
+        "thessaly_1",
+        "thessaly_2"
+      ],
+      "dominant_biome": "forested_highlands"
+    },
+    {
+      "id": "thessaly_4",
+      "numeric_id": 27,
+      "parent_province_id": "thessaly",
+      "name": "Фессалия (4)",
+      "is_capital": false,
+      "capture_turns_required": 1,
+      "city_id": null,
+      "center_uv": [
+        0.47412,
+        0.40869
+      ],
+      "label_uv": [
+        0.47412,
+        0.40869
+      ],
+      "area_km2": 239.1,
+      "neighbors": [],
+      "dominant_biome": "island_archipelago"
+    },
+    {
+      "id": "argolis_1",
+      "numeric_id": 28,
+      "parent_province_id": "argolis",
+      "name": "Микены",
+      "is_capital": true,
+      "capture_turns_required": 3,
+      "city_id": "mycenae",
+      "center_uv": [
+        0.38884,
+        0.5641
+      ],
+      "label_uv": [
+        0.38428,
+        0.55811
+      ],
+      "area_km2": 363.32,
+      "neighbors": [
+        "argolis_2",
+        "corinthia_1",
+        "corinthia_2",
+        "sparta_2"
+      ],
+      "dominant_biome": "forested_highlands"
+    },
+    {
+      "id": "argolis_2",
+      "numeric_id": 29,
+      "parent_province_id": "argolis",
+      "name": "Аргос",
+      "is_capital": false,
+      "capture_turns_required": 1,
+      "city_id": "argos",
+      "center_uv": [
+        0.3862,
+        0.57504
+      ],
+      "label_uv": [
+        0.37842,
+        0.57568
+      ],
+      "area_km2": 1812.58,
+      "neighbors": [
+        "argolis_1",
+        "argolis_3",
+        "corinthia_1",
+        "laconia_1",
+        "sparta_1",
+        "sparta_2",
+        "sparta_3"
+      ],
+      "dominant_biome": "forested_highlands"
+    },
+    {
+      "id": "argolis_3",
+      "numeric_id": 30,
+      "parent_province_id": "argolis",
+      "name": "Эпидавр",
+      "is_capital": false,
+      "capture_turns_required": 1,
+      "city_id": "epidaurus",
+      "center_uv": [
+        0.41752,
+        0.57961
+      ],
+      "label_uv": [
+        0.41553,
+        0.58057
+      ],
+      "area_km2": 1415.65,
+      "neighbors": [
+        "argolis_2",
+        "corinthia_1"
+      ],
+      "dominant_biome": "forested_highlands"
+    },
+    {
+      "id": "corinthia_1",
+      "numeric_id": 31,
+      "parent_province_id": "corinthia",
+      "name": "Коринф",
+      "is_capital": true,
+      "capture_turns_required": 3,
+      "city_id": "corinth",
+      "center_uv": [
+        0.40002,
+        0.54451
+      ],
+      "label_uv": [
+        0.40088,
+        0.55029
+      ],
+      "area_km2": 873.05,
+      "neighbors": [
+        "argolis_1",
+        "argolis_2",
+        "argolis_3",
+        "attica_2",
+        "boeotia_1",
+        "corinthia_2"
+      ],
+      "dominant_biome": "forested_highlands"
+    },
+    {
+      "id": "corinthia_2",
+      "numeric_id": 32,
+      "parent_province_id": "corinthia",
+      "name": "Сикион",
+      "is_capital": false,
+      "capture_turns_required": 1,
+      "city_id": "sikyon",
+      "center_uv": [
+        0.38517,
+        0.53566
+      ],
+      "label_uv": [
+        0.35889,
+        0.53467
+      ],
+      "area_km2": 1778.21,
+      "neighbors": [
+        "argolis_1",
+        "corinthia_1",
+        "corinthia_3",
+        "corinthia_4",
+        "sparta_2"
+      ],
+      "dominant_biome": "mountain_ridge"
+    },
+    {
+      "id": "corinthia_3",
+      "numeric_id": 33,
+      "parent_province_id": "corinthia",
+      "name": "Патры",
+      "is_capital": false,
+      "capture_turns_required": 1,
+      "city_id": "patrai",
+      "center_uv": [
+        0.29893,
+        0.50433
+      ],
+      "label_uv": [
+        0.31592,
+        0.521
+      ],
+      "area_km2": 3481.82,
+      "neighbors": [
+        "corinthia_2",
+        "corinthia_4",
+        "phocis_1",
+        "phocis_4"
+      ],
+      "dominant_biome": "mountain_ridge"
+    },
+    {
+      "id": "corinthia_4",
+      "numeric_id": 34,
+      "parent_province_id": "corinthia",
+      "name": "Коринфия (4)",
+      "is_capital": false,
+      "capture_turns_required": 1,
+      "city_id": null,
+      "center_uv": [
+        0.30908,
+        0.56787
+      ],
+      "label_uv": [
+        0.30908,
+        0.56787
+      ],
+      "area_km2": 3062.74,
+      "neighbors": [
+        "corinthia_2",
+        "corinthia_3",
+        "messenia_1",
+        "sparta_2",
+        "sparta_3"
+      ],
+      "dominant_biome": "forested_highlands"
+    },
+    {
+      "id": "boeotia_1",
+      "numeric_id": 35,
+      "parent_province_id": "boeotia",
+      "name": "Фивы",
+      "is_capital": true,
+      "capture_turns_required": 3,
+      "city_id": "thebes",
+      "center_uv": [
+        0.4396,
+        0.49824
+      ],
+      "label_uv": [
+        0.44482,
+        0.50244
+      ],
+      "area_km2": 1919.7,
+      "neighbors": [
+        "attica_1",
+        "attica_2",
+        "attica_3",
+        "boeotia_2",
+        "boeotia_3",
+        "corinthia_1",
+        "phocis_1"
+      ],
+      "dominant_biome": "forested_highlands"
+    },
+    {
+      "id": "boeotia_2",
+      "numeric_id": 36,
+      "parent_province_id": "boeotia",
+      "name": "Орхомен",
+      "is_capital": false,
+      "capture_turns_required": 1,
+      "city_id": "orchomenos",
+      "center_uv": [
+        0.40941,
+        0.47855
+      ],
+      "label_uv": [
+        0.40381,
+        0.47803
+      ],
+      "area_km2": 2530.98,
+      "neighbors": [
+        "attica_2",
+        "attica_3",
+        "boeotia_1",
+        "phocis_1"
+      ],
+      "dominant_biome": "fertile_valley"
+    },
+    {
+      "id": "boeotia_3",
+      "numeric_id": 37,
+      "parent_province_id": "boeotia",
+      "name": "Беотия (3)",
+      "is_capital": false,
+      "capture_turns_required": 1,
+      "city_id": null,
+      "center_uv": [
+        0.47412,
+        0.50439
+      ],
+      "label_uv": [
+        0.47412,
+        0.50439
+      ],
+      "area_km2": 327.78,
+      "neighbors": [
+        "attica_1",
+        "attica_3",
+        "boeotia_1"
+      ],
+      "dominant_biome": "coastal_plain"
+    },
+    {
+      "id": "messenia_1",
+      "numeric_id": 38,
+      "parent_province_id": "messenia",
+      "name": "Мессена",
+      "is_capital": true,
+      "capture_turns_required": 3,
+      "city_id": "messene",
+      "center_uv": [
+        0.31273,
+        0.62527
+      ],
+      "label_uv": [
+        0.31201,
+        0.61865
+      ],
+      "area_km2": 1845.74,
+      "neighbors": [
+        "corinthia_4",
+        "messenia_2",
+        "messenia_3",
+        "sparta_1",
+        "sparta_3"
+      ],
+      "dominant_biome": "forested_highlands"
+    },
+    {
+      "id": "messenia_2",
+      "numeric_id": 39,
+      "parent_province_id": "messenia",
+      "name": "Пилос",
+      "is_capital": false,
+      "capture_turns_required": 1,
+      "city_id": "pylos",
+      "center_uv": [
+        0.2929,
+        0.65433
+      ],
+      "label_uv": [
+        0.30225,
+        0.65576
+      ],
+      "area_km2": 936.46,
+      "neighbors": [
+        "messenia_1"
+      ],
+      "dominant_biome": "coastal_plain"
+    },
+    {
+      "id": "messenia_3",
+      "numeric_id": 40,
+      "parent_province_id": "messenia",
+      "name": "Мессения (3)",
+      "is_capital": false,
+      "capture_turns_required": 1,
+      "city_id": null,
+      "center_uv": [
+        0.33936,
+        0.65088
+      ],
+      "label_uv": [
+        0.33936,
+        0.65088
+      ],
+      "area_km2": 187.51,
+      "neighbors": [
+        "laconia_1",
+        "messenia_1",
+        "sparta_1"
+      ],
+      "dominant_biome": "mountain_ridge"
+    },
+    {
+      "id": "ionia_1",
+      "numeric_id": 41,
+      "parent_province_id": "ionia",
+      "name": "Милет",
+      "is_capital": true,
+      "capture_turns_required": 3,
+      "city_id": "miletus",
+      "center_uv": [
+        0.79376,
+        0.58223
+      ],
+      "label_uv": [
+        0.90479,
+        0.5708
+      ],
+      "area_km2": 16247.2,
+      "neighbors": [
+        "ionia_2",
+        "ionia_3",
+        "ionia_4",
+        "ionia_6",
+        "rhodes_1"
+      ],
+      "dominant_biome": "forested_highlands"
+    },
+    {
+      "id": "ionia_2",
+      "numeric_id": 42,
+      "parent_province_id": "ionia",
+      "name": "Эфес",
+      "is_capital": false,
+      "capture_turns_required": 1,
+      "city_id": "ephesus",
+      "center_uv": [
+        0.7978,
+        0.5358
+      ],
+      "label_uv": [
+        0.81299,
+        0.51318
+      ],
+      "area_km2": 4971.13,
+      "neighbors": [
+        "ionia_1",
+        "ionia_3"
+      ],
+      "dominant_biome": "fertile_valley"
+    },
+    {
+      "id": "ionia_3",
+      "numeric_id": 43,
+      "parent_province_id": "ionia",
+      "name": "Смирна",
+      "is_capital": false,
+      "capture_turns_required": 1,
+      "city_id": "smyrna",
+      "center_uv": [
+        0.77811,
+        0.47826
+      ],
+      "label_uv": [
+        0.81885,
+        0.38232
+      ],
+      "area_km2": 34607.75,
+      "neighbors": [
+        "chalcidice_thrace_4",
+        "ionia_1",
+        "ionia_2",
+        "ionia_6"
+      ],
+      "dominant_biome": "forested_highlands"
+    },
+    {
+      "id": "ionia_4",
+      "numeric_id": 44,
+      "parent_province_id": "ionia",
+      "name": "Галикарнас",
+      "is_capital": false,
+      "capture_turns_required": 1,
+      "city_id": "halicarnassus",
+      "center_uv": [
+        0.80883,
+        0.63715
+      ],
+      "label_uv": [
+        0.85205,
+        0.62451
+      ],
+      "area_km2": 2064.72,
+      "neighbors": [
+        "ionia_1",
+        "rhodes_1",
+        "rhodes_3"
+      ],
+      "dominant_biome": "forested_highlands"
+    },
+    {
+      "id": "ionia_5",
+      "numeric_id": 45,
+      "parent_province_id": "ionia",
+      "name": "Иония (5)",
+      "is_capital": false,
+      "capture_turns_required": 1,
+      "city_id": null,
+      "center_uv": [
+        0.99951,
+        0.2124
+      ],
+      "label_uv": [
+        0.99951,
+        0.2124
+      ],
+      "area_km2": 24.17,
+      "neighbors": [
+        "chalcidice_thrace_4"
+      ],
+      "dominant_biome": "forested_highlands"
+    },
+    {
+      "id": "ionia_6",
+      "numeric_id": 46,
+      "parent_province_id": "ionia",
+      "name": "Иония (6)",
+      "is_capital": false,
+      "capture_turns_required": 1,
+      "city_id": null,
+      "center_uv": [
+        0.99951,
+        0.42432
+      ],
+      "label_uv": [
+        0.99951,
+        0.42432
+      ],
+      "area_km2": 21465.72,
+      "neighbors": [
+        "chalcidice_thrace_4",
+        "ionia_1",
+        "ionia_3",
+        "rhodes_1"
+      ],
+      "dominant_biome": "forested_highlands"
+    },
+    {
+      "id": "rhodes_1",
+      "numeric_id": 47,
+      "parent_province_id": "rhodes",
+      "name": "Родос",
+      "is_capital": true,
+      "capture_turns_required": 3,
+      "city_id": "rhodes_city",
+      "center_uv": [
+        0.88377,
+        0.70129
+      ],
+      "label_uv": [
+        0.99951,
+        0.69189
+      ],
+      "area_km2": 6834.66,
+      "neighbors": [
+        "ionia_1",
+        "ionia_4",
+        "ionia_6"
+      ],
+      "dominant_biome": "mountain_ridge"
+    },
+    {
+      "id": "rhodes_2",
+      "numeric_id": 48,
+      "parent_province_id": "rhodes",
+      "name": "Линдос",
+      "is_capital": false,
+      "capture_turns_required": 1,
+      "city_id": "lindos",
+      "center_uv": [
+        0.87315,
+        0.74122
+      ],
+      "label_uv": [
+        0.85791,
+        0.73193
+      ],
+      "area_km2": 1532.04,
+      "neighbors": [],
+      "dominant_biome": "island_archipelago"
+    },
+    {
+      "id": "rhodes_3",
+      "numeric_id": 49,
+      "parent_province_id": "rhodes",
+      "name": "Родос (3)",
+      "is_capital": false,
+      "capture_turns_required": 1,
+      "city_id": null,
+      "center_uv": [
+        0.78467,
+        0.66064
+      ],
+      "label_uv": [
+        0.78467,
+        0.66064
+      ],
+      "area_km2": 655.28,
+      "neighbors": [
+        "ionia_4"
+      ],
+      "dominant_biome": "island_archipelago"
+    },
+    {
+      "id": "rhodes_4",
+      "numeric_id": 50,
+      "parent_province_id": "rhodes",
+      "name": "Родос (4)",
+      "is_capital": false,
+      "capture_turns_required": 1,
+      "city_id": null,
+      "center_uv": [
+        0.79053,
+        0.80518
+      ],
+      "label_uv": [
+        0.79053,
+        0.80518
+      ],
+      "area_km2": 369.17,
+      "neighbors": [],
+      "dominant_biome": "island_archipelago"
+    },
+    {
+      "id": "phocis_1",
+      "numeric_id": 51,
+      "parent_province_id": "phocis",
+      "name": "Дельфы",
+      "is_capital": true,
+      "capture_turns_required": 3,
+      "city_id": "delphi",
+      "center_uv": [
+        0.36738,
+        0.47917
+      ],
+      "label_uv": [
+        0.34912,
+        0.44385
+      ],
+      "area_km2": 4282.24,
+      "neighbors": [
+        "boeotia_1",
+        "boeotia_2",
+        "corinthia_3",
+        "phocis_3",
+        "phocis_4",
+        "thessaly_2",
+        "thessaly_3"
+      ],
+      "dominant_biome": "mountain_ridge"
+    },
+    {
+      "id": "phocis_2",
+      "numeric_id": 52,
+      "parent_province_id": "phocis",
+      "name": "Фокида (2)",
+      "is_capital": false,
+      "capture_turns_required": 1,
+      "city_id": null,
+      "center_uv": [
+        0.21436,
+        0.55518
+      ],
+      "label_uv": [
+        0.21436,
+        0.55518
+      ],
+      "area_km2": 1268.01,
+      "neighbors": [],
+      "dominant_biome": "island_archipelago"
+    },
+    {
+      "id": "phocis_3",
+      "numeric_id": 53,
+      "parent_province_id": "phocis",
+      "name": "Фокида (3)",
+      "is_capital": false,
+      "capture_turns_required": 1,
+      "city_id": null,
+      "center_uv": [
+        0.28564,
+        0.42529
+      ],
+      "label_uv": [
+        0.28564,
+        0.42529
+      ],
+      "area_km2": 1939.0,
+      "neighbors": [
+        "epirus_2",
+        "phocis_1",
+        "phocis_4",
+        "thessaly_3"
+      ],
+      "dominant_biome": "mountain_ridge"
+    },
+    {
+      "id": "phocis_4",
+      "numeric_id": 54,
+      "parent_province_id": "phocis",
+      "name": "Фокида (4)",
+      "is_capital": false,
+      "capture_turns_required": 1,
+      "city_id": null,
+      "center_uv": [
+        0.25732,
+        0.45557
+      ],
+      "label_uv": [
+        0.25732,
+        0.45557
+      ],
+      "area_km2": 4302.35,
+      "neighbors": [
+        "corinthia_3",
+        "epirus_2",
+        "phocis_1",
+        "phocis_3"
+      ],
+      "dominant_biome": "forested_highlands"
+    },
+    {
+      "id": "chalcidice_thrace_1",
+      "numeric_id": 55,
+      "parent_province_id": "chalcidice_thrace",
+      "name": "Олинф",
+      "is_capital": true,
+      "capture_turns_required": 3,
+      "city_id": "olynthus",
+      "center_uv": [
+        0.44436,
+        0.2758
+      ],
+      "label_uv": [
+        0.44971,
+        0.25732
+      ],
+      "area_km2": 3780.1,
+      "neighbors": [
+        "chalcidice_thrace_2",
+        "macedonia_1"
+      ],
+      "dominant_biome": "forested_highlands"
+    },
+    {
+      "id": "chalcidice_thrace_2",
+      "numeric_id": 56,
+      "parent_province_id": "chalcidice_thrace",
+      "name": "Амфиполь",
+      "is_capital": false,
+      "capture_turns_required": 1,
+      "city_id": "amphipolis",
+      "center_uv": [
+        0.48699,
+        0.21673
+      ],
+      "label_uv": [
+        0.48096,
+        0.15381
+      ],
+      "area_km2": 22431.28,
+      "neighbors": [
+        "chalcidice_thrace_1",
+        "chalcidice_thrace_3",
+        "chalcidice_thrace_5",
+        "chalcidice_thrace_6",
+        "macedonia_1",
+        "macedonia_5"
+      ],
+      "dominant_biome": "mountain_ridge"
+    },
+    {
+      "id": "chalcidice_thrace_3",
+      "numeric_id": 57,
+      "parent_province_id": "chalcidice_thrace",
+      "name": "Абдера",
+      "is_capital": false,
+      "capture_turns_required": 1,
+      "city_id": "abdera",
+      "center_uv": [
+        0.58266,
+        0.20144
+      ],
+      "label_uv": [
+        0.62939,
+        0.15283
+      ],
+      "area_km2": 25915.76,
+      "neighbors": [
+        "chalcidice_thrace_2",
+        "chalcidice_thrace_6"
+      ],
+      "dominant_biome": "fertile_valley"
+    },
+    {
+      "id": "chalcidice_thrace_4",
+      "numeric_id": 58,
+      "parent_province_id": "chalcidice_thrace",
+      "name": "Халкидика и Фракия (4)",
+      "is_capital": false,
+      "capture_turns_required": 1,
+      "city_id": null,
+      "center_uv": [
+        0.94775,
+        0.29443
+      ],
+      "label_uv": [
+        0.94775,
+        0.29443
+      ],
+      "area_km2": 20164.27,
+      "neighbors": [
+        "ionia_3",
+        "ionia_5",
+        "ionia_6"
+      ],
+      "dominant_biome": "forested_highlands"
+    },
+    {
+      "id": "chalcidice_thrace_5",
+      "numeric_id": 59,
+      "parent_province_id": "chalcidice_thrace",
+      "name": "Халкидика и Фракия (5)",
+      "is_capital": false,
+      "capture_turns_required": 1,
+      "city_id": null,
+      "center_uv": [
+        0.38428,
+        0.00049
+      ],
+      "label_uv": [
+        0.38428,
+        0.00049
+      ],
+      "area_km2": 47.36,
+      "neighbors": [
+        "chalcidice_thrace_2",
+        "macedonia_5"
+      ],
+      "dominant_biome": "mountain_ridge"
+    },
+    {
+      "id": "chalcidice_thrace_6",
+      "numeric_id": 60,
+      "parent_province_id": "chalcidice_thrace",
+      "name": "Халкидика и Фракия (6)",
+      "is_capital": false,
+      "capture_turns_required": 1,
+      "city_id": null,
+      "center_uv": [
+        0.68213,
+        0.00049
+      ],
+      "label_uv": [
+        0.68213,
+        0.00049
+      ],
+      "area_km2": 50028.91,
+      "neighbors": [
+        "chalcidice_thrace_2",
+        "chalcidice_thrace_3"
+      ],
+      "dominant_biome": "fertile_valley"
+    }
+  ]
+}

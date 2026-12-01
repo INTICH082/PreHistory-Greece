@@ -82,5 +82,5 @@ max_value = 100.0
 layout_mode = 2
 theme_type_variation = &"MutedLabel"
 horizontal_alignment = 1
-autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+autowrap_mode = 3
 text = "Совет: перемещение войск открывает неисследованные земли из тумана войны."

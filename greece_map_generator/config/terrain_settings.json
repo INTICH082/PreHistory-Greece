@@ -1,6 +1,6 @@
 {
-  "grid_width": 2048,
-  "grid_height": 2048,
+  "grid_width": 4096,
+  "grid_height": 4096,
   "chunk_grid_x": 8,
   "chunk_grid_y": 8,
   "chunk_vertices": 257,

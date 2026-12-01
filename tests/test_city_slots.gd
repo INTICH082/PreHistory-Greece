@@ -73,5 +73,89 @@ func _ready() -> void:
 			get_tree().quit(1)
 			return
 
-	print("E2E test PASSED: 15 provinces, 37 cities, 6 biomes, 7 map modes & world_map.tscn ok.")
+	# Verify 4096x4096 config, 3-6 mini-provinces per province, RoadNetwork, Army split, 1t vs 3t capture
+	var wm: WorldManager = map_inst as WorldManager
+	if int(wm.map_config.get("grid_width", 0)) != 4096 or int(wm.map_config.get("grid_height", 0)) != 4096:
+		push_error("Expected 4096x4096 map grid")
+		get_tree().quit(1)
+		return
+	if GameData.subprovinces.size() < 45:
+		push_error("Expected >= 45 mini-provinces, got %d" % GameData.subprovinces.size())
+		get_tree().quit(1)
+		return
+	for p_var in GameData.provinces:
+		var p_id: String = str((p_var as Dictionary)["id"])
+		var cnt: int = GameData.get_province_subprovinces(p_id).size()
+		if cnt < 3 or cnt > 6:
+			push_error("Province %s has %d mini-provinces (expected 3..6)" % [p_id, cnt])
+			get_tree().quit(1)
+			return
+
+	var path_res: Dictionary = wm.road_network.find_shortest_path("attica_1", "sparta_1")
+	if not bool(path_res.get("ok", false)) or (path_res.get("waypoints_uv", []) as Array).is_empty():
+		push_error("RoadNetwork failed to route from Attica to Sparta")
+		get_tree().quit(1)
+		return
+
+	var attica_armies: Array[Dictionary] = GameState.get_country_armies("attica")
+	if attica_armies.is_empty():
+		push_error("Attica should start with an army")
+		get_tree().quit(1)
+		return
+	var main_army_id: String = str(attica_armies[0]["id"])
+	var split_res: Dictionary = GameState.split_army(main_army_id, 0.5)
+	if not bool(split_res.get("ok", false)) or GameState.get_country_armies("attica").size() != 2:
+		push_error("Army split failed: %s" % str(split_res))
+		get_tree().quit(1)
+		return
+
+	GameState.declare_war("attica", "boeotia")
+	var normal_sub_id: String = ""
+	var capital_sub_id: String = ""
+	for bs_var in GameData.get_province_subprovinces("boeotia"):
+		var bs: Dictionary = bs_var
+		if bool(bs.get("is_capital", false)):
+			capital_sub_id = str(bs["id"])
+		elif normal_sub_id.is_empty():
+			normal_sub_id = str(bs["id"])
+	if normal_sub_id.is_empty() or capital_sub_id.is_empty():
+		push_error("Boeotia missing normal or capital subprovince")
+		get_tree().quit(1)
+		return
+
+	var van_id: String = str((split_res["new_army"] as Dictionary)["id"])
+	var mv_n: Dictionary = GameState.order_army_move(van_id, normal_sub_id, wm.road_network)
+	if not bool(mv_n.get("ok", false)):
+		push_error("Failed to march to Boeotia normal mini-province: %s" % str(mv_n))
+		get_tree().quit(1)
+		return
+	GameState.armies[van_id]["subprovince_id"] = normal_sub_id
+	GameState.armies[van_id]["route_nodes"] = []
+	GameState.end_player_turn()
+	if GameState.get_subprovince_owner(normal_sub_id) != "attica":
+		push_error("Normal mini-province should be captured in 1 turn!")
+		get_tree().quit(1)
+		return
+
+	for bid_var in GameState.get_armies_in_subprovince(capital_sub_id):
+		if str(bid_var.get("country_id", "")) == "boeotia":
+			GameState.armies.erase(str(bid_var["id"]))
+	GameState.armies[van_id]["subprovince_id"] = capital_sub_id
+	GameState.end_player_turn()
+	if GameState.get_subprovince_owner(capital_sub_id) == "attica":
+		push_error("Capital mini-province must NOT fall in 1 turn!")
+		get_tree().quit(1)
+		return
+	GameState.end_player_turn()
+	if GameState.get_subprovince_owner(capital_sub_id) == "attica":
+		push_error("Capital mini-province must NOT fall in 2 turns!")
+		get_tree().quit(1)
+		return
+	GameState.end_player_turn()
+	if GameState.get_subprovince_owner(capital_sub_id) != "attica":
+		push_error("Capital mini-province MUST fall on turn 3!")
+		get_tree().quit(1)
+		return
+
+	print("E2E test PASSED: 4K map, 60 mini-provinces, 1t/3t capture, Total War split armies, road routing & world_map.tscn ok.")
 	get_tree().quit(0)

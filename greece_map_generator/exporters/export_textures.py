@@ -103,7 +103,7 @@ def export_relief_textures(cfg: GeneratorConfig) -> dict[str, Path]:
     # Smooth heightmap for gentle, non-noisy normal map & soft hillshading
     dx = cfg.grid.pixel_width_m
     dy = cfg.grid.pixel_height_m
-    smooth_elev = gaussian_filter(np.where(land, np.maximum(elev, 0.0), 0.0), sigma=2.6, mode="nearest")
+    smooth_elev = gaussian_filter(np.where(land, np.maximum(elev, 0.0), 0.0), sigma=3.4, mode="nearest")
     gy, gx = np.gradient(smooth_elev * 1.15, dy, dx)
 
     nx = -gx

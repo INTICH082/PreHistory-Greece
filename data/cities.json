@@ -36,7 +36,7 @@
     { "id": "orchomenos", "name": "Орхомен", "name_en": "Orchomenos", "province_id": "boeotia", "is_capital": false, "is_coastal": false, "slots": 4, "lat": 38.4930, "lon": 22.9760 },
 
     { "id": "messene", "name": "Мессена", "name_en": "Messene", "province_id": "messenia", "is_capital": true, "is_coastal": false, "slots": 5, "lat": 37.1753, "lon": 21.9203 },
-    { "id": "pylos", "name": "Пилос", "name_en": "Pylos", "province_id": "messenia", "is_capital": false, "is_coastal": true, "slots": 4, "lat": 36.9130, "lon": 21.6960 },
+    { "id": "pylos", "name": "Пилос", "name_en": "Pylos", "province_id": "messenia", "is_capital": false, "is_coastal": true, "slots": 4, "lat": 36.9130, "lon": 21.7080 },
 
     { "id": "miletus", "name": "Милет", "name_en": "Miletus", "province_id": "ionia", "is_capital": true, "is_coastal": true, "slots": 6, "lat": 37.5303, "lon": 27.2783 },
     { "id": "ephesus", "name": "Эфес", "name_en": "Ephesus", "province_id": "ionia", "is_capital": false, "is_coastal": true, "slots": 4, "lat": 37.9411, "lon": 27.3419 },
