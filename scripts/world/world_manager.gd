@@ -32,6 +32,7 @@ extends Node3D
 @onready var side_panel: PanelContainer = $UI/SidePanel
 @onready var province_owner_flag: TextureRect = $UI/SidePanel/Margin/VBox/ProvinceHeaderRow/ProvinceOwnerFlag
 @onready var province_owner_gov: TextureRect = $UI/SidePanel/Margin/VBox/ProvinceHeaderRow/ProvinceOwnerGov
+@onready var close_side_btn: Button = $UI/SidePanel/Margin/VBox/ProvinceHeaderRow/CloseSideBtn
 @onready var province_info_label: RichTextLabel = $UI/SidePanel/Margin/VBox/ProvinceInfoLabel
 @onready var deposits_row: HBoxContainer = $UI/SidePanel/Margin/VBox/DepositsRow
 @onready var city_select: OptionButton = $UI/SidePanel/Margin/VBox/CitySelectRow/CitySelect
@@ -54,8 +55,11 @@ extends Node3D
 @onready var toast_label: Label = $UI/ToastPanel/ToastLabel
 @onready var modals_layer: GameModals = $UI/ModalsLayer
 
-@onready var map_modes_bar: HBoxContainer = $UI/MapModesPanel/Margin/VBox/ModesRow
-@onready var legend_label: RichTextLabel = $UI/MapModesPanel/Margin/VBox/LegendLabel
+@onready var bottom_right_dock: VBoxContainer = $UI/BottomRightDock
+@onready var map_modes_bar: GridContainer = $UI/BottomRightDock/MapModesPanel/Margin/VBox/ModesRow
+@onready var legend_label: RichTextLabel = $UI/BottomRightDock/MapModesPanel/Margin/VBox/LegendLabel
+@onready var minimap_rect: TextureRect = $UI/BottomRightDock/MinimapPanel/Margin/MinimapAspect/MinimapRect
+@onready var camera_box: ReferenceRect = $UI/BottomRightDock/MinimapPanel/Margin/MinimapAspect/MinimapRect/CameraBox
 @onready var rivers_layer: MeshInstance3D = $MapLayers/Rivers
 @onready var roads_layer: MeshInstance3D = $MapLayers/Roads
 @onready var map_labels_layer: Control = $UI/MapLabels
@@ -70,6 +74,8 @@ var _selected_province_id: String = ""
 var _selected_city_id: String = ""
 var _resource_value_labels: Dictionary = {}
 var _toast_tween: Tween
+var _minimap_mat: ShaderMaterial
+var _minimap_dragging: bool = false
 
 
 func _ready() -> void:
@@ -107,6 +113,11 @@ func _ready() -> void:
 
 	_setup_resources_bar()
 	_setup_nav_rail()
+	_setup_minimap()
+	if close_side_btn != null:
+		close_side_btn.pressed.connect(func() -> void:
+			_set_side_panel_open(false)
+		)
 
 	if opacity_slider != null:
 		opacity_slider.value_changed.connect(func(val: float) -> void:
@@ -171,18 +182,84 @@ func _ready() -> void:
 
 func _animate_hud_intro() -> void:
 	var top_bar := get_node_or_null("UI/TopBar") as Control
-	var modes_panel := get_node_or_null("UI/MapModesPanel") as Control
 	var bottom_bar := get_node_or_null("UI/BottomBar") as Control
 	if top_bar != null:
 		UIAnimator.animate_panel_in.call_deferred(top_bar, Vector2(0.0, -16.0), 0.30, 0.0)
 	if left_nav_rail != null:
 		UIAnimator.animate_panel_in.call_deferred(left_nav_rail, Vector2(-24.0, 0.0), 0.32, 0.03)
-	if side_panel != null:
-		UIAnimator.animate_panel_in.call_deferred(side_panel, Vector2(24.0, 0.0), 0.34, 0.05)
-	if modes_panel != null:
-		UIAnimator.animate_panel_in.call_deferred(modes_panel, Vector2(20.0, 12.0), 0.32, 0.08)
+	if bottom_right_dock != null:
+		UIAnimator.animate_panel_in.call_deferred(bottom_right_dock, Vector2(20.0, 12.0), 0.32, 0.06)
 	if bottom_bar != null:
-		UIAnimator.animate_panel_in.call_deferred(bottom_bar, Vector2(0.0, 14.0), 0.28, 0.10)
+		UIAnimator.animate_panel_in.call_deferred(bottom_bar, Vector2(0.0, 14.0), 0.28, 0.09)
+
+
+func _set_side_panel_open(open: bool) -> void:
+	if side_panel != null:
+		side_panel.visible = open
+	if btn_province != null:
+		btn_province.set_pressed_no_signal(open)
+
+
+func _setup_minimap() -> void:
+	if minimap_rect == null:
+		return
+	var assets: Dictionary = map_config.get("assets", {})
+	var relief_tex: Texture2D = _load_tex(str(assets.get("albedo_relief", "")))
+	minimap_rect.texture = relief_tex
+
+	_minimap_mat = ShaderMaterial.new()
+	_minimap_mat.shader = load("res://shaders/country_select_map.gdshader")
+	_minimap_mat.set_shader_parameter("albedo_relief_tex", relief_tex)
+	_minimap_mat.set_shader_parameter("water_depth_tex", _load_tex(str(assets.get("water_depth", ""))))
+	_minimap_mat.set_shader_parameter("territory_id_tex", _load_tex(str(assets.get("territory_id_map", ""))))
+	_minimap_mat.set_shader_parameter("territory_palette_tex", _load_tex(str(assets.get("territory_palette", ""))))
+	_minimap_mat.set_shader_parameter("territory_borders_tex", _load_tex(str(assets.get("territory_borders", ""))))
+	_minimap_mat.set_shader_parameter("selected_territory_id", 1)
+	_minimap_mat.set_shader_parameter("hovered_territory_id", 0)
+	minimap_rect.material = _minimap_mat
+
+	minimap_rect.gui_input.connect(_on_minimap_gui_input)
+	minimap_rect.resized.connect(func() -> void:
+		if camera != null:
+			_update_minimap_camera_box(camera.focus_point, camera.size)
+	)
+
+
+func _on_minimap_gui_input(event: InputEvent) -> void:
+	if minimap_rect == null or minimap_rect.size.x <= 1.0 or minimap_rect.size.y <= 1.0:
+		return
+	if event is InputEventMouseButton:
+		var mb: InputEventMouseButton = event as InputEventMouseButton
+		if mb.button_index == MOUSE_BUTTON_LEFT:
+			_minimap_dragging = mb.pressed
+			if mb.pressed:
+				_jump_camera_to_minimap_pos(mb.position)
+	elif event is InputEventMouseMotion and _minimap_dragging:
+		var mm: InputEventMouseMotion = event as InputEventMouseMotion
+		_jump_camera_to_minimap_pos(mm.position)
+
+
+func _jump_camera_to_minimap_pos(local_pos: Vector2) -> void:
+	if camera == null or minimap_rect == null:
+		return
+	var uv := Vector2(
+		clampf(local_pos.x / minimap_rect.size.x, 0.0, 1.0),
+		clampf(local_pos.y / minimap_rect.size.y, 0.0, 1.0)
+	)
+	camera.focus_uv(coords, uv, camera.target_size)
+
+
+func _update_minimap_camera_box(focus_pos: Vector3, ortho_size: float) -> void:
+	if camera_box == null or minimap_rect == null or minimap_rect.size.x <= 1.0:
+		return
+	var uv: Vector2 = coords.world_xz_to_uv(focus_pos.x, focus_pos.z)
+	var aspect: float = maxf(get_viewport().get_visible_rect().size.x / maxf(get_viewport().get_visible_rect().size.y, 1.0), 0.5)
+	var span_v: float = clampf(ortho_size / maxf(coords.world_height, 1.0), 0.04, 1.0)
+	var span_u: float = clampf((ortho_size * aspect) / maxf(coords.world_width, 1.0), 0.04, 1.0)
+	var box_size := Vector2(span_u * minimap_rect.size.x, span_v * minimap_rect.size.y)
+	var center_px := Vector2(uv.x * minimap_rect.size.x, uv.y * minimap_rect.size.y)
+	camera_box.size = box_size
+	camera_box.position = center_px - box_size * 0.5
 
 
 func _setup_resources_bar() -> void:
@@ -195,13 +272,9 @@ func _setup_resources_bar() -> void:
 	for r_var in GameData.primary_resources:
 		var r: Dictionary = r_var
 		var rid: String = str(r.get("id", ""))
-		var pill := PanelContainer.new()
-		pill.theme_type_variation = &"CardPanel"
-		pill.tooltip_text = "%s\n%s" % [str(r.get("name", rid)), str(r.get("description", ""))]
-
 		var hb := HBoxContainer.new()
-		hb.add_theme_constant_override("separation", 6)
-		pill.add_child(hb)
+		hb.add_theme_constant_override("separation", 5)
+		hb.tooltip_text = "%s\n%s" % [str(r.get("name", rid)), str(r.get("description", ""))]
 
 		var ico := TextureRect.new()
 		ico.custom_minimum_size = Vector2(24, 24)
@@ -214,7 +287,7 @@ func _setup_resources_bar() -> void:
 		lbl.text = "0"
 		hb.add_child(lbl)
 		_resource_value_labels[rid] = lbl
-		resources_row.add_child(pill)
+		resources_row.add_child(hb)
 
 
 func _setup_nav_rail() -> void:
@@ -224,8 +297,7 @@ func _setup_nav_rail() -> void:
 
 	if btn_province != null:
 		btn_province.pressed.connect(func() -> void:
-			if side_panel != null:
-				side_panel.visible = btn_province.button_pressed
+			_set_side_panel_open(btn_province.button_pressed)
 		)
 	if btn_government != null:
 		btn_government.pressed.connect(func() -> void: _open_modal("government"))
@@ -295,6 +367,8 @@ func _setup_map_modes_bar() -> void:
 		var m: Dictionary = m_var
 		var btn: Button = Button.new()
 		btn.text = str(m["label"])
+		btn.add_theme_font_size_override("font_size", 11)
+		btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		btn.toggle_mode = true
 		btn.button_pressed = (str(m["id"]) == territory_manager.current_map_mode)
 		btn.pressed.connect(_on_map_mode_btn_pressed.bind(str(m["id"])))
@@ -365,6 +439,7 @@ func _load_json(path: String) -> Dictionary:
 
 func _on_camera_view_changed(focus_pos: Vector3, ortho_size: float) -> void:
 	terrain_manager.update_lod(focus_pos, ortho_size)
+	_update_minimap_camera_box(focus_pos, ortho_size)
 
 
 func _on_turn_changed(turn: int, year: int) -> void:
@@ -429,9 +504,9 @@ func _on_province_hovered(prov: Dictionary) -> void:
 func _on_uv_picked(uv: Vector2, _hit_world: Vector3) -> void:
 	if _selected_province_id.is_empty():
 		return
-	# If click is close to a specific city inside the selected province, auto-select that city!
+	# If click is close to a specific city inside the selected province, open City/Construction panel for it!
 	var best_city_id: String = ""
-	var best_dist: float = 0.025
+	var best_dist: float = 0.032
 	for c_var in history_manager.cities:
 		var c: Dictionary = c_var
 		if str(c.get("province_id", "")) != _selected_province_id:
@@ -449,6 +524,7 @@ func _on_uv_picked(uv: Vector2, _hit_world: Vector3) -> void:
 				city_select.select(i)
 				_selected_city_id = best_city_id
 				_refresh_selected_city_ui()
+				_set_side_panel_open(true)
 				break
 
 
@@ -466,6 +542,8 @@ func _on_province_selected(prov: Dictionary) -> void:
 
 	var pid: String = str(prov.get("id", ""))
 	_selected_province_id = pid
+	if _minimap_mat != null:
+		_minimap_mat.set_shader_parameter("selected_territory_id", int(prov.get("numeric_id", 1)))
 	var gp: Dictionary = GameData.get_province(pid)
 	var owner_id: String = str(GameState.province_owners.get(pid, pid))
 	var owner_gp: Dictionary = GameData.get_province(owner_id)
