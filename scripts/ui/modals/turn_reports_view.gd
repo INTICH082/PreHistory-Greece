@@ -76,26 +76,26 @@ static func render(body: VBoxContainer) -> void:
 		for ev_var in GameState.turn_events_log:
 			var ev: Dictionary = ev_var
 			var cat: String = str(ev.get("category", "info"))
-			var tag: String = "•"
+			var tag: String = "[Ход]"
 			var col: Color = Color(0.92, 0.90, 0.84)
 			match cat:
 				"battle":
-					tag = "⚔"
+					tag = "[Бой]"
 					col = Color(0.95, 0.52, 0.48)
 				"capture":
-					tag = "⚑"
+					tag = "[Захват]"
 					col = Color(0.95, 0.80, 0.42)
 				"building":
-					tag = "🏛"
+					tag = "[Стройка]"
 					col = Color(0.45, 0.82, 0.58)
 				"tech":
-					tag = "📜"
+					tag = "[Наука]"
 					col = Color(0.48, 0.72, 0.95)
 				"diplomacy", "war":
-					tag = "⚖"
+					tag = "[Совет]"
 					col = Color(0.88, 0.68, 0.95)
 				"trade":
-					tag = "🪙"
+					tag = "[Торговля]"
 					col = Color(0.95, 0.85, 0.45)
 
 			var card := PanelContainer.new()

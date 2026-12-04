@@ -173,23 +173,30 @@ theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 8
 theme_override_constants/margin_bottom = 10
 
-[node name="NavVBox" type="VBoxContainer" parent="UI/LeftNavRail/Margin"]
+[node name="NavScroll" type="ScrollContainer" parent="UI/LeftNavRail/Margin"]
 layout_mode = 2
-theme_override_constants/separation = 6
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
 
-[node name="NavTitle" type="Label" parent="UI/LeftNavRail/Margin/NavVBox"]
+[node name="NavVBox" type="VBoxContainer" parent="UI/LeftNavRail/Margin/NavScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 5
+
+[node name="NavTitle" type="Label" parent="UI/LeftNavRail/Margin/NavScroll/NavVBox"]
 layout_mode = 2
 theme_type_variation = &"SectionHeader"
 horizontal_alignment = 1
 text = "Управление"
 
-[node name="BtnCountry" type="Button" parent="UI/LeftNavRail/Margin/NavVBox"]
+[node name="BtnCountry" type="Button" parent="UI/LeftNavRail/Margin/NavScroll/NavVBox"]
 layout_mode = 2
 theme_type_variation = &"NavButton"
 alignment = 0
 text = "Страна"
 
-[node name="BtnProvince" type="Button" parent="UI/LeftNavRail/Margin/NavVBox"]
+[node name="BtnProvince" type="Button" parent="UI/LeftNavRail/Margin/NavScroll/NavVBox"]
 layout_mode = 2
 toggle_mode = true
 button_pressed = false
@@ -197,72 +204,78 @@ theme_type_variation = &"NavButton"
 alignment = 0
 text = "Город / Стройка"
 
-[node name="BtnGovernment" type="Button" parent="UI/LeftNavRail/Margin/NavVBox"]
+[node name="BtnGovernment" type="Button" parent="UI/LeftNavRail/Margin/NavScroll/NavVBox"]
 layout_mode = 2
 theme_type_variation = &"NavButton"
 alignment = 0
 text = "Правительство"
 
-[node name="BtnLaws" type="Button" parent="UI/LeftNavRail/Margin/NavVBox"]
+[node name="BtnLaws" type="Button" parent="UI/LeftNavRail/Margin/NavScroll/NavVBox"]
 layout_mode = 2
 theme_type_variation = &"NavButton"
 alignment = 0
 text = "Законы"
 
-[node name="BtnResources" type="Button" parent="UI/LeftNavRail/Margin/NavVBox"]
+[node name="BtnSenate" type="Button" parent="UI/LeftNavRail/Margin/NavScroll/NavVBox"]
+layout_mode = 2
+theme_type_variation = &"NavButton"
+alignment = 0
+text = "Сенат (Буле)"
+
+[node name="BtnResources" type="Button" parent="UI/LeftNavRail/Margin/NavScroll/NavVBox"]
 layout_mode = 2
 theme_type_variation = &"NavButton"
 alignment = 0
 text = "Ресурсы и Торг"
 
-[node name="BtnTech" type="Button" parent="UI/LeftNavRail/Margin/NavVBox"]
+[node name="BtnTech" type="Button" parent="UI/LeftNavRail/Margin/NavScroll/NavVBox"]
 layout_mode = 2
 theme_type_variation = &"NavButton"
 alignment = 0
 text = "Исследования"
 
-[node name="BtnDiplomacy" type="Button" parent="UI/LeftNavRail/Margin/NavVBox"]
+[node name="BtnDiplomacy" type="Button" parent="UI/LeftNavRail/Margin/NavScroll/NavVBox"]
 layout_mode = 2
 theme_type_variation = &"NavButton"
 alignment = 0
 text = "Дипломатия"
 
-[node name="BtnStats" type="Button" parent="UI/LeftNavRail/Margin/NavVBox"]
+[node name="BtnStats" type="Button" parent="UI/LeftNavRail/Margin/NavScroll/NavVBox"]
 layout_mode = 2
 theme_type_variation = &"NavButton"
 alignment = 0
 text = "Статистика"
 
-[node name="BtnReports" type="Button" parent="UI/LeftNavRail/Margin/NavVBox"]
+[node name="BtnReports" type="Button" parent="UI/LeftNavRail/Margin/NavScroll/NavVBox"]
 layout_mode = 2
 theme_type_variation = &"NavButton"
 alignment = 0
 text = "События и бои"
 
-[node name="Spacer" type="Control" parent="UI/LeftNavRail/Margin/NavVBox"]
+[node name="Spacer" type="Control" parent="UI/LeftNavRail/Margin/NavScroll/NavVBox"]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="BtnLayers" type="Button" parent="UI/LeftNavRail/Margin/NavVBox"]
+[node name="BtnLayers" type="Button" parent="UI/LeftNavRail/Margin/NavScroll/NavVBox"]
 layout_mode = 2
 toggle_mode = true
 theme_type_variation = &"NavButton"
 alignment = 0
 text = "Слои карты"
 
-[node name="BtnSaveLoad" type="Button" parent="UI/LeftNavRail/Margin/NavVBox"]
+[node name="BtnSaveLoad" type="Button" parent="UI/LeftNavRail/Margin/NavScroll/NavVBox"]
 layout_mode = 2
 theme_type_variation = &"NavButton"
 alignment = 0
 text = "Сохранить / Загр."
 
-[node name="BtnSettings" type="Button" parent="UI/LeftNavRail/Margin/NavVBox"]
+[node name="BtnSettings" type="Button" parent="UI/LeftNavRail/Margin/NavScroll/NavVBox"]
 layout_mode = 2
 theme_type_variation = &"NavButton"
 alignment = 0
 text = "Настройки"
 
-[node name="BtnMenu" type="Button" parent="UI/LeftNavRail/Margin/NavVBox"]
+[node name="BtnMenu" type="Button" parent="UI/LeftNavRail/Margin/NavScroll/NavVBox"]
 layout_mode = 2
 theme_type_variation = &"NavButton"
 alignment = 0
@@ -316,8 +329,9 @@ layout_mode = 2
 size_flags_horizontal = 3
 
 [node name="CloseSideBtn" type="Button" parent="UI/SidePanel/Margin/VBox/ProvinceHeaderRow"]
+custom_minimum_size = Vector2(30, 30)
 layout_mode = 2
-text = "✕"
+text = "X"
 
 [node name="ProvinceInfoLabel" type="RichTextLabel" parent="UI/SidePanel/Margin/VBox"]
 custom_minimum_size = Vector2(0, 76)
@@ -496,8 +510,9 @@ expand_mode = 1
 stretch_mode = 5
 
 [node name="CloseForeignBtn" type="Button" parent="UI/ForeignPanel/Margin/VBox/Header"]
+custom_minimum_size = Vector2(30, 30)
 layout_mode = 2
-text = "✕"
+text = "X"
 
 [node name="InfoLabel" type="RichTextLabel" parent="UI/ForeignPanel/Margin/VBox"]
 layout_mode = 2

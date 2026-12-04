@@ -129,7 +129,7 @@ func render_province(prov: Dictionary, sub_id: String) -> void:
 			r_lbl.theme_type_variation = &"MutedLabel"
 			r_lbl.text = "%s" % str(deposits[k_var])
 			box.add_child(r_lbl)
-			box.tooltip_text = "Залежи: %s (%s)" % [rk, str(deposits[k_var])]
+			box.tooltip_text = "Залежи: %s (%s)" % [UiText.get_resource_name(rk), str(deposits[k_var])]
 			deposits_row.add_child(box)
 
 	province_info_label.text = (
@@ -148,10 +148,10 @@ func render_province(prov: Dictionary, sub_id: String) -> void:
 		var sub_d: Dictionary = GameData.get_subprovince(sub_id)
 		var req_t: int = GameState.get_subprovince_capture_required(sub_id)
 		var cap_st: Dictionary = GameState.get_subprovince_capture_state(sub_id)
-		var cap_tag: String = "★ Столица (%d х.)" % req_t if bool(sub_d.get("is_capital", false)) else "Область (%d х.)" % req_t
+		var cap_tag: String = "Столица (%d х.)" % req_t if bool(sub_d.get("is_capital", false)) else "Область (%d х.)" % req_t
 		var siege_line: String = ""
 		if not cap_st.is_empty():
-			siege_line = " • [color=#facc15]Осада %d/%d[/color]" % [int(cap_st.get("turns", 0)), req_t]
+			siege_line = " • [color=%s]Осада %d/%d[/color]" % [UiText.COL_WARN, int(cap_st.get("turns", 0)), req_t]
 		province_info_label.text += "\nМини-провинция: [b]%s[/b] [%s]%s" % [str(sub_d.get("name", sub_id)), cap_tag, siege_line]
 
 	refresh_side_army_box()
@@ -210,7 +210,7 @@ func _format_city_dropdown_label(city: Dictionary) -> String:
 	var cid: String = str(city["id"])
 	var used: int = GameState.get_city_used_slots(cid)
 	var max_s: int = GameState.get_city_max_slots(cid)
-	var tag: String = "★ Столица" if bool(city.get("is_capital", false)) else "Город"
+	var tag: String = "Столица" if bool(city.get("is_capital", false)) else "Город"
 	return "%s (%s, %d/%d)" % [str(city.get("name", cid)), tag, used, max_s]
 
 
@@ -246,13 +246,15 @@ func refresh_selected_city_ui() -> void:
 	var used_slots: int = GameState.get_city_used_slots(selected_city_id)
 	var max_slots: int = GameState.get_city_max_slots(selected_city_id)
 	var coast_txt: String = "Прибрежный порт" if bool(city.get("is_coastal", false)) else "Внутренний город"
-	var role_txt: String = "[b]★ Столица[/b]" if bool(city.get("is_capital", false)) else "[b]Полис / Город[/b]"
+	var role_txt: String = "[b]Столица[/b]" if bool(city.get("is_capital", false)) else "[b]Полис / Город[/b]"
 
 	var queue: Dictionary = GameState.city_construction_queue.get(selected_city_id, {})
+	var queue_bid: String = str(queue.get("building_id", ""))
 	var queue_txt: String = ""
 	if not queue.is_empty():
-		var qb: Dictionary = GameData.get_building(str(queue.get("building_id", "")))
-		queue_txt = "\n[color=#facc15]Строится: %s (ур. %d, осталось ход.: %d)[/color]" % [
+		var qb: Dictionary = GameData.get_building(queue_bid)
+		queue_txt = "\n[color=%s]Очередь: %s (ур. %d, ост. %d х.)[/color]" % [
+			UiText.COL_GOLD,
 			str(qb.get("name", "")),
 			int(queue.get("target_level", 1)),
 			int(queue.get("turns_left", 1))
@@ -267,9 +269,99 @@ func refresh_selected_city_ui() -> void:
 		queue_txt
 	]
 
+	# Multi-city construction strip across player empire
+	var player_id: String = GameState.player_country_id
+	var active_queues: Array[Dictionary] = []
+	for q_cid_var in GameState.city_construction_queue.keys():
+		var q_cid: String = str(q_cid_var)
+		if GameState.get_city_owner(q_cid) == player_id:
+			var q_data: Dictionary = GameState.city_construction_queue[q_cid]
+			if not q_data.is_empty():
+				active_queues.append({"city_id": q_cid, "queue": q_data})
+	if not active_queues.is_empty():
+		var strip := VBoxContainer.new()
+		strip.add_theme_constant_override("separation", 3)
+		var s_lbl := Label.new()
+		s_lbl.theme_type_variation = &"MutedLabel"
+		s_lbl.add_theme_font_size_override("font_size", 11)
+		s_lbl.text = "Стройки державы (%d):" % active_queues.size()
+		strip.add_child(s_lbl)
+		var flow := HFlowContainer.new()
+		flow.add_theme_constant_override("h_separation", 4)
+		flow.add_theme_constant_override("v_separation", 4)
+		for aq in active_queues:
+			var aq_cid: String = str(aq["city_id"])
+			var aq_q: Dictionary = aq["queue"]
+			var aq_city: Dictionary = GameData.get_city(aq_cid)
+			var aq_bld: Dictionary = GameData.get_building(str(aq_q.get("building_id", "")))
+			var pill := Button.new()
+			pill.add_theme_font_size_override("font_size", 11)
+			pill.theme_type_variation = &"PrimaryButton" if aq_cid == selected_city_id else &"Button"
+			pill.text = "%s: %s (%d х.)" % [str(aq_city.get("name", aq_cid)), str(aq_bld.get("name", "")), int(aq_q.get("turns_left", 1))]
+			pill.pressed.connect(func() -> void:
+				var aq_pid: String = str(aq_city.get("province_id", ""))
+				if not aq_pid.is_empty() and aq_pid != selected_province_id:
+					render_province(GameData.get_province(aq_pid), str(aq_city.get("subprovince_id", "")))
+				select_city_by_id(aq_cid)
+			)
+			flow.add_child(pill)
+		strip.add_child(flow)
+		buildings_list.add_child(strip)
+
+	# Visual ActiveConstructionCard for the current city
 	if not queue.is_empty():
+		var q_bld: Dictionary = GameData.get_building(queue_bid)
+		var q_lvl: int = int(queue.get("target_level", 1))
+		var left_t: int = maxi(0, int(queue.get("turns_left", 1)))
+		var total_t: int = maxi(left_t, int(queue.get("total_turns", left_t)))
+		var done_t: int = maxi(0, total_t - left_t)
+		var pct: float = (float(done_t) / float(maxi(1, total_t))) * 100.0
+		if done_t == 0 and total_t > 0:
+			pct = maxf(pct, 12.0)
+
+		var q_card := PanelContainer.new()
+		q_card.theme_type_variation = &"SubtlePanel"
+		var q_vb := VBoxContainer.new()
+		q_vb.add_theme_constant_override("separation", 6)
+		q_card.add_child(q_vb)
+
+		var q_hb := HBoxContainer.new()
+		q_hb.add_theme_constant_override("separation", 10)
+		q_vb.add_child(q_hb)
+
+		var q_ico := TextureRect.new()
+		q_ico.custom_minimum_size = Vector2(46, 40)
+		q_ico.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		q_ico.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		q_ico.texture = GameAssets.get_building_icon(queue_bid, clampi(q_lvl, 1, 3))
+		q_hb.add_child(q_ico)
+
+		var q_info := VBoxContainer.new()
+		q_info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		q_info.add_theme_constant_override("separation", 3)
+		q_hb.add_child(q_info)
+
+		var q_title := RichTextLabel.new()
+		q_title.bbcode_enabled = true
+		q_title.fit_content = true
+		q_title.scroll_active = false
+		q_title.text = "[color=%s][b]В процессе: %s[/b][/color] (Ур. %d)\n[color=%s]Прогресс: %d / %d х. (осталось %d х.)[/color]" % [
+			UiText.COL_GOLD, str(q_bld.get("name", queue_bid)), q_lvl,
+			UiText.COL_IVORY, done_t, total_t, left_t
+		]
+		q_info.add_child(q_title)
+
+		var q_pb := ProgressBar.new()
+		q_pb.max_value = 100.0
+		q_pb.value = pct
+		q_pb.show_percentage = false
+		q_pb.custom_minimum_size = Vector2(0, 10)
+		q_info.add_child(q_pb)
+
 		var cancel_btn := Button.new()
-		cancel_btn.text = "Отменить строительство (возврат 75%%)"
+		cancel_btn.theme_type_variation = &"DangerButton"
+		cancel_btn.add_theme_font_size_override("font_size", 11)
+		cancel_btn.text = "Отменить (75% возврат)"
 		cancel_btn.pressed.connect(func() -> void:
 			var cres: Dictionary = GameState.cancel_construction_in_city(GameState.player_country_id, selected_city_id)
 			if bool(cres.get("ok", false)):
@@ -277,21 +369,26 @@ func refresh_selected_city_ui() -> void:
 				refresh_city_dropdown_labels()
 				refresh_selected_city_ui()
 		)
-		buildings_list.add_child(cancel_btn)
+		q_vb.add_child(cancel_btn)
+		buildings_list.add_child(q_card)
 
 	var cost_mult: float = ModifierEngine.get_building_cost_multiplier(GameState.player_country_id, GameState)
 	var speed_bonus: float = ModifierEngine.get_building_speed_bonus(GameState.player_country_id, GameState)
+	var c_res: Dictionary = GameState.countries.get(player_id, {}).get("resources", {})
+	var have_treas: float = float(c_res.get("treasury", 0.0))
+	var have_prod: float = float(c_res.get("production", 0.0))
 
 	for b_var in GameData.buildings:
 		var bld: Dictionary = b_var
 		var bid: String = str(bld["id"])
 		var lvl: int = GameState.get_city_building_level(selected_city_id, bid)
 		var max_lvl: int = int(bld.get("max_level", 3))
+		var is_queued_here: bool = (not queue_bid.is_empty() and queue_bid == bid)
 		var check: Dictionary = GameState.can_build_in_city(GameState.player_country_id, selected_city_id, bid)
 		var can_build: bool = bool(check.get("ok", false))
 
 		var card := PanelContainer.new()
-		card.theme_type_variation = &"SubtlePanel" if lvl > 0 else &"CardPanel"
+		card.theme_type_variation = &"SubtlePanel" if (lvl > 0 or is_queued_here) else &"CardPanel"
 		card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		card.tooltip_text = str(bld.get("description", ""))
 
@@ -315,7 +412,9 @@ func refresh_selected_city_ui() -> void:
 
 		var name_lbl := Label.new()
 		name_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		name_lbl.text = "%s  [Ур. %d/%d]" % [str(bld["name"]), lvl, max_lvl]
+		name_lbl.text = "%s  [Ур. %d/%d]%s" % [str(bld["name"]), lvl, max_lvl, "  (Строится)" if is_queued_here else ""]
+		if is_queued_here:
+			name_lbl.modulate = Color(0.95, 0.85, 0.50)
 		info_v.add_child(name_lbl)
 
 		if lvl >= max_lvl:
@@ -343,6 +442,7 @@ func refresh_selected_city_ui() -> void:
 
 			var t_lbl := Label.new()
 			t_lbl.theme_type_variation = &"MutedLabel"
+			t_lbl.modulate = Color(0.92, 0.45, 0.42) if have_treas < float(cost_t) else Color.WHITE
 			t_lbl.text = "%d" % cost_t
 			cost_h.add_child(t_lbl)
 
@@ -355,14 +455,15 @@ func refresh_selected_city_ui() -> void:
 
 			var p_lbl := Label.new()
 			p_lbl.theme_type_variation = &"MutedLabel"
+			p_lbl.modulate = Color(0.92, 0.45, 0.42) if have_prod < float(cost_p) else Color.WHITE
 			p_lbl.text = "%d  •  %d х." % [cost_p, turns]
 			cost_h.add_child(p_lbl)
 
-			if not can_build:
+			if not can_build and not is_queued_here:
 				var reason_lbl := Label.new()
 				reason_lbl.theme_type_variation = &"MutedLabel"
 				reason_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-				reason_lbl.modulate = Color(0.95, 0.58, 0.52, 1.0)
+				reason_lbl.modulate = Color(0.85, 0.42, 0.39, 1.0)
 				reason_lbl.text = str(check.get("reason", ""))
 				info_v.add_child(reason_lbl)
 
@@ -372,29 +473,35 @@ func refresh_selected_city_ui() -> void:
 
 		var btn := Button.new()
 		btn.custom_minimum_size = Vector2(88, 30)
-		btn.text = "Улучш." if lvl > 0 else "Постр."
-		if lvl >= max_lvl:
+		if is_queued_here:
+			btn.text = "%d х." % int(queue.get("turns_left", 1))
+			btn.disabled = true
+		elif lvl >= max_lvl:
 			btn.text = "Макс"
-		btn.disabled = not can_build
+			btn.disabled = true
+		else:
+			btn.text = "Улучш." if lvl > 0 else "Постр."
+			btn.disabled = not can_build
 		btn.pressed.connect(_on_build_button_pressed.bind(bid))
 		act_v.add_child(btn)
 
 		if lvl > 0:
 			var dem_btn := Button.new()
+			dem_btn.theme_type_variation = &"DangerButton"
 			dem_btn.custom_minimum_size = Vector2(88, 24)
 			dem_btn.add_theme_font_size_override("font_size", 11)
 			dem_btn.text = "Снести"
 			dem_btn.pressed.connect(func() -> void:
+				var on_demolish := func() -> void:
+					var dres: Dictionary = GameState.demolish_building_in_city(GameState.player_country_id, selected_city_id, bid)
+					if bool(dres.get("ok", false)):
+						_emit_toast.call("Постройка снесена", false)
+						refresh_city_dropdown_labels()
+						refresh_selected_city_ui()
 				_ask_confirm.call(
 					"Снос постройки",
 					"Снести [b]%s[/b] в этом городе? Слот освободится." % str(bld["name"]),
-					func() -> void:
-						var dres: Dictionary = GameState.demolish_building_in_city(GameState.player_country_id, selected_city_id, bid)
-						if bool(dres.get("ok", false)):
-							_emit_toast.call("Постройка снесена", false)
-							refresh_city_dropdown_labels()
-							refresh_selected_city_ui()
-					,
+					on_demolish,
 					"Снести"
 				)
 			)
@@ -440,7 +547,7 @@ func refresh_side_army_box() -> void:
 		if str(a.get("country_id", "")) == GameState.player_country_id:
 			var aid: String = str(a["id"])
 			var btn := Button.new()
-			btn.text = "⚔ %d" % int(a.get("strength", 0))
+			btn.text = "Отряд %d" % int(a.get("strength", 0))
 			btn.tooltip_text = "%s (нажмите, затем ПКМ по цели марша)" % str(a.get("name", ""))
 			btn.pressed.connect(func() -> void:
 				_on_army_pick.call(aid)
@@ -451,7 +558,7 @@ func refresh_side_army_box() -> void:
 		var cost_mult: float = ModifierEngine.get_recruit_cost_multiplier(GameState.player_country_id, GameState)
 		var req_t: int = int(round(120.0 * cost_mult))
 		var rec_btn := Button.new()
-		rec_btn.text = "+ Нанять (500 | %d🪙 40🌾)" % req_t
+		rec_btn.text = "+ Нанять (500 | %d Каз., 40 Еды)" % req_t
 		rec_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		rec_btn.pressed.connect(func() -> void:
 			var res: Dictionary = GameState.recruit_army(GameState.player_country_id, target_sub_id)

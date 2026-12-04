@@ -157,6 +157,11 @@ static func get_biome_icon(biome_id: String) -> Texture2D:
 	return _load_tex(str(BIOME_PATHS.get(biome_id, "")))
 
 
+static func get_general_icon(portrait_idx: int) -> Texture2D:
+	var idx: int = ((maxi(1, portrait_idx) - 1) % 6) + 1
+	return _load_tex("res://assets/icons/generals/gen_%02d.png" % idx)
+
+
 static func format_biome_tooltip(biome_id: String) -> String:
 	var bio: Dictionary = GameData.get_biome(biome_id)
 	if bio.is_empty():

@@ -111,11 +111,29 @@ static func compute_country_modifiers(country_id: String, state: Node) -> Dictio
 		mods["biome_mineral_mod"] = biome_mineral / n
 		mods["biome_timber_mod"] = biome_timber / n
 
-	# 6. Senators positive influence/economy multiplier
+	# 6. Senators & Senate Mood positive/negative multiplier
 	var pop: Dictionary = country.get("population", {})
 	var senators: float = float(pop.get("senators", 0))
 	var sen_mult: float = 1.0 + maxf(0.0, float(mods.get("senator_buff_multiplier", 0.0)))
-	mods["senator_effective_bonus"] = clampf((senators / 1000.0) * sen_mult, 0.0, 0.45)
+	var senate_dict: Dictionary = country.get("senate", {})
+	var sen_mood: float = float(senate_dict.get("mood", 65.0))
+	var mood_factor: float = clampf((sen_mood - 45.0) / 100.0, -0.25, 0.35)
+	mods["senate_mood"] = sen_mood
+	mods["senate_mood_factor"] = mood_factor
+	mods["senator_effective_bonus"] = clampf(((senators / 1000.0) * sen_mult) + mood_factor * 0.45, -0.15, 0.55)
+
+	# Senate faction leaning bonus
+	var factions: Dictionary = senate_dict.get("factions", {})
+	var f_arist: float = float(factions.get("aristocrats", 0))
+	var f_polem: float = float(factions.get("polemarchs", 0))
+	var f_philo: float = float(factions.get("philosophers", 0))
+	var f_tot: float = maxf(1.0, f_arist + f_polem + f_philo)
+	if f_arist >= f_polem and f_arist >= f_philo:
+		mods["trade_income"] = float(mods.get("trade_income", 0.0)) + 0.08 * (f_arist / f_tot)
+	elif f_polem >= f_arist and f_polem >= f_philo:
+		mods["army_morale"] = float(mods.get("army_morale", 0.0)) + 0.08 * (f_polem / f_tot)
+	else:
+		mods["knowledge_gain"] = float(mods.get("knowledge_gain", 0.0)) + 0.10 * (f_philo / f_tot)
 
 	return mods
 
@@ -234,18 +252,27 @@ static func compute_turn_economy_breakdown(country_id: String, state: Node) -> D
 
 	var total_trade_income: float = (internal_trade_val + maxf(0.0, deals_income)) * trade_mult + minf(0.0, deals_income)
 
-	# Army upkeep
+	# Army upkeep (with optional general logistics reduction)
 	var total_strength: float = 0.0
+	var army_upkeep_treasury_raw: float = 0.0
 	var armies: Dictionary = state.get("armies")
+	var generals: Variant = state.get("generals")
 	for aid_var in armies.keys():
 		var a: Dictionary = armies[aid_var]
 		if str(a.get("country_id", "")) == country_id:
-			total_strength += float(a.get("strength", 0))
+			var a_str: float = float(a.get("strength", 0))
+			total_strength += a_str
+			var gen_red: float = 0.0
+			var gid: String = str(a.get("general_id", ""))
+			if not gid.is_empty() and typeof(generals) == TYPE_DICTIONARY and (generals as Dictionary).has(gid):
+				var gb: Dictionary = GeneralsSystem.get_general_bonuses((generals as Dictionary)[gid])
+				gen_red = clampf(float(gb.get("upkeep_reduction", 0.0)), 0.0, 0.5)
+			army_upkeep_treasury_raw += (a_str / 100.0) * 1.15 * (1.0 - gen_red)
 	var upkeep_mult: float = maxf(0.25, 1.0 + float(mods.get("army_upkeep", 0.0)))
 	if total_strength > 3000.0:
 		var penalty_red: float = clampf(float(mods.get("large_army_upkeep_penalty_reduction", 0.0)), 0.0, 0.75)
 		upkeep_mult *= 1.0 + ((total_strength - 3000.0) / 10000.0) * (1.0 - penalty_red)
-	var army_upkeep_treasury: float = (total_strength / 100.0) * 1.15 * upkeep_mult
+	var army_upkeep_treasury: float = army_upkeep_treasury_raw * upkeep_mult
 	var army_upkeep_food: float = (total_strength / 100.0) * 0.65
 
 	# Vassal tribute
@@ -347,6 +374,62 @@ static func compute_market_shares(state: Node) -> Dictionary:
 	return shares
 
 
+static func compute_per_resource_market_shares(state: Node) -> Dictionary:
+	var countries: Dictionary = state.get("countries")
+	var deals: Array = state.get("trade_deals")
+	var player_id: String = str(state.get("player_country_id"))
+
+	var country_bd: Dictionary = {}
+	for cid_var in countries.keys():
+		var cid: String = str(cid_var)
+		if not get_owned_subprovinces(cid, state).is_empty():
+			country_bd[cid] = compute_turn_economy_breakdown(cid, state)
+
+	var result: Dictionary = {}
+	for tr_var in GameData.trade_resources:
+		var tr: Dictionary = tr_var
+		var rid: String = str(tr.get("id", ""))
+		var per_country: Dictionary = {}
+		var total_score: float = 0.0
+
+		for cid_var in country_bd.keys():
+			var cid: String = str(cid_var)
+			var c: Dictionary = countries.get(cid, {})
+			var stock: Dictionary = c.get("trade_stock", {})
+			var prod: Dictionary = (country_bd[cid] as Dictionary).get("trade_production", {})
+			var exp_amt: float = 0.0
+			for d_var in deals:
+				var d: Dictionary = d_var
+				if str(d.get("from", "")) == cid and str(d.get("resource_id", "")) == rid:
+					exp_amt += float(d.get("amount", 0))
+			var sc: float = float(stock.get(rid, 0)) * 0.25 + float(prod.get(rid, 0)) * 2.2 + exp_amt * 1.5
+			per_country[cid] = sc
+			total_score += sc
+
+		var leader_id: String = ""
+		var leader_score: float = -1.0
+		var shares_pct: Dictionary = {}
+		for cid_var in per_country.keys():
+			var cid: String = str(cid_var)
+			var sc: float = float(per_country[cid])
+			var pct: float = (sc / total_score) * 100.0 if total_score > 0.001 else 0.0
+			shares_pct[cid] = pct
+			if sc > leader_score:
+				leader_score = sc
+				leader_id = cid
+
+		var my_pct: float = float(shares_pct.get(player_id, 0.0))
+		result[rid] = {
+			"shares": shares_pct,
+			"player_pct": my_pct,
+			"leader_id": leader_id,
+			"leader_pct": float(shares_pct.get(leader_id, 0.0)),
+			"monopoly": my_pct >= 90.0,
+			"total_score": total_score,
+		}
+	return result
+
+
 static func get_building_cost_multiplier(country_id: String, state: Node) -> float:
 	var mods: Dictionary = compute_country_modifiers(country_id, state)
 	return clampf(1.0 + float(mods.get("building_cost", 0.0)), 0.4, 1.5)
@@ -372,13 +455,20 @@ static func get_diplomacy_cost_multiplier(country_id: String, state: Node) -> fl
 	return clampf(1.0 + float(mods.get("diplomacy_cost", 0.0)), 0.35, 1.5)
 
 
-static func compute_army_combat_multiplier(country_id: String, is_attacker: bool, subprovince: Dictionary, state: Node) -> float:
+static func compute_army_combat_multiplier(country_id: String, is_attacker: bool, subprovince: Dictionary, state: Node, army: Dictionary = {}) -> float:
 	var mods: Dictionary = compute_country_modifiers(country_id, state)
 	var mult: float = 1.0
 	mult += float(mods.get("army_power", 0.0))
 	mult += float(mods.get("total_army_power", 0.0))
 	mult += float(mods.get("field_battle_power", 0.0))
 	mult += float(mods.get("army_morale", 0.0)) * 0.5
+
+	var gid: String = str(army.get("general_id", ""))
+	if not gid.is_empty():
+		var generals: Variant = state.get("generals")
+		if typeof(generals) == TYPE_DICTIONARY and (generals as Dictionary).has(gid):
+			var gb: Dictionary = GeneralsSystem.get_general_bonuses((generals as Dictionary)[gid])
+			mult += float(gb.get("attack_bonus", 0.0)) if is_attacker else float(gb.get("defense_bonus", 0.0))
 
 	var bio_id: String = str(subprovince.get("dominant_biome", "mediterranean_hills"))
 	var bio_fx: Dictionary = GameData.get_biome(bio_id).get("effects", {})

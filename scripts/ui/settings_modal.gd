@@ -9,6 +9,7 @@ var _mode_opt: OptionButton
 var _scale_opt: OptionButton
 var _msaa_opt: OptionButton
 var _vsync_chk: CheckBox
+var _actual_res_lbl: Label
 
 
 func _ready() -> void:
@@ -59,7 +60,8 @@ func _build_ui() -> void:
 	hdr.add_child(title)
 
 	var x_btn := Button.new()
-	x_btn.text = "✕"
+	x_btn.text = "X"
+	x_btn.custom_minimum_size = Vector2(32, 32)
 	x_btn.pressed.connect(close)
 	hdr.add_child(x_btn)
 
@@ -106,6 +108,11 @@ func _build_ui() -> void:
 	_vsync_chk.text = "Вертикальная синхронизация (VSync)"
 	vbox.add_child(_vsync_chk)
 
+	_actual_res_lbl = Label.new()
+	_actual_res_lbl.theme_type_variation = &"MutedLabel"
+	_actual_res_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	vbox.add_child(_actual_res_lbl)
+
 	vbox.add_child(HSeparator.new())
 
 	var btn_row := HBoxContainer.new()
@@ -138,8 +145,11 @@ func _make_row(parent: VBoxContainer, label_text: String) -> HBoxContainer:
 
 func open() -> void:
 	_sync_from_settings()
+	var vp := get_viewport_rect().size
+	if vp.x > 0.0:
+		_panel.custom_minimum_size.x = clampf(520.0, 380.0, vp.x - 40.0)
 	visible = true
-	UIAnimator.animate_panel_in.call_deferred(_panel, Vector2(0.0, 14.0), 0.22)
+	UIAnimator.animate_panel_in.call_deferred(_panel, Vector2.ZERO, 0.20)
 
 
 func close() -> void:
@@ -159,6 +169,13 @@ func _sync_from_settings() -> void:
 	_scale_opt.select(best_scale_idx)
 	_msaa_opt.select(clampi(GameSettings.msaa_3d, 0, 2))
 	_vsync_chk.button_pressed = GameSettings.vsync
+	if _actual_res_lbl != null:
+		var win_sz: Vector2i = DisplayServer.window_get_size()
+		var scr_sz: Vector2i = DisplayServer.screen_get_size()
+		var txt: String = "Окно: %d×%d  |  Экран: %d×%d" % [win_sz.x, win_sz.y, scr_sz.x, scr_sz.y]
+		if GameSettings.window_mode != 0 and (win_sz.x < scr_sz.x or win_sz.y < scr_sz.y):
+			txt += "\nЕсли игра запущена во встроенном окне редактора Godot, отключите Embed Game (Run → Embed Game), чтобы открыть реальный полный экран."
+		_actual_res_lbl.text = txt
 
 
 func _on_apply_pressed() -> void:

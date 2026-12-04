@@ -47,7 +47,10 @@ func _ready() -> void:
 		)
 
 	if menu_panel != null:
-		UIAnimator.animate_panel_in.call_deferred(menu_panel, Vector2(0.0, 20.0), 0.35)
+		var vp := get_viewport_rect().size
+		if vp.x > 0.0:
+			menu_panel.custom_minimum_size.x = clampf(480.0, 340.0, vp.x - 48.0)
+		UIAnimator.animate_panel_in.call_deferred(menu_panel, Vector2.ZERO, 0.28)
 
 	if play_btn != null:
 		play_btn.pressed.connect(func() -> void:

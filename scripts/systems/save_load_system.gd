@@ -4,7 +4,7 @@ extends RefCounted
 ## Handles saving and loading full campaign state to/from user://saves/*.json.
 
 const SAVES_DIR := "user://saves"
-const SAVE_VERSION := 1
+const SAVE_VERSION := 2
 
 
 static func _ensure_dir() -> void:
@@ -47,11 +47,13 @@ static func save_game(slot_name: String, state: Node) -> Dictionary:
 		"current_year": int(state.get("current_year")),
 		"is_game_active": bool(state.get("is_game_active")),
 		"_next_army_seq": int(state.get("_next_army_seq")),
+		"_next_general_seq": int(state.get("_next_general_seq")),
 		"countries": state.get("countries"),
 		"province_owners": state.get("province_owners"),
 		"mini_province_owners": state.get("mini_province_owners"),
 		"mini_province_capture_progress": state.get("mini_province_capture_progress"),
 		"armies": state.get("armies"),
+		"generals": state.get("generals"),
 		"city_buildings": state.get("city_buildings"),
 		"city_construction_queue": state.get("city_construction_queue"),
 		"province_buildings": state.get("province_buildings"),
@@ -90,11 +92,13 @@ static func load_game(slot_name: String, state: Node) -> Dictionary:
 	state.set("player_country_id", str(data.get("player_country_id", "attica")))
 	state.set("is_game_active", bool(data.get("is_game_active", true)))
 	state.set("_next_army_seq", int(data.get("_next_army_seq", 1)))
+	state.set("_next_general_seq", int(data.get("_next_general_seq", 1)))
 	state.set("countries", (data.get("countries", {}) as Dictionary).duplicate(true))
 	state.set("province_owners", (data.get("province_owners", {}) as Dictionary).duplicate(true))
 	state.set("mini_province_owners", (data.get("mini_province_owners", {}) as Dictionary).duplicate(true))
 	state.set("mini_province_capture_progress", (data.get("mini_province_capture_progress", {}) as Dictionary).duplicate(true))
 	state.set("armies", (data.get("armies", {}) as Dictionary).duplicate(true))
+	state.set("generals", (data.get("generals", {}) as Dictionary).duplicate(true))
 	state.set("city_buildings", (data.get("city_buildings", {}) as Dictionary).duplicate(true))
 	state.set("city_construction_queue", (data.get("city_construction_queue", {}) as Dictionary).duplicate(true))
 	state.set("province_buildings", (data.get("province_buildings", {}) as Dictionary).duplicate(true))
@@ -112,9 +116,14 @@ static func load_game(slot_name: String, state: Node) -> Dictionary:
 
 	state.set("turn_events_log", (data.get("turn_events_log", []) as Array).duplicate(true))
 	state.set("battle_reports", (data.get("battle_reports", []) as Array).duplicate(true))
+	state.set("ai_turn_actions", [])
 	state.set("is_dirty_unsaved", false)
+	if state.has_method("ensure_all_countries_senate"):
+		state.call("ensure_all_countries_senate")
 
 	state.emit_signal("armies_updated")
+	if state.has_signal("generals_updated"):
+		state.emit_signal("generals_updated")
 	state.emit_signal("fog_updated")
 	state.emit_signal("turn_changed", int(state.get("current_turn")), int(state.get("current_year")))
 	return {"ok": true, "slot": str(data.get("slot", slot_name))}

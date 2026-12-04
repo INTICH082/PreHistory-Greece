@@ -137,7 +137,7 @@ static func render_laws(body: VBoxContainer, emit_toast: Callable) -> void:
 
 			var btn := Button.new()
 			if is_cur:
-				btn.text = "✓ Принято"
+				btn.text = "Действует"
 				btn.disabled = true
 			else:
 				btn.text = "Принять (%d Вл.)" % cost
@@ -153,17 +153,4 @@ static func render_laws(body: VBoxContainer, emit_toast: Callable) -> void:
 
 
 static func format_modifiers_bbcode(buffs: Dictionary, debuffs: Dictionary) -> String:
-	var parts: PackedStringArray = PackedStringArray()
-	for k in buffs.keys():
-		parts.append("[color=#5cba86]+ %s: %s[/color]" % [str(k), _fmt_val(buffs[k])])
-	for k in debuffs.keys():
-		parts.append("[color=#d96b64]- %s: %s[/color]" % [str(k), _fmt_val(debuffs[k])])
-	return "\n".join(parts) if not parts.is_empty() else "[color=#9aa3ad]Без модификаторов[/color]"
-
-
-static func _fmt_val(v: Variant) -> String:
-	if typeof(v) == TYPE_FLOAT or typeof(v) == TYPE_INT:
-		var fv: float = float(v)
-		if absf(fv) <= 2.0 and fv != 0.0:
-			return "%+.0f%%" % (fv * 100.0)
-	return str(v)
+	return UiText.format_modifiers_bbcode(buffs, debuffs)

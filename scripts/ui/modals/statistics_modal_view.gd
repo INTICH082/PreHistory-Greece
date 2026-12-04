@@ -127,7 +127,9 @@ static func render(
 
 		var nm := Label.new()
 		nm.custom_minimum_size = Vector2(150, 0)
-		nm.text = str(r["name"]) + (" ★" if is_player else "")
+		nm.text = str(r["name"]) + (" (Вы)" if is_player else "")
+		if is_player:
+			nm.modulate = Color(0.95, 0.85, 0.55)
 		hb.add_child(nm)
 
 		var bar := ProgressBar.new()

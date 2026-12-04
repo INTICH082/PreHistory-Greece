@@ -51,14 +51,31 @@ func _ready() -> void:
 		start_map_btn.pressed.connect(_on_start_map_pressed)
 
 	_select_country("attica")
+	_on_viewport_resized()
+	if get_viewport() != null:
+		get_viewport().size_changed.connect(_on_viewport_resized)
 	_animate_intro()
 
 
+func _on_viewport_resized() -> void:
+	if get_viewport() == null:
+		return
+	var vp := get_viewport().get_visible_rect().size
+	if vp.x <= 0.0:
+		return
+	if country_list_panel != null:
+		country_list_panel.custom_minimum_size.x = clampf(vp.x * 0.21, 236.0, 350.0)
+	if dossier_panel != null:
+		dossier_panel.custom_minimum_size.x = clampf(vp.x * 0.26, 300.0, 440.0)
+	_update_capital_marker_pos.call_deferred()
+	_update_map_country_labels.call_deferred()
+
+
 func _animate_intro() -> void:
-	UIAnimator.animate_panel_in.call_deferred(header_panel, Vector2(0.0, -14.0), 0.30, 0.0)
-	UIAnimator.animate_panel_in.call_deferred(country_list_panel, Vector2(-20.0, 0.0), 0.34, 0.04)
-	UIAnimator.animate_panel_in.call_deferred(map_panel, Vector2(0.0, 14.0), 0.34, 0.06)
-	UIAnimator.animate_panel_in.call_deferred(dossier_panel, Vector2(20.0, 0.0), 0.34, 0.08)
+	UIAnimator.animate_panel_in.call_deferred(header_panel, Vector2.ZERO, 0.24, 0.0)
+	UIAnimator.animate_panel_in.call_deferred(country_list_panel, Vector2.ZERO, 0.26, 0.03)
+	UIAnimator.animate_panel_in.call_deferred(map_panel, Vector2.ZERO, 0.26, 0.05)
+	UIAnimator.animate_panel_in.call_deferred(dossier_panel, Vector2.ZERO, 0.26, 0.07)
 
 
 func _load_json(path: String) -> Dictionary:
@@ -155,15 +172,66 @@ func _build_map_country_labels() -> void:
 func _update_map_country_labels() -> void:
 	if map_canvas == null or map_canvas.size.x <= 1.0:
 		return
+	var canvas_sz: Vector2 = map_canvas.size
+	var fsize: int = 10 if canvas_sz.x < 460.0 else 12
+	var placed: Array[Rect2] = []
+
+	# Reserve CapitalMarker box first so country labels never collide with selected capital badge
+	if capital_marker != null and capital_marker.visible:
+		var cap_sz: Vector2 = capital_marker.get_combined_minimum_size()
+		placed.append(Rect2(capital_marker.position - Vector2(4, 4), cap_sz + Vector2(8, 8)))
+
+	var pids: Array[String] = []
 	for pid_var in _map_country_labels.keys():
-		var pid: String = str(pid_var)
-		var lbl: Label = _map_country_labels[pid_var] as Label
+		pids.append(str(pid_var))
+	pids.sort_custom(func(a: String, b: String) -> bool:
+		return a == "attica" or a < b
+	)
+
+	var offsets := [
+		Vector2(0, 0),
+		Vector2(0, -14),
+		Vector2(0, 14),
+		Vector2(-16, -8),
+		Vector2(16, -8),
+		Vector2(-16, 12),
+		Vector2(16, 12),
+	]
+
+	for pid in pids:
+		var lbl: Label = _map_country_labels[pid] as Label
 		if lbl == null:
 			continue
+		if pid == _selected_country_id:
+			lbl.visible = false
+			continue
+		lbl.add_theme_font_size_override("font_size", fsize)
+		lbl.add_theme_color_override("font_color", Color(0.92, 0.90, 0.84, 0.92))
 		var uv: Vector2 = _capitals_uv.get(pid, Vector2(0.5, 0.5))
-		lbl.visible = (pid != _selected_country_id)
-		lbl.add_theme_color_override("font_color", Color(0.92, 0.90, 0.84, 0.9))
-		lbl.position = Vector2(uv.x * map_canvas.size.x, uv.y * map_canvas.size.y) - Vector2(lbl.size.x * 0.5, 18.0)
+		var base_center := Vector2(uv.x * canvas_sz.x, uv.y * canvas_sz.y) - Vector2(0.0, 12.0)
+		var lsz: Vector2 = lbl.get_combined_minimum_size()
+
+		var chosen_ok := false
+		var chosen_pos := Vector2.ZERO
+		for off in offsets:
+			var cand_pos: Vector2 = base_center + off - lsz * 0.5
+			cand_pos.x = clampf(cand_pos.x, 4.0, maxf(4.0, canvas_sz.x - lsz.x - 4.0))
+			cand_pos.y = clampf(cand_pos.y, 4.0, maxf(4.0, canvas_sz.y - lsz.y - 4.0))
+			var cand_r := Rect2(cand_pos - Vector2(3, 2), lsz + Vector2(6, 4))
+			var overlap := false
+			for pr in placed:
+				if cand_r.intersects(pr):
+					overlap = true
+					break
+			if not overlap:
+				chosen_pos = cand_pos
+				placed.append(cand_r)
+				chosen_ok = true
+				break
+
+		lbl.visible = chosen_ok
+		if chosen_ok:
+			lbl.position = chosen_pos
 
 
 func _sample_territory_nid_at_uv(uv: Vector2) -> int:
@@ -295,9 +363,13 @@ func _update_capital_marker_pos() -> void:
 	if marker_flag != null:
 		marker_flag.texture = GameAssets.get_country_flag(_selected_country_id)
 	if marker_name != null:
-		marker_name.text = "★ %s" % str(prov.get("capital", _selected_country_id))
+		marker_name.text = str(prov.get("capital", _selected_country_id))
 	var pos: Vector2 = Vector2(uv.x * map_canvas.size.x, uv.y * map_canvas.size.y)
-	capital_marker.position = pos - Vector2(capital_marker.size.x * 0.5, capital_marker.size.y + 8.0)
+	var m_sz: Vector2 = capital_marker.get_combined_minimum_size()
+	capital_marker.position = Vector2(
+		clampf(pos.x - m_sz.x * 0.5, 4.0, maxf(4.0, map_canvas.size.x - m_sz.x - 4.0)),
+		clampf(pos.y - m_sz.y - 8.0, 4.0, maxf(4.0, map_canvas.size.y - m_sz.y - 4.0))
+	)
 
 
 func _refresh_dossier(country_id: String) -> void:
@@ -362,7 +434,7 @@ func _refresh_dossier(country_id: String) -> void:
 		var c: Dictionary = c_var
 		var slots: int = int(c.get("slots", 3))
 		total_slots += slots
-		var role: String = "★ Столица" if bool(c.get("is_capital", false)) else "Полис"
+		var role: String = "Столица" if bool(c.get("is_capital", false)) else "Полис"
 		var coast: String = "Прибрежный" if bool(c.get("is_coastal", false)) else "Внутренний"
 		city_lines.append("• [b]%s[/b] (%s, %s, %d сл.)" % [str(c.get("name", "")), role, coast, slots])
 	cities_label.text = "[b]Города (%d) • Всего слотов: %d[/b]\n%s" % [

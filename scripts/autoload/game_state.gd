@@ -9,6 +9,8 @@ signal city_updated(city_id: String)
 signal country_updated(country_id: String)
 signal mini_province_captured(sub_id: String, old_owner: String, new_owner: String)
 signal armies_updated()
+signal generals_updated()
+signal senate_updated(country_id: String)
 signal fog_updated()
 signal battle_resolved(report: Dictionary)
 signal turn_events_updated(events: Array)
@@ -32,6 +34,9 @@ var mini_province_capture_progress: Dictionary = {}
 ## Войска (Total War-модели армий с разделением): army_id -> Dictionary
 var armies: Dictionary = {}
 var _next_army_seq: int = 1
+## Полководцы (стратеги/полемархи): general_id -> Dictionary
+var generals: Dictionary = {}
+var _next_general_seq: int = 1
 ## Постройки в городах: city_id -> { building_id -> level }
 var city_buildings: Dictionary = {}
 ## Очередь строительства в городах: city_id -> { "building_id": String, "target_level": int, "turns_left": int }
@@ -44,9 +49,10 @@ var active_wars: Array = []
 var trade_deals: Array = []
 ## Исследованные провинции (туман войны): country_id -> Array[String]
 var explored_provinces: Dictionary = {}
-## Журнал событий последнего хода и отчёты о битвах
+## Журнал событий последнего хода, отчёты о битвах и действия ИИ за последний ход
 var turn_events_log: Array = []
 var battle_reports: Array = []
+var ai_turn_actions: Array[Dictionary] = []
 
 var _shared_road_network: RoadNetworkType
 
@@ -71,6 +77,8 @@ func start_new_game(chosen_country_id: String) -> void:
 	mini_province_capture_progress.clear()
 	armies.clear()
 	_next_army_seq = 1
+	generals.clear()
+	_next_general_seq = 1
 	city_buildings.clear()
 	city_construction_queue.clear()
 	province_buildings.clear()
@@ -79,6 +87,7 @@ func start_new_game(chosen_country_id: String) -> void:
 	explored_provinces.clear()
 	turn_events_log.clear()
 	battle_reports.clear()
+	ai_turn_actions.clear()
 
 	for prov_var in GameData.provinces:
 		var prov: Dictionary = prov_var
@@ -191,8 +200,46 @@ func _create_initial_country_state(prov: Dictionary) -> Dictionary:
 		"researched_techs": [],
 		"current_tech_id": "",
 		"current_tech_progress": 0,
-		"relations": {}
+		"relations": {},
+		"senate": _create_initial_senate_state(prov),
 	}
+
+
+func _create_initial_senate_state(prov: Dictionary) -> Dictionary:
+	var pop: Dictionary = prov.get("starting_population", {})
+	var sen_total: int = maxi(30, int(pop.get("senators", 180)))
+	var gov: String = str(prov.get("starting_government", "monarchy"))
+	var a_pct: float = 0.45 if gov == "oligarchy" else (0.28 if gov == "democracy" else 0.35)
+	var p_pct: float = 0.42 if str(prov.get("id", "")) in ["sparta", "macedonia", "argolis"] else 0.32
+	var a_seats: int = int(round(float(sen_total) * a_pct))
+	var p_seats: int = int(round(float(sen_total) * p_pct))
+	var ph_seats: int = maxi(5, sen_total - a_seats - p_seats)
+	return {
+		"mood": 68.0,
+		"factions": {
+			"aristocrats": a_seats,
+			"polemarchs": p_seats,
+			"philosophers": ph_seats,
+		},
+		"speech_cooldown": 0,
+		"subsidy_cooldown": 0,
+		"mood_notes": ["Стабильный совет на старте кампании"],
+	}
+
+
+func ensure_country_senate(country_id: String) -> Dictionary:
+	var c: Dictionary = countries.get(country_id, {})
+	if c.is_empty():
+		return {}
+	if not c.has("senate") or typeof(c["senate"]) != TYPE_DICTIONARY:
+		var prov: Dictionary = GameData.get_province(country_id)
+		c["senate"] = _create_initial_senate_state(prov)
+	return c["senate"] as Dictionary
+
+
+func ensure_all_countries_senate() -> void:
+	for cid_var in countries.keys():
+		ensure_country_senate(str(cid_var))
 
 
 func _push_turn_event(category: String, text: String) -> void:
@@ -210,14 +257,18 @@ func end_player_turn() -> void:
 
 	turn_events_log.clear()
 	battle_reports.clear()
+	ai_turn_actions.clear()
 
 	# Ход 14 ИИ-противников
 	for cid_var in countries.keys():
 		var cid: String = str(cid_var)
 		if cid != player_country_id:
-			_process_ai_turn(cid)
+			var act: Dictionary = _process_ai_turn(cid)
+			if not act.is_empty() and not ModifierEngine.get_owned_subprovinces(cid, self).is_empty():
+				ai_turn_actions.append(act)
 
 	_apply_turn_economy()
+	_update_country_senates_end_of_turn()
 	_advance_trade_deals()
 	_advance_city_constructions()
 	_advance_army_marches_and_captures()
@@ -319,8 +370,145 @@ func _sync_province_building_aggregate(city_id: String, bld_id: String, level: i
 	province_buildings[pid] = pmap
 
 
-func _process_ai_turn(country_id: String) -> void:
-	AIController.process_ai_turn(country_id, self)
+func _process_ai_turn(country_id: String) -> Dictionary:
+	return AIController.process_ai_turn(country_id, self)
+
+
+func _update_country_senates_end_of_turn() -> void:
+	for cid_var in countries.keys():
+		var cid: String = str(cid_var)
+		if ModifierEngine.get_owned_subprovinces(cid, self).is_empty():
+			continue
+		var c: Dictionary = countries[cid]
+		var sen: Dictionary = ensure_country_senate(cid)
+		var mods: Dictionary = ModifierEngine.compute_country_modifiers(cid, self)
+		var laws_map: Dictionary = c.get("laws", {})
+		var tax: String = str(laws_map.get("taxation", "balanced_taxes"))
+		var pop: Dictionary = c.get("population", {})
+		var cit: float = maxf(1.0, float(pop.get("citizens", 1)))
+		var slv: float = float(pop.get("slaves_foreigners", 0))
+		var slv_ratio: float = slv / cit
+
+		var target_mood: float = 64.0
+		var notes: Array[String] = []
+		if tax == "low_taxes":
+			target_mood += 10.0
+			notes.append("+10 низкие налоги")
+		elif tax == "high_taxes":
+			target_mood -= 12.0
+			notes.append("-12 высокие налоги")
+		if slv_ratio > 0.35:
+			var pen: float = clampf((slv_ratio - 0.35) * 35.0, 2.0, 16.0)
+			target_mood -= pen
+			notes.append("-%d избыток рабов" % int(round(pen)))
+		var at_war_cnt: int = 0
+		for w_var in active_wars:
+			var w: Dictionary = w_var
+			if str(w.get("attacker", "")) == cid or str(w.get("defender", "")) == cid:
+				at_war_cnt += 1
+		if at_war_cnt > 0:
+			var wpen: float = float(at_war_cnt) * 4.0 * (1.0 - clampf(float(mods.get("war_stability", 0.0)), 0.0, 0.5))
+			target_mood -= wpen
+			notes.append("-%d военная нагрузка" % int(round(wpen)))
+		var sen_boost: float = float(mods.get("senator_buff_multiplier", 0.0)) * 22.0
+		if sen_boost > 0.5:
+			target_mood += sen_boost
+			notes.append("+%d Булевтерий и риторика" % int(round(sen_boost)))
+
+		var cur_mood: float = float(sen.get("mood", 65.0))
+		sen["mood"] = clampf(lerpf(cur_mood, clampf(target_mood, 15.0, 98.0), 0.35), 10.0, 100.0)
+		sen["speech_cooldown"] = maxi(0, int(sen.get("speech_cooldown", 0)) - 1)
+		sen["subsidy_cooldown"] = maxi(0, int(sen.get("subsidy_cooldown", 0)) - 1)
+		sen["mood_notes"] = notes
+
+		# Keep faction seats synced to total senators
+		var total_sen: int = maxi(30, int(pop.get("senators", 180)))
+		var facs: Dictionary = sen.get("factions", {})
+		var fa: float = maxf(1.0, float(facs.get("aristocrats", 60)))
+		var fp: float = maxf(1.0, float(facs.get("polemarchs", 60)))
+		var fph: float = maxf(1.0, float(facs.get("philosophers", 60)))
+		var fsum: float = fa + fp + fph
+		var na: int = int(round((fa / fsum) * float(total_sen)))
+		var np: int = int(round((fp / fsum) * float(total_sen)))
+		facs["aristocrats"] = na
+		facs["polemarchs"] = np
+		facs["philosophers"] = maxi(1, total_sen - na - np)
+		sen["factions"] = facs
+		c["senate"] = sen
+
+
+func senate_deliver_speech(country_id: String) -> Dictionary:
+	var c: Dictionary = countries.get(country_id, {})
+	if c.is_empty():
+		return {"ok": false, "reason": "Держава не найдена"}
+	var sen: Dictionary = ensure_country_senate(country_id)
+	if int(sen.get("speech_cooldown", 0)) > 0:
+		return {"ok": false, "reason": "Выступление доступно через %d х." % int(sen["speech_cooldown"])}
+	var res: Dictionary = c.get("resources", {})
+	var cost: float = 15.0
+	if float(res.get("influence", 0.0)) < cost:
+		return {"ok": false, "reason": "Нужно 15 Влияния"}
+	res["influence"] = float(res.get("influence", 0.0)) - cost
+	sen["mood"] = minf(100.0, float(sen.get("mood", 65.0)) + 16.0)
+	sen["speech_cooldown"] = 4
+	is_dirty_unsaved = true
+	senate_updated.emit(country_id)
+	country_updated.emit(country_id)
+	return {"ok": true}
+
+
+func senate_support_faction(country_id: String, faction_id: String) -> Dictionary:
+	var c: Dictionary = countries.get(country_id, {})
+	if c.is_empty():
+		return {"ok": false, "reason": "Держава не найдена"}
+	var sen: Dictionary = ensure_country_senate(country_id)
+	if int(sen.get("subsidy_cooldown", 0)) > 0:
+		return {"ok": false, "reason": "Поддержка фракции доступна через %d х." % int(sen["subsidy_cooldown"])}
+	var res: Dictionary = c.get("resources", {})
+	var cost: float = 45.0
+	if float(res.get("treasury", 0.0)) < cost:
+		return {"ok": false, "reason": "Нужно 45 Казны"}
+	var facs: Dictionary = sen.get("factions", {})
+	if not facs.has(faction_id):
+		return {"ok": false, "reason": "Неизвестная фракция"}
+	res["treasury"] = float(res.get("treasury", 0.0)) - cost
+	var shift: int = maxi(8, int(round(float(c.get("population", {}).get("senators", 180)) * 0.08)))
+	for fk in facs.keys():
+		if str(fk) == faction_id:
+			facs[fk] = int(facs[fk]) + shift
+		else:
+			facs[fk] = maxi(10, int(facs[fk]) - int(shift / 2))
+	sen["factions"] = facs
+	sen["mood"] = minf(100.0, float(sen.get("mood", 65.0)) + 8.0)
+	sen["subsidy_cooldown"] = 3
+	is_dirty_unsaved = true
+	senate_updated.emit(country_id)
+	country_updated.emit(country_id)
+	return {"ok": true}
+
+
+func senate_summon_census(country_id: String) -> Dictionary:
+	var c: Dictionary = countries.get(country_id, {})
+	if c.is_empty():
+		return {"ok": false, "reason": "Держава не найдена"}
+	var researched: Array = c.get("researched_techs", [])
+	if not researched.has("pol_03_census"):
+		return {"ok": false, "reason": "Требуется технология «Учёт населения и ценз»"}
+	var res: Dictionary = c.get("resources", {})
+	if float(res.get("influence", 0.0)) < 20.0:
+		return {"ok": false, "reason": "Нужно 20 Влияния"}
+	var pop: Dictionary = c.get("population", {})
+	if int(pop.get("citizens", 0)) < 2000:
+		return {"ok": false, "reason": "Недостаточно граждан для пополнения Буле"}
+	res["influence"] = float(res.get("influence", 0.0)) - 20.0
+	pop["citizens"] = int(pop["citizens"]) - 400
+	pop["senators"] = int(pop.get("senators", 180)) + 25
+	c["population"] = pop
+	ensure_country_senate(country_id)
+	is_dirty_unsaved = true
+	senate_updated.emit(country_id)
+	country_updated.emit(country_id)
+	return {"ok": true}
 
 
 func format_year(year: int) -> String:
@@ -458,6 +646,7 @@ func start_construction_in_city(country_id: String, city_id: String, building_id
 		"building_id": building_id,
 		"target_level": target_level,
 		"turns_left": build_turns,
+		"total_turns": build_turns,
 		"refund_treasury": int(round(cost_t * 0.75)),
 		"refund_production": int(round(cost_p * 0.75)),
 	}
@@ -987,7 +1176,11 @@ func _init_starting_armies() -> void:
 		if cap_sub.is_empty():
 			continue
 		var cap_name: String = str(cap_sub.get("name", cid))
-		_spawn_army_internal(cid, str(cap_sub["id"]), 1000, "Войско (%s)" % cap_name, Vector2.ZERO)
+		var army_entry: Dictionary = _spawn_army_internal(cid, str(cap_sub["id"]), 1000, "Войско (%s)" % cap_name, Vector2.ZERO)
+		var g_entry: Dictionary = GeneralsSystem.create_starting_general(cid, _next_general_seq)
+		_next_general_seq += 1
+		generals[str(g_entry["id"])] = g_entry
+		assign_general_to_army(cid, str(g_entry["id"]), str(army_entry["id"]), true)
 
 
 func _spawn_army_internal(country_id: String, sub_id: String, strength: int, army_name: String, uv_offset: Vector2) -> Dictionary:
@@ -1006,9 +1199,102 @@ func _spawn_army_internal(country_id: String, sub_id: String, strength: int, arm
 		"moves_left": 2,
 		"max_moves": 2,
 		"route_nodes": [],
+		"general_id": "",
 	}
 	armies[aid] = entry
 	return entry
+
+
+func get_country_generals(country_id: String) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	for gid_var in generals.keys():
+		var g: Dictionary = generals[gid_var]
+		if str(g.get("country_id", "")) == country_id:
+			out.append(g)
+	return out
+
+
+func get_army_general(army_id: String) -> Dictionary:
+	var a: Dictionary = armies.get(army_id, {})
+	if a.is_empty():
+		return {}
+	var gid: String = str(a.get("general_id", ""))
+	if gid.is_empty():
+		return {}
+	return generals.get(gid, {})
+
+
+func recruit_general(country_id: String) -> Dictionary:
+	var country: Dictionary = countries.get(country_id, {})
+	if country.is_empty():
+		return {"ok": false, "reason": "Держава не найдена"}
+	var res: Dictionary = country.get("resources", {})
+	var cost_t: float = 80.0
+	var cost_inf: float = 25.0
+	if float(res.get("treasury", 0.0)) < cost_t:
+		return {"ok": false, "reason": "Нужно 80 Казны"}
+	if float(res.get("influence", 0.0)) < cost_inf:
+		return {"ok": false, "reason": "Нужно 25 Влияния"}
+	res["treasury"] = float(res.get("treasury", 0.0)) - cost_t
+	res["influence"] = float(res.get("influence", 0.0)) - cost_inf
+
+	var g_entry: Dictionary = GeneralsSystem.create_random_general(country_id, _next_general_seq)
+	_next_general_seq += 1
+	generals[str(g_entry["id"])] = g_entry
+	is_dirty_unsaved = true
+	generals_updated.emit()
+	country_updated.emit(country_id)
+	return {"ok": true, "general": g_entry}
+
+
+func assign_general_to_army(country_id: String, general_id: String, army_id: String, silent: bool = false) -> Dictionary:
+	if not generals.has(general_id) or not armies.has(army_id):
+		return {"ok": false, "reason": "Полководец или отряд не найден"}
+	var g: Dictionary = generals[general_id]
+	var a: Dictionary = armies[army_id]
+	if str(g.get("country_id", "")) != country_id or str(a.get("country_id", "")) != country_id:
+		return {"ok": false, "reason": "Несовпадение державы"}
+
+	# Unassign this general from previous army
+	var prev_aid: String = str(g.get("army_id", ""))
+	if not prev_aid.is_empty() and armies.has(prev_aid):
+		(armies[prev_aid] as Dictionary)["general_id"] = ""
+
+	# Unassign previous general from target army
+	var prev_gid: String = str(a.get("general_id", ""))
+	if not prev_gid.is_empty() and generals.has(prev_gid):
+		(generals[prev_gid] as Dictionary)["army_id"] = ""
+
+	g["army_id"] = army_id
+	a["general_id"] = general_id
+	var gb: Dictionary = GeneralsSystem.get_general_bonuses(g)
+	var base_m: int = int(a.get("max_moves", 2))
+	var bonus_m: int = int(gb.get("speed_bonus", 0))
+	if bonus_m > 0 and base_m < 2 + bonus_m:
+		a["max_moves"] = base_m + bonus_m
+		a["moves_left"] = int(a.get("moves_left", 0)) + bonus_m
+
+	if not silent:
+		is_dirty_unsaved = true
+		generals_updated.emit()
+		armies_updated.emit()
+	return {"ok": true}
+
+
+func unassign_general(country_id: String, general_id: String) -> Dictionary:
+	if not generals.has(general_id):
+		return {"ok": false, "reason": "Полководец не найден"}
+	var g: Dictionary = generals[general_id]
+	if str(g.get("country_id", "")) != country_id:
+		return {"ok": false, "reason": "Несовпадение державы"}
+	var aid: String = str(g.get("army_id", ""))
+	if not aid.is_empty() and armies.has(aid):
+		(armies[aid] as Dictionary)["general_id"] = ""
+	g["army_id"] = ""
+	is_dirty_unsaved = true
+	generals_updated.emit()
+	armies_updated.emit()
+	return {"ok": true}
 
 
 func get_subprovince_owner(sub_id: String) -> String:
@@ -1093,6 +1379,9 @@ func disband_army(army_id: String) -> Dictionary:
 	var army: Dictionary = armies[army_id]
 	var cid: String = str(army.get("country_id", ""))
 	var str_val: int = int(army.get("strength", 0))
+	var gid: String = str(army.get("general_id", ""))
+	if not gid.is_empty() and generals.has(gid):
+		(generals[gid] as Dictionary)["army_id"] = ""
 	armies.erase(army_id)
 	var country: Dictionary = countries.get(cid, {})
 	if not country.is_empty():
@@ -1101,6 +1390,7 @@ func disband_army(army_id: String) -> Dictionary:
 		country["population"] = pop
 	is_dirty_unsaved = true
 	armies_updated.emit()
+	generals_updated.emit()
 	country_updated.emit(cid)
 	return {"ok": true}
 
@@ -1144,9 +1434,17 @@ func merge_armies(army_id_a: String, army_id_b: String) -> Dictionary:
 		return {"ok": false, "reason": "Армии должны находиться в одной мини-провинции"}
 	a["strength"] = int(a.get("strength", 0)) + int(b.get("strength", 0))
 	a["moves_left"] = mini(int(a.get("moves_left", 0)), int(b.get("moves_left", 0)))
+	var b_gid: String = str(b.get("general_id", ""))
+	if not b_gid.is_empty() and generals.has(b_gid):
+		if str(a.get("general_id", "")).is_empty():
+			a["general_id"] = b_gid
+			(generals[b_gid] as Dictionary)["army_id"] = army_id_a
+		else:
+			(generals[b_gid] as Dictionary)["army_id"] = ""
 	armies.erase(army_id_b)
 	is_dirty_unsaved = true
 	armies_updated.emit()
+	generals_updated.emit()
 	return {"ok": true, "merged": a}
 
 
@@ -1249,6 +1547,9 @@ func _advance_army_marches_and_captures() -> void:
 		var cid: String = str(army.get("country_id", ""))
 		var mods: Dictionary = ModifierEngine.compute_country_modifiers(cid, self)
 		var speed_bonus: int = 1 if float(mods.get("army_movement_speed", 0.0)) >= 0.20 else 0
+		var gid: String = str(army.get("general_id", ""))
+		if not gid.is_empty() and generals.has(gid):
+			speed_bonus += int(GeneralsSystem.get_general_bonuses(generals[gid]).get("speed_bonus", 0))
 		var max_m: int = 2 + speed_bonus
 		army["max_moves"] = max_m
 
@@ -1326,14 +1627,14 @@ func _resolve_subprovince_battles_and_captures() -> void:
 			for d in defenders:
 				var d_str: int = int(d.get("strength", 0))
 				pre_def_str += d_str
-				def_power += float(d_str) * ModifierEngine.compute_army_combat_multiplier(str(d.get("country_id", "")), false, sub, self)
+				def_power += float(d_str) * ModifierEngine.compute_army_combat_multiplier(str(d.get("country_id", "")), false, sub, self, d)
 
 			var pre_att_str: int = 0
 			var att_power: float = 0.0
 			for inv in invaders:
 				var i_str: int = int(inv.get("strength", 0))
 				pre_att_str += i_str
-				att_power += float(i_str) * ModifierEngine.compute_army_combat_multiplier(str(inv.get("country_id", "")), true, sub, self)
+				att_power += float(i_str) * ModifierEngine.compute_army_combat_multiplier(str(inv.get("country_id", "")), true, sub, self, inv)
 
 			var atk_cid: String = str(invaders[0].get("country_id", ""))
 			var def_cid: String = str(defenders[0].get("country_id", ""))
@@ -1348,11 +1649,19 @@ func _resolve_subprovince_battles_and_captures() -> void:
 				var cas_red: float = clampf(float(atk_mods.get("citizen_casualty_reduction", 0.0)), 0.0, 0.5)
 				var loss_ratio: float = clampf((def_power / maxf(att_power, 1.0)) * 0.65 * (1.0 - cas_red), 0.08, 0.82)
 				for d in defenders:
+					var dgid: String = str(d.get("general_id", ""))
+					if not dgid.is_empty() and generals.has(dgid):
+						(generals[dgid] as Dictionary)["army_id"] = ""
 					armies.erase(str(d["id"]))
 				for inv in invaders:
 					var rem: int = maxi(50, int(round(float(inv.get("strength", 0)) * (1.0 - loss_ratio))))
 					inv["strength"] = rem
 					post_att_str += rem
+					var igid: String = str(inv.get("general_id", ""))
+					if not igid.is_empty() and generals.has(igid):
+						var gdict: Dictionary = generals[igid]
+						gdict["battles_won"] = int(gdict.get("battles_won", 0)) + 1
+						GeneralsSystem.grant_xp(gdict, 25)
 				defenders.clear()
 				DiplomacyWarSystem.add_war_score(atk_cid, def_cid, 12, self)
 			else:
@@ -1360,11 +1669,19 @@ func _resolve_subprovince_battles_and_captures() -> void:
 				var cas_red: float = clampf(float(def_mods.get("citizen_casualty_reduction", 0.0)), 0.0, 0.5)
 				var loss_ratio: float = clampf((att_power / maxf(def_power, 1.0)) * 0.65 * (1.0 - cas_red), 0.08, 0.82)
 				for inv in invaders:
+					var igid: String = str(inv.get("general_id", ""))
+					if not igid.is_empty() and generals.has(igid):
+						(generals[igid] as Dictionary)["army_id"] = ""
 					armies.erase(str(inv["id"]))
 				for d in defenders:
 					var rem: int = maxi(50, int(round(float(d.get("strength", 0)) * (1.0 - loss_ratio))))
 					d["strength"] = rem
 					post_def_str += rem
+					var dgid: String = str(d.get("general_id", ""))
+					if not dgid.is_empty() and generals.has(dgid):
+						var gdict: Dictionary = generals[dgid]
+						gdict["battles_won"] = int(gdict.get("battles_won", 0)) + 1
+						GeneralsSystem.grant_xp(gdict, 25)
 				invaders.clear()
 				DiplomacyWarSystem.add_war_score(def_cid, atk_cid, 12, self)
 

@@ -70,19 +70,21 @@ func setup(
 			refresh()
 		)
 	if btn_war != null:
+		btn_war.theme_type_variation = &"DangerButton"
 		btn_war.pressed.connect(func() -> void:
 			if selected_foreign_id.is_empty():
 				return
 			var cname: String = str(GameData.get_province(selected_foreign_id).get("country_name", selected_foreign_id))
+			var on_war := func() -> void:
+				var res: Dictionary = GameState.declare_war(GameState.player_country_id, selected_foreign_id)
+				_emit_toast.call("Объявлена война!" if bool(res.get("ok", false)) else str(res.get("reason", "")), not bool(res.get("ok", false)))
+				refresh()
 			_ask_confirm.call(
 				"Объявление войны",
 				"Объявить войну державе [b]%s[/b]? Её союзники могут вступить в войну." % cname,
-				func() -> void:
-					var res: Dictionary = GameState.declare_war(GameState.player_country_id, selected_foreign_id)
-					_emit_toast.call("Объявлена война!" if bool(res.get("ok", false)) else str(res.get("reason", "")), not bool(res.get("ok", false)))
-					refresh()
-				,
-				"Объявить войну"
+				on_war,
+				"Объявить войну",
+				true
 			)
 		)
 	if btn_open_dip != null:
@@ -93,7 +95,7 @@ func setup(
 		var fv: VBoxContainer = btn_open_dip.get_parent() as VBoxContainer
 		if fv != null:
 			foreign_march_btn = Button.new()
-			foreign_march_btn.text = "⚔ Марш выбранной армии сюда"
+			foreign_march_btn.text = "Марш выбранного отряда сюда"
 			foreign_march_btn.theme_type_variation = &"PrimaryButton"
 			foreign_march_btn.visible = false
 			foreign_march_btn.pressed.connect(func() -> void:
@@ -142,8 +144,8 @@ func refresh() -> void:
 	if foreign_prov_sub != null:
 		foreign_prov_sub.text = "%s • %s" % [str(prov.get("province_name", "")), str(gov.get("name", ""))]
 
-	var status_str: String = "[color=#d96b64]⚔ Война (%+d%%)[/color]" % DiplomacyWarSystem.get_war_score_for(player_id, selected_foreign_id, GameState) if at_war else ("[color=#5cba86]★ Союзник[/color]" if allied else "Нейтралитет")
-	var rel_col: String = "#5cba86" if rel >= 20 else ("#d96b64" if rel <= -20 else "#e8c97e")
+	var status_str: String = "[color=%s]Война (%+d%%)[/color]" % [UiText.COL_DANGER, DiplomacyWarSystem.get_war_score_for(player_id, selected_foreign_id, GameState)] if at_war else ("[color=%s]Союзник[/color]" % UiText.COL_GOOD if allied else "Нейтралитет")
+	var rel_col: String = UiText.COL_GOOD if rel >= 20 else (UiText.COL_DANGER if rel <= -20 else UiText.COL_GOLD)
 	var sub_txt: String = ""
 	if not selected_subprovince_id.is_empty():
 		var sub_d: Dictionary = GameData.get_subprovince(selected_subprovince_id)
@@ -151,7 +153,7 @@ func refresh() -> void:
 		var cap_st: Dictionary = GameState.get_subprovince_capture_state(selected_subprovince_id)
 		var siege_str: String = ""
 		if not cap_st.is_empty():
-			siege_str = " | [color=#facc15]Осада: %d/%d ход.[/color]" % [int(cap_st.get("turns", 0)), req_t]
+			siege_str = " | [color=%s]Осада: %d/%d ход.[/color]" % [UiText.COL_WARN, int(cap_st.get("turns", 0)), req_t]
 		sub_txt = "\nОбласть: [b]%s[/b] (захват: %d х.)%s" % [str(sub_d.get("name", selected_subprovince_id)), req_t, siege_str]
 
 	if foreign_info_label != null:

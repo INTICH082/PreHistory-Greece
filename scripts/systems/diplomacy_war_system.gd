@@ -77,8 +77,8 @@ static func get_available_peace_terms(country_a: String, country_b: String, stat
 			"id": "white_peace",
 			"name": "Белый мир",
 			"description": "Прекращение огня на текущих границах.",
-			"ok": score >= -10,
-			"req_score": 0,
+			"ok": score >= -20,
+			"req_score": -20,
 		},
 		{
 			"id": "reparations",

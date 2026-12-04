@@ -19,7 +19,8 @@ var _current_modal_id: String = ""
 var _stats_sort_key: String = "provinces"
 var _stats_sort_desc: bool = true
 var _stats_tab: String = "all"
-var _selected_tech_branch: String = "army"
+var _selected_tech_branch: String = "all"
+var _drawer_tween: Tween
 
 
 func _ready() -> void:
@@ -28,8 +29,10 @@ func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	_build_shell()
 	GameState.country_updated.connect(_on_state_changed)
+	GameState.senate_updated.connect(_on_state_changed)
 	GameState.turn_changed.connect(func(_t: int, _y: int) -> void: _refresh_if_open())
 	GameState.game_ended.connect(_on_game_ended)
+	get_viewport().size_changed.connect(_on_viewport_resized)
 
 
 func _build_shell() -> void:
@@ -73,7 +76,8 @@ func _build_shell() -> void:
 	header.add_child(_title_label)
 
 	_close_btn = Button.new()
-	_close_btn.text = "✕"
+	_close_btn.text = "X"
+	_close_btn.custom_minimum_size = Vector2(32, 32)
 	_close_btn.pressed.connect(close_modal)
 	header.add_child(_close_btn)
 
@@ -93,15 +97,15 @@ func _build_shell() -> void:
 	add_child(_confirm_dialog)
 
 
-func ask_confirm(title: String, message: String, on_confirm: Callable, confirm_text: String = "Подтвердить") -> void:
+func ask_confirm(title: String, message: String, on_confirm: Callable, confirm_text: String = "Подтвердить", is_danger: bool = true) -> void:
 	if _confirm_dialog != null:
 		visible = true
 		_drawer_panel.visible = not _current_modal_id.is_empty()
-		_confirm_dialog.ask(title, message, func() -> void:
+		var wrapped := func() -> void:
 			if _current_modal_id.is_empty():
 				visible = false
 			on_confirm.call()
-		, confirm_text)
+		_confirm_dialog.ask(title, message, wrapped, confirm_text, is_danger)
 
 
 func is_confirm_open() -> bool:
@@ -122,6 +126,50 @@ func _unhandled_key_input(event: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 
 
+func _compute_drawer_width(modal_id: String) -> float:
+	var vp_w: float = get_viewport_rect().size.x
+	if vp_w <= 0.0:
+		vp_w = 1920.0
+	var desired: float = 860.0 if modal_id == "tech" else (760.0 if modal_id in ["statistics", "laws", "diplomacy", "resources", "senate"] else 600.0)
+	var max_safe: float = maxf(460.0, vp_w - 216.0)
+	return clampf(desired, 440.0, max_safe)
+
+
+func _on_viewport_resized() -> void:
+	if not visible or _current_modal_id.is_empty():
+		return
+	if _current_modal_id == "endgame":
+		_apply_endgame_layout()
+	else:
+		var w: float = _compute_drawer_width(_current_modal_id)
+		_drawer_panel.offset_left = 196.0
+		_drawer_panel.offset_right = 196.0 + w
+		_render_current_modal()
+
+
+func _apply_drawer_anchors() -> void:
+	_drawer_panel.anchor_left = 0.0
+	_drawer_panel.anchor_top = 0.0
+	_drawer_panel.anchor_right = 0.0
+	_drawer_panel.anchor_bottom = 1.0
+	_drawer_panel.offset_top = 64.0
+	_drawer_panel.offset_bottom = -46.0
+
+
+func _apply_endgame_layout() -> void:
+	var vp := get_viewport_rect().size
+	var box_w: float = clampf(620.0, 440.0, maxf(460.0, vp.x - 80.0))
+	var box_h: float = clampf(360.0, 280.0, maxf(300.0, vp.y - 120.0))
+	_drawer_panel.anchor_left = 0.5
+	_drawer_panel.anchor_right = 0.5
+	_drawer_panel.anchor_top = 0.5
+	_drawer_panel.anchor_bottom = 0.5
+	_drawer_panel.offset_left = -box_w * 0.5
+	_drawer_panel.offset_right = box_w * 0.5
+	_drawer_panel.offset_top = -box_h * 0.5
+	_drawer_panel.offset_bottom = box_h * 0.5
+
+
 func open_modal(modal_id: String) -> void:
 	if visible and _current_modal_id == modal_id:
 		close_modal()
@@ -130,23 +178,28 @@ func open_modal(modal_id: String) -> void:
 	_drawer_panel.visible = true
 	visible = true
 
-	var width: float = 760.0 if modal_id in ["statistics", "tech", "laws", "diplomacy", "resources"] else 580.0
-	_drawer_panel.offset_right = 196.0 + width
+	if _drawer_tween != null and _drawer_tween.is_valid():
+		_drawer_tween.kill()
+
+	_apply_drawer_anchors()
+	var width: float = _compute_drawer_width(modal_id)
+	_drawer_panel.offset_left = 176.0
+	_drawer_panel.offset_right = 176.0 + width
+	_drawer_panel.modulate.a = 0.0
 	_render_current_modal()
 
-	_drawer_panel.modulate.a = 0.0
-	var tw := _drawer_panel.create_tween()
-	tw.set_parallel(true)
-	tw.set_trans(Tween.TRANS_CUBIC)
-	tw.set_ease(Tween.EASE_OUT)
-	_drawer_panel.offset_left = 172.0
-	_drawer_panel.offset_right = 172.0 + width
-	tw.tween_property(_drawer_panel, "offset_left", 196.0, 0.22)
-	tw.tween_property(_drawer_panel, "offset_right", 196.0 + width, 0.22)
-	tw.tween_property(_drawer_panel, "modulate:a", 1.0, 0.20)
+	_drawer_tween = _drawer_panel.create_tween()
+	_drawer_tween.set_parallel(true)
+	_drawer_tween.set_trans(Tween.TRANS_CUBIC)
+	_drawer_tween.set_ease(Tween.EASE_OUT)
+	_drawer_tween.tween_property(_drawer_panel, "offset_left", 196.0, 0.22)
+	_drawer_tween.tween_property(_drawer_panel, "offset_right", 196.0 + width, 0.22)
+	_drawer_tween.tween_property(_drawer_panel, "modulate:a", 1.0, 0.20)
 
 
 func close_modal() -> void:
+	if _drawer_tween != null and _drawer_tween.is_valid():
+		_drawer_tween.kill()
 	visible = false
 	_current_modal_id = ""
 	if _confirm_dialog != null:
@@ -196,18 +249,16 @@ func _render_current_modal() -> void:
 			ResourcesTradeView.render(_body_container, _emit_toast, _render_current_modal)
 		"tech":
 			_title_label.text = "Дерево исследований"
-			TechModalView.render(
-				_body_container,
-				_selected_tech_branch,
-				func(b_id: String) -> void:
-					_selected_tech_branch = b_id
-					_render_current_modal()
-				,
-				_emit_toast
-			)
+			var on_branch := func(b_id: String) -> void:
+				_selected_tech_branch = b_id
+				_render_current_modal()
+			TechModalView.render(_body_container, _selected_tech_branch, on_branch, _emit_toast)
 		"diplomacy":
 			_title_label.text = "Дипломатия"
 			DiplomacyModalView.render(_body_container, _emit_toast, ask_confirm, _render_current_modal)
+		"senate":
+			_title_label.text = "Буле и Герусия (Сенат)"
+			SenateModalView.render(_body_container, _emit_toast, _render_current_modal)
 		"statistics":
 			_title_label.text = "Статистика и рейтинги"
 			StatisticsModalView.render(
@@ -227,32 +278,36 @@ func _render_current_modal() -> void:
 
 
 func _on_game_ended(result_type: String, details: Dictionary) -> void:
+	if _drawer_tween != null and _drawer_tween.is_valid():
+		_drawer_tween.kill()
 	_current_modal_id = "endgame"
 	_drawer_panel.visible = true
 	visible = true
-	_drawer_panel.offset_left = 196.0
-	_drawer_panel.offset_right = 760.0
+	_apply_endgame_layout()
 	_clear_body()
 	_title_icon.texture = GameAssets.get_country_flag(GameState.player_country_id)
 	match result_type:
 		"victory":
-			_title_label.text = "Победа!"
+			_title_label.text = "Триумф и победа!"
 		"defeat":
-			_title_label.text = "Поражение"
+			_title_label.text = "Падение полиса"
 		_:
 			_title_label.text = "Итог кампании"
 
 	var card := PanelContainer.new()
 	card.theme_type_variation = &"CardPanel"
 	var vb := VBoxContainer.new()
-	vb.add_theme_constant_override("separation", 12)
+	vb.add_theme_constant_override("separation", 14)
 	card.add_child(vb)
 
+	var accent_col: String = UiText.COL_GOOD if result_type == "victory" else UiText.COL_DANGER
 	var lbl := RichTextLabel.new()
 	lbl.bbcode_enabled = true
 	lbl.fit_content = true
-	lbl.text = "[b]%s[/b]\n\nИтоговый ход: %d (%s)" % [
+	lbl.text = "[color=%s][b]%s[/b][/color]\n\nЗавершено на ходу: [color=%s]%d[/color] (%s)" % [
+		accent_col,
 		str(details.get("reason", "Кампания завершена.")),
+		UiText.COL_GOLD,
 		GameState.current_turn,
 		GameState.format_year(GameState.current_year)
 	]
@@ -264,6 +319,7 @@ func _on_game_ended(result_type: String, details: Dictionary) -> void:
 
 	var new_btn := Button.new()
 	new_btn.theme_type_variation = &"PrimaryButton"
+	new_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	new_btn.text = "Новая игра"
 	new_btn.pressed.connect(func() -> void:
 		get_tree().change_scene_to_file("res://scenes/main.tscn")
@@ -271,6 +327,7 @@ func _on_game_ended(result_type: String, details: Dictionary) -> void:
 	btns.add_child(new_btn)
 
 	var menu_btn := Button.new()
+	menu_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	menu_btn.text = "Главное меню"
 	menu_btn.pressed.connect(func() -> void:
 		get_tree().change_scene_to_file("res://scenes/menu/title_menu.tscn")
@@ -278,8 +335,10 @@ func _on_game_ended(result_type: String, details: Dictionary) -> void:
 	btns.add_child(menu_btn)
 
 	var view_btn := Button.new()
+	view_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	view_btn.text = "Осмотреть карту"
 	view_btn.pressed.connect(close_modal)
 	btns.add_child(view_btn)
 
 	_body_container.add_child(card)
+	UIAnimator.animate_panel_in.call_deferred(_drawer_panel, Vector2.ZERO, 0.25)

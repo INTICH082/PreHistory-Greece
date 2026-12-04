@@ -151,11 +151,27 @@ static func render(body: VBoxContainer, emit_toast: Callable, refresh_cb: Callab
 
 	var t_hdr := Label.new()
 	t_hdr.theme_type_variation = &"SectionHeader"
-	t_hdr.text = "Торговые ресурсы Эллады (12)"
+	t_hdr.text = "Рынок Эллады по всем 12 товарам (порог монополии: 90%)"
 	body.add_child(t_hdr)
 
+	var per_shares: Dictionary = ModifierEngine.compute_per_resource_market_shares(GameState)
+	var mono_count: int = 0
+	for k_var in per_shares.keys():
+		if bool((per_shares[k_var] as Dictionary).get("monopoly", false)):
+			mono_count += 1
+	var mono_info := RichTextLabel.new()
+	mono_info.bbcode_enabled = true
+	mono_info.fit_content = true
+	mono_info.scroll_active = false
+	var mono_col: String = UiText.COL_GOOD if mono_count >= 12 else (UiText.COL_GOLD if mono_count > 0 else UiText.COL_MUTED)
+	mono_info.text = "Ваших монополий (>=90%% рынка): [color=%s][b]%d / %d[/b][/color]  •  [color=%s]Общая доля рассчитывается по добыче, запасам и экспорту[/color]" % [
+		mono_col, mono_count, GameData.trade_resources.size(), UiText.COL_MUTED
+	]
+	body.add_child(mono_info)
+
 	var t_grid := GridContainer.new()
-	t_grid.columns = 2
+	var est_w: float = body.get_parent_control().size.x if body.get_parent_control() != null else 800.0
+	t_grid.columns = 1 if (est_w > 100.0 and est_w < 540.0) else 2
 	t_grid.add_theme_constant_override("h_separation", 8)
 	t_grid.add_theme_constant_override("v_separation", 8)
 	body.add_child(t_grid)
@@ -168,12 +184,23 @@ static func render(body: VBoxContainer, emit_toast: Callable, refresh_cb: Callab
 		for pid in owned_provs:
 			dep_total += int(GameData.get_province(pid).get("trade_resource_deposits", {}).get(tid, 0))
 
+		var m_info: Dictionary = per_shares.get(tid, {})
+		var my_pct: float = float(m_info.get("player_pct", 0.0))
+		var leader_id: String = str(m_info.get("leader_id", ""))
+		var leader_pct: float = float(m_info.get("leader_pct", 0.0))
+		var is_mono: bool = bool(m_info.get("monopoly", false))
+		var leader_name: String = str(GameData.get_province(leader_id).get("country_name", leader_id)) if not leader_id.is_empty() else "—"
+
 		var card := PanelContainer.new()
-		card.theme_type_variation = &"CardPanel"
+		card.theme_type_variation = &"SubtlePanel" if is_mono else &"CardPanel"
 		card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		var cv := VBoxContainer.new()
+		cv.add_theme_constant_override("separation", 4)
+		card.add_child(cv)
+
 		var hb := HBoxContainer.new()
 		hb.add_theme_constant_override("separation", 8)
-		card.add_child(hb)
+		cv.add_child(hb)
 
 		var icon := TextureRect.new()
 		icon.custom_minimum_size = Vector2(36, 36)
@@ -182,12 +209,63 @@ static func render(body: VBoxContainer, emit_toast: Callable, refresh_cb: Callab
 		icon.texture = GameAssets.get_resource_icon(tid)
 		hb.add_child(icon)
 
+		var prod_val: int = int(tprod.get(tid, 0))
+		var prod_col: String = UiText.COL_GOOD if prod_val > 0 else UiText.COL_MUTED
+		var pct_col: String = UiText.COL_GOOD if is_mono else (UiText.COL_GOLD if my_pct >= 50.0 else UiText.COL_IVORY)
+		var badge: String = "  [color=%s][МОНОПОЛИЯ][/color]" % UiText.COL_GOOD if is_mono else ""
 		var rt := RichTextLabel.new()
 		rt.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		rt.bbcode_enabled = true
 		rt.fit_content = true
-		rt.text = "[b]%s[/b]\nЗапас: [color=#e8c97e]%d[/color] (%+d/ход) | Цена: %d | Залежи: %d" % [
-			str(tr.get("name", tid)), int(stock.get(tid, 0)), int(tprod.get(tid, 0)), int(tr.get("base_price", 10)), dep_total
+		rt.scroll_active = false
+		rt.text = "[b]%s[/b]%s\nЗапас: [color=%s]%d[/color] ([color=%s]%+d/ход[/color]) • Цена: %d • Залежи: %d\nВаша доля: [color=%s][b]%.1f%%[/b][/color]" % [
+			str(tr.get("name", tid)), badge,
+			UiText.COL_GOLD, int(stock.get(tid, 0)),
+			prod_col, prod_val,
+			int(tr.get("base_price", 10)), dep_total,
+			pct_col, my_pct
 		]
 		hb.add_child(rt)
+
+		# Progress bar + 90% threshold marker + leader flag
+		var bar_h := HBoxContainer.new()
+		bar_h.add_theme_constant_override("separation", 6)
+		cv.add_child(bar_h)
+
+		var bar_wrap := Control.new()
+		bar_wrap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		bar_wrap.custom_minimum_size = Vector2(0, 14)
+		var pb := ProgressBar.new()
+		pb.set_anchors_preset(Control.PRESET_FULL_RECT)
+		pb.max_value = 100.0
+		pb.value = clampf(my_pct, 0.0, 100.0)
+		pb.show_percentage = false
+		bar_wrap.add_child(pb)
+
+		var thr_line := ColorRect.new()
+		thr_line.color = Color(0.95, 0.85, 0.45, 0.88)
+		thr_line.anchor_left = 0.90
+		thr_line.anchor_right = 0.90
+		thr_line.anchor_top = 0.0
+		thr_line.anchor_bottom = 1.0
+		thr_line.offset_left = -1.0
+		thr_line.offset_right = 1.0
+		thr_line.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		bar_wrap.add_child(thr_line)
+		bar_h.add_child(bar_wrap)
+
+		if not leader_id.is_empty():
+			var l_flag := TextureRect.new()
+			l_flag.custom_minimum_size = Vector2(18, 13)
+			l_flag.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			l_flag.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			l_flag.texture = GameAssets.get_country_flag(leader_id)
+			bar_h.add_child(l_flag)
+
+		var l_lbl := Label.new()
+		l_lbl.theme_type_variation = &"MutedLabel"
+		l_lbl.add_theme_font_size_override("font_size", 11)
+		l_lbl.text = "Лидер: %s (%.0f%%)" % [leader_name, leader_pct]
+		bar_h.add_child(l_lbl)
+
 		t_grid.add_child(card)

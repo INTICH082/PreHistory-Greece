@@ -24,19 +24,20 @@ const RoadNetworkType = preload("res://scripts/world/road_network.gd")
 @onready var next_turn_btn: Button = $UI/TopBar/Margin/HBox/NextTurnBtn
 
 @onready var left_nav_rail: PanelContainer = $UI/LeftNavRail
-@onready var btn_country: Button = $UI/LeftNavRail/Margin/NavVBox/BtnCountry
-@onready var btn_province: Button = $UI/LeftNavRail/Margin/NavVBox/BtnProvince
-@onready var btn_government: Button = $UI/LeftNavRail/Margin/NavVBox/BtnGovernment
-@onready var btn_laws: Button = $UI/LeftNavRail/Margin/NavVBox/BtnLaws
-@onready var btn_resources: Button = $UI/LeftNavRail/Margin/NavVBox/BtnResources
-@onready var btn_tech: Button = $UI/LeftNavRail/Margin/NavVBox/BtnTech
-@onready var btn_diplomacy: Button = $UI/LeftNavRail/Margin/NavVBox/BtnDiplomacy
-@onready var btn_stats: Button = $UI/LeftNavRail/Margin/NavVBox/BtnStats
-@onready var btn_reports: Button = $UI/LeftNavRail/Margin/NavVBox/BtnReports
-@onready var btn_layers: Button = $UI/LeftNavRail/Margin/NavVBox/BtnLayers
-@onready var btn_save_load: Button = $UI/LeftNavRail/Margin/NavVBox/BtnSaveLoad
-@onready var btn_settings: Button = $UI/LeftNavRail/Margin/NavVBox/BtnSettings
-@onready var btn_menu: Button = $UI/LeftNavRail/Margin/NavVBox/BtnMenu
+@onready var btn_country: Button = $UI/LeftNavRail/Margin/NavScroll/NavVBox/BtnCountry
+@onready var btn_province: Button = $UI/LeftNavRail/Margin/NavScroll/NavVBox/BtnProvince
+@onready var btn_government: Button = $UI/LeftNavRail/Margin/NavScroll/NavVBox/BtnGovernment
+@onready var btn_laws: Button = $UI/LeftNavRail/Margin/NavScroll/NavVBox/BtnLaws
+@onready var btn_senate: Button = $UI/LeftNavRail/Margin/NavScroll/NavVBox/BtnSenate
+@onready var btn_resources: Button = $UI/LeftNavRail/Margin/NavScroll/NavVBox/BtnResources
+@onready var btn_tech: Button = $UI/LeftNavRail/Margin/NavScroll/NavVBox/BtnTech
+@onready var btn_diplomacy: Button = $UI/LeftNavRail/Margin/NavScroll/NavVBox/BtnDiplomacy
+@onready var btn_stats: Button = $UI/LeftNavRail/Margin/NavScroll/NavVBox/BtnStats
+@onready var btn_reports: Button = $UI/LeftNavRail/Margin/NavScroll/NavVBox/BtnReports
+@onready var btn_layers: Button = $UI/LeftNavRail/Margin/NavScroll/NavVBox/BtnLayers
+@onready var btn_save_load: Button = $UI/LeftNavRail/Margin/NavScroll/NavVBox/BtnSaveLoad
+@onready var btn_settings: Button = $UI/LeftNavRail/Margin/NavScroll/NavVBox/BtnSettings
+@onready var btn_menu: Button = $UI/LeftNavRail/Margin/NavScroll/NavVBox/BtnMenu
 
 @onready var side_panel: PanelContainer = $UI/SidePanel
 @onready var province_owner_flag: TextureRect = $UI/SidePanel/Margin/VBox/ProvinceHeaderRow/ProvinceOwnerFlag
@@ -95,8 +96,20 @@ var ocean_material: ShaderMaterial
 var _selected_province_id: String = ""
 var _selected_subprovince_id: String = ""
 var _resource_value_labels: Dictionary = {}
-var _toast_tween: Tween
+var _resource_containers: Dictionary = {}
 var _cycle_army_idx: int = -1
+var _selection_box_overlay: Panel
+var _toast_stack: VBoxContainer
+var _ai_turn_banner: PanelContainer
+var _ai_banner_flag: TextureRect
+var _ai_banner_title: Label
+var _ai_banner_sub: Label
+var _ai_banner_pb: ProgressBar
+var _is_ai_playback_active: bool = false
+var _skip_ai_playback: bool = false
+var _ai_playback_tween: Tween
+var _ai_actions_queue: Array[Dictionary] = []
+var _ai_actions_idx: int = 0
 
 var _city_panel_ctrl: CitySidePanelController = CitySidePanelController.new()
 var _foreign_ctrl: ForeignPanelController = ForeignPanelController.new()
@@ -122,15 +135,16 @@ func _ready() -> void:
 
 	_create_materials()
 	terrain_manager.setup(coords, map_config, terrain_material, ocean_material)
-	territory_manager.setup(map_config, terrain_material)
+	territory_manager.setup(map_config, terrain_material, ocean_material)
 	history_manager.setup()
 	camera.configure(coords)
 	territory_selector.setup(camera, coords, terrain_manager, territory_manager)
 	territory_selector.intercept_left_click = _try_pick_army_at_uv
-	map_renderer.setup(coords, terrain_manager, camera, history_manager, territory_manager)
 	if army_manager != null:
 		army_manager.setup(coords, terrain_manager, road_network, camera, map_labels_layer)
+	map_renderer.setup(coords, terrain_manager, camera, history_manager, territory_manager, army_manager)
 
+	_setup_overlay_widgets()
 	_setup_save_load_modal()
 	_setup_hud_controllers()
 	_connect_signals()
@@ -142,12 +156,112 @@ func _ready() -> void:
 
 	_update_header(GameState.current_turn, GameState.current_year)
 	_update_reports_badge()
+	territory_manager.refresh_siege_overlay()
+	_on_viewport_resized()
 
 	var start_prov: Dictionary = territory_manager.provinces_by_id.get(GameState.player_country_id, {})
 	var start_nid: int = int(start_prov.get("numeric_id", 1))
 	territory_manager.set_selected_numeric_id(start_nid)
 	_focus_on_player_capital()
 	_animate_hud_intro()
+
+
+func _setup_overlay_widgets() -> void:
+	var ui_layer: CanvasLayer = $UI
+	if ui_layer == null:
+		return
+	if toast_panel != null:
+		toast_panel.visible = false
+
+	# Drag box-selection rectangle
+	_selection_box_overlay = Panel.new()
+	_selection_box_overlay.name = "SelectionBoxOverlay"
+	_selection_box_overlay.visible = false
+	_selection_box_overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var box_sb := StyleBoxFlat.new()
+	box_sb.bg_color = Color(0.91, 0.79, 0.49, 0.16)
+	box_sb.border_color = Color(0.95, 0.84, 0.52, 0.92)
+	box_sb.set_border_width_all(2)
+	box_sb.set_corner_radius_all(3)
+	_selection_box_overlay.add_theme_stylebox_override("panel", box_sb)
+	ui_layer.add_child(_selection_box_overlay)
+	ui_layer.move_child(_selection_box_overlay, 1)
+
+	# Stacked toast container (top-center below TopBar)
+	_toast_stack = VBoxContainer.new()
+	_toast_stack.name = "ToastStack"
+	_toast_stack.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_toast_stack.anchor_left = 0.5
+	_toast_stack.anchor_right = 0.5
+	_toast_stack.anchor_top = 0.0
+	_toast_stack.anchor_bottom = 0.0
+	_toast_stack.offset_left = -250.0
+	_toast_stack.offset_right = 250.0
+	_toast_stack.offset_top = 64.0
+	_toast_stack.offset_bottom = 260.0
+	_toast_stack.add_theme_constant_override("separation", 6)
+	ui_layer.add_child(_toast_stack)
+
+	# AI Turn Indicator Banner (top-center above toasts)
+	_ai_turn_banner = PanelContainer.new()
+	_ai_turn_banner.name = "AITurnBanner"
+	_ai_turn_banner.visible = false
+	_ai_turn_banner.mouse_filter = Control.MOUSE_FILTER_STOP
+	_ai_turn_banner.theme_type_variation = &"SubtlePanel"
+	_ai_turn_banner.anchor_left = 0.5
+	_ai_turn_banner.anchor_right = 0.5
+	_ai_turn_banner.anchor_top = 0.0
+	_ai_turn_banner.anchor_bottom = 0.0
+	_ai_turn_banner.offset_left = -240.0
+	_ai_turn_banner.offset_right = 240.0
+	_ai_turn_banner.offset_top = 64.0
+	_ai_turn_banner.offset_bottom = 136.0
+	ui_layer.add_child(_ai_turn_banner)
+
+	var mg := MarginContainer.new()
+	mg.add_theme_constant_override("margin_left", 14)
+	mg.add_theme_constant_override("margin_right", 14)
+	mg.add_theme_constant_override("margin_top", 8)
+	mg.add_theme_constant_override("margin_bottom", 8)
+	_ai_turn_banner.add_child(mg)
+
+	var hb := HBoxContainer.new()
+	hb.add_theme_constant_override("separation", 10)
+	mg.add_child(hb)
+
+	_ai_banner_flag = TextureRect.new()
+	_ai_banner_flag.custom_minimum_size = Vector2(36, 36)
+	_ai_banner_flag.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_ai_banner_flag.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	hb.add_child(_ai_banner_flag)
+
+	var tvb := VBoxContainer.new()
+	tvb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	tvb.add_theme_constant_override("separation", 3)
+	hb.add_child(tvb)
+
+	_ai_banner_title = Label.new()
+	_ai_banner_title.theme_type_variation = &"SectionHeader"
+	_ai_banner_title.text = "Ход держав Эллады..."
+	tvb.add_child(_ai_banner_title)
+
+	_ai_banner_sub = Label.new()
+	_ai_banner_sub.theme_type_variation = &"MutedLabel"
+	_ai_banner_sub.text = ""
+	tvb.add_child(_ai_banner_sub)
+
+	_ai_banner_pb = ProgressBar.new()
+	_ai_banner_pb.custom_minimum_size = Vector2(0, 8)
+	_ai_banner_pb.show_percentage = false
+	tvb.add_child(_ai_banner_pb)
+
+	var skip_btn := Button.new()
+	skip_btn.text = "Пропустить"
+	skip_btn.pressed.connect(func() -> void:
+		_skip_ai_playback = true
+		_finish_ai_playback()
+	)
+	hb.add_child(skip_btn)
 
 
 func _setup_save_load_modal() -> void:
@@ -159,6 +273,9 @@ func _setup_save_load_modal() -> void:
 	_save_load_modal.save_loaded.connect(func() -> void:
 		territory_manager.refresh_ownership_colors()
 		territory_manager.refresh_fog_mask()
+		territory_manager.refresh_siege_overlay()
+		map_renderer.rebuild_country_labels()
+		map_renderer.refresh_siege_badges()
 		_update_header(GameState.current_turn, GameState.current_year)
 		_update_reports_badge()
 		_army_hud_ctrl.refresh()
@@ -170,9 +287,13 @@ func _setup_save_load_modal() -> void:
 
 
 func _setup_hud_controllers() -> void:
-	var ask_cb: Callable = func(title: String, msg: String, cb: Callable, ok_txt: String) -> void:
+	var ask_cb: Callable = func(title: String, msg: String, cb: Callable, ok_txt: String, is_danger: bool = true) -> void:
 		if modals_layer != null:
-			modals_layer.ask_confirm(title, msg, cb, ok_txt)
+			modals_layer.ask_confirm(title, msg, cb, ok_txt, is_danger)
+
+	var on_army_pick := func(aid: String) -> void:
+		if army_manager != null:
+			army_manager.set_selected_army(aid)
 
 	_city_panel_ctrl.setup(
 		{
@@ -187,12 +308,14 @@ func _setup_hud_controllers() -> void:
 			"buildings_list": buildings_list,
 		},
 		_show_toast,
-		func(aid: String) -> void:
-			if army_manager != null:
-				army_manager.set_selected_army(aid)
-		,
+		on_army_pick,
 		ask_cb
 	)
+
+	var open_dip := func() -> void:
+		_open_modal("diplomacy")
+	var has_army := func() -> bool:
+		return _army_hud_ctrl.has_player_army_selected()
 
 	_foreign_ctrl.setup(
 		{
@@ -209,17 +332,20 @@ func _setup_hud_controllers() -> void:
 			"btn_open_dip": btn_open_dip,
 		},
 		_show_toast,
-		func() -> void: _open_modal("diplomacy"),
+		open_dip,
 		_issue_army_march_to,
 		ask_cb,
-		func() -> bool: return _army_hud_ctrl.has_player_army_selected()
+		has_army
 	)
+
+	var refresh_side := func() -> void:
+		_city_panel_ctrl.refresh_side_army_box()
 
 	_army_hud_ctrl.setup(
 		$UI,
 		army_manager,
 		_show_toast,
-		func() -> void: _city_panel_ctrl.refresh_side_army_box(),
+		refresh_side,
 		ask_cb
 	)
 
@@ -235,12 +361,21 @@ func _connect_signals() -> void:
 	territory_manager.map_mode_changed.connect(_on_map_mode_changed)
 	territory_selector.uv_picked.connect(_on_uv_picked)
 	territory_selector.move_order_requested.connect(_on_move_order_requested)
+	territory_selector.box_selection_updated.connect(_on_box_selection_updated)
+	territory_selector.box_selection_finished.connect(_on_box_selection_finished)
+	territory_selector.army_hover_uv.connect(_on_army_hover_uv)
 	if army_manager != null:
 		army_manager.army_selected.connect(_on_army_selected)
+		army_manager.selection_changed.connect(func(_ids: Array[String]) -> void:
+			_army_hud_ctrl.refresh()
+			_foreign_ctrl.refresh()
+		)
 
 	GameState.turn_changed.connect(_on_turn_changed)
 	GameState.city_updated.connect(_on_city_updated)
 	GameState.armies_updated.connect(func() -> void:
+		territory_manager.refresh_siege_overlay()
+		map_renderer.refresh_siege_badges()
 		_army_hud_ctrl.refresh()
 		_city_panel_ctrl.refresh_side_army_box()
 	)
@@ -250,21 +385,28 @@ func _connect_signals() -> void:
 	GameState.battle_resolved.connect(func(rep: Dictionary) -> void:
 		var win_id: String = str(rep.get("winner_id", ""))
 		var win_name: String = str(GameData.get_province(win_id).get("country_name", win_id))
-		_show_toast("⚔ Битва при %s — победа %s" % [str(rep.get("subprovince_name", "")), win_name])
+		_show_toast("Битва при %s — победа %s" % [str(rep.get("subprovince_name", "")), win_name])
 	)
 	GameState.mini_province_captured.connect(func(sub_id: String, _old_o: String, new_o: String) -> void:
 		var sdata: Dictionary = GameData.get_subprovince(sub_id)
 		var cname: String = str(GameData.get_province(new_o).get("country_name", new_o))
 		_show_toast("Область «%s» перешла под контроль %s" % [str(sdata.get("name", sub_id)), cname])
+		territory_manager.refresh_siege_overlay()
+		map_renderer.rebuild_country_labels()
+		map_renderer.refresh_siege_badges()
 		_army_hud_ctrl.refresh()
 		_foreign_ctrl.refresh()
 	)
-	GameState.country_updated.connect(func(_cid: String) -> void:
-		_update_header(GameState.current_turn, GameState.current_year)
+	if get_viewport() != null:
+		get_viewport().size_changed.connect(_on_viewport_resized)
+	GameState.country_updated.connect(func(cid: String) -> void:
+		if cid == GameState.player_country_id:
+			_update_header(GameState.current_turn, GameState.current_year)
 		if not _selected_province_id.is_empty():
-			var p: Dictionary = territory_manager.provinces_by_id.get(_selected_province_id, {})
-			if not p.is_empty():
-				_on_province_selected(p)
+			if (side_panel != null and side_panel.visible) or _foreign_ctrl.is_open():
+				var p: Dictionary = territory_manager.provinces_by_id.get(_selected_province_id, {})
+				if not p.is_empty():
+					_on_province_selected(p)
 	)
 
 
@@ -285,7 +427,7 @@ func _setup_layers_controls() -> void:
 	if reset_cam_btn != null:
 		reset_cam_btn.pressed.connect(func() -> void: camera.reset_view())
 	if next_turn_btn != null:
-		next_turn_btn.pressed.connect(func() -> void: GameState.end_player_turn())
+		next_turn_btn.pressed.connect(_on_end_turn_pressed)
 	if show_rivers_check != null and rivers_layer != null:
 		show_rivers_check.toggled.connect(func(on: bool) -> void: rivers_layer.visible = on)
 	if show_roads_check != null and roads_layer != null:
@@ -333,6 +475,7 @@ func _setup_resources_bar() -> void:
 	for ch in resources_row.get_children():
 		ch.queue_free()
 	_resource_value_labels.clear()
+	_resource_containers.clear()
 
 	for r_var in GameData.primary_resources:
 		var r: Dictionary = r_var
@@ -352,6 +495,7 @@ func _setup_resources_bar() -> void:
 		lbl.text = "0"
 		hb.add_child(lbl)
 		_resource_value_labels[rid] = lbl
+		_resource_containers[rid] = hb
 		resources_row.add_child(hb)
 
 
@@ -378,6 +522,8 @@ func _setup_nav_rail() -> void:
 		btn_government.pressed.connect(func() -> void: _open_modal("government"))
 	if btn_laws != null:
 		btn_laws.pressed.connect(func() -> void: _open_modal("laws"))
+	if btn_senate != null:
+		btn_senate.pressed.connect(func() -> void: _open_modal("senate"))
 	if btn_resources != null:
 		btn_resources.pressed.connect(func() -> void: _open_modal("resources"))
 	if btn_tech != null:
@@ -394,9 +540,11 @@ func _setup_nav_rail() -> void:
 		reports_quick_btn.pressed.connect(func() -> void: _open_modal("reports"))
 	if btn_layers != null and layers_popover != null:
 		btn_layers.toggled.connect(func(on: bool) -> void:
-			layers_popover.visible = on
 			if on:
-				UIAnimator.animate_panel_in.call_deferred(layers_popover, Vector2(-12.0, 0.0), 0.18)
+				layers_popover.visible = true
+				UIAnimator.animate_panel_in.call_deferred(layers_popover, Vector2.ZERO, 0.18)
+			else:
+				UIAnimator.animate_panel_out(layers_popover, 0.14)
 		)
 	if btn_save_load != null:
 		btn_save_load.pressed.connect(func() -> void:
@@ -413,12 +561,12 @@ func _setup_nav_rail() -> void:
 
 func _request_return_to_menu() -> void:
 	if GameState.is_dirty_unsaved and modals_layer != null:
+		var on_exit := func() -> void:
+			get_tree().change_scene_to_file("res://scenes/menu/title_menu.tscn")
 		modals_layer.ask_confirm(
 			"Выход в главное меню",
 			"У вас есть несохранённый прогресс (автосохранение делается каждый ход). Выйти в главное меню?",
-			func() -> void:
-				get_tree().change_scene_to_file("res://scenes/menu/title_menu.tscn")
-			,
+			on_exit,
 			"Выйти"
 		)
 	else:
@@ -430,25 +578,66 @@ func _open_modal(modal_id: String) -> void:
 	_foreign_ctrl.hide()
 	if modals_layer != null:
 		modals_layer.open_modal(modal_id)
+	_sync_nav_buttons()
 
 
 func _sync_nav_buttons() -> void:
-	pass
+	var active_id: String = modals_layer.get_current_modal_id() if modals_layer != null else ""
+	var map := {
+		"country": btn_country,
+		"government": btn_government,
+		"laws": btn_laws,
+		"senate": btn_senate,
+		"resources": btn_resources,
+		"tech": btn_tech,
+		"diplomacy": btn_diplomacy,
+		"statistics": btn_stats,
+		"reports": btn_reports,
+	}
+	for k in map.keys():
+		var b: Button = map[k] as Button
+		if b != null:
+			b.modulate = Color(1.0, 0.88, 0.56, 1.0) if str(k) == active_id else Color.WHITE
 
 
 func _show_toast(message: String, is_error: bool = false) -> void:
-	if toast_panel == null or toast_label == null:
+	if _toast_stack == null:
 		return
-	toast_label.text = message
-	toast_label.modulate = Color(1.0, 0.55, 0.50, 1.0) if is_error else Color(0.95, 0.88, 0.65, 1.0)
-	toast_panel.visible = true
-	toast_panel.modulate.a = 1.0
-	if _toast_tween != null and _toast_tween.is_valid():
-		_toast_tween.kill()
-	_toast_tween = create_tween()
-	_toast_tween.tween_interval(2.4)
-	_toast_tween.tween_property(toast_panel, "modulate:a", 0.0, 0.4)
-	_toast_tween.tween_callback(func() -> void: toast_panel.visible = false)
+	var guard := 0
+	while _toast_stack.get_child_count() >= 3 and guard < 12:
+		guard += 1
+		var oldest := _toast_stack.get_child(0)
+		_toast_stack.remove_child(oldest)
+		if is_instance_valid(oldest):
+			oldest.queue_free()
+
+	var card := PanelContainer.new()
+	card.theme_type_variation = &"SubtlePanel"
+	card.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	card.modulate.a = 0.0
+	var mg := MarginContainer.new()
+	mg.add_theme_constant_override("margin_left", 14)
+	mg.add_theme_constant_override("margin_right", 14)
+	mg.add_theme_constant_override("margin_top", 6)
+	mg.add_theme_constant_override("margin_bottom", 6)
+	card.add_child(mg)
+
+	var lbl := Label.new()
+	lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	lbl.modulate = Color(0.95, 0.50, 0.46, 1.0) if is_error else Color(0.95, 0.88, 0.68, 1.0)
+	lbl.text = message
+	mg.add_child(lbl)
+	_toast_stack.add_child(card)
+
+	var tw := card.create_tween()
+	tw.tween_property(card, "modulate:a", 1.0, 0.16)
+	tw.tween_interval(2.5)
+	tw.tween_property(card, "modulate:a", 0.0, 0.35)
+	tw.tween_callback(func() -> void:
+		if is_instance_valid(card):
+			card.queue_free()
+	)
 
 
 func _setup_map_modes_bar() -> void:
@@ -514,13 +703,20 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		KEY_7: territory_manager.set_map_mode("biomes")
 		KEY_SPACE:
 			if modals_layer == null or not modals_layer.visible:
-				GameState.end_player_turn()
+				if _is_ai_playback_active:
+					_skip_ai_playback = true
+					_finish_ai_playback()
+				else:
+					_on_end_turn_pressed()
 				get_viewport().set_input_as_handled()
 		KEY_TAB:
 			_cycle_next_army()
 			get_viewport().set_input_as_handled()
 		KEY_ESCAPE:
-			if army_manager != null and not army_manager.selected_army_id.is_empty():
+			if _is_ai_playback_active:
+				_skip_ai_playback = true
+				_finish_ai_playback()
+			elif army_manager != null and (not army_manager.selected_army_id.is_empty() or not army_manager.selected_army_ids.is_empty()):
 				army_manager.set_selected_army("")
 			elif side_panel != null and side_panel.visible:
 				_set_side_panel_open(false)
@@ -596,7 +792,12 @@ func _on_camera_view_changed(focus_pos: Vector3, ortho_size: float) -> void:
 
 func _on_turn_changed(turn: int, year: int) -> void:
 	_update_header(turn, year)
+	if turn_label != null:
+		UIAnimator.pulse_flash(turn_label, Color(1.35, 1.25, 0.85, 1.0), 0.45)
 	territory_manager.refresh_ownership_colors()
+	territory_manager.refresh_siege_overlay()
+	map_renderer.refresh_siege_badges()
+	map_renderer.rebuild_country_labels()
 	_city_panel_ctrl.refresh_selected_city_ui()
 	_foreign_ctrl.refresh()
 	_minimap_ctrl.refresh_markers()
@@ -613,7 +814,7 @@ func _update_reports_badge() -> void:
 	var b_cnt: int = GameState.battle_reports.size()
 	var e_cnt: int = GameState.turn_events_log.size()
 	if reports_quick_btn != null:
-		reports_quick_btn.text = "⚔ Бои (%d) / События (%d)" % [b_cnt, e_cnt] if b_cnt > 0 else "События (%d)" % e_cnt
+		reports_quick_btn.text = "Бои (%d) / События (%d)" % [b_cnt, e_cnt] if b_cnt > 0 else "События (%d)" % e_cnt
 	if btn_reports != null:
 		btn_reports.text = "События (%d)" % (b_cnt + e_cnt) if (b_cnt + e_cnt) > 0 else "События и бои"
 
@@ -638,11 +839,172 @@ func _update_header(turn: int, year: int) -> void:
 
 	var res: Dictionary = country.get("resources", {})
 	var inc: Dictionary = GameState.get_turn_income_preview(pid)
+	var mods: Dictionary = inc.get("modifiers", {})
+	var max_stock: int = int(round(5000.0 * (1.0 + float(mods.get("resource_storage_cap", 0.0)))))
+
 	for rid_var in _resource_value_labels.keys():
 		var rid: String = str(rid_var)
 		var lbl: Label = _resource_value_labels[rid] as Label
+		var hb: Control = _resource_containers.get(rid) as Control
+		var amt: int = int(res.get(rid, 0))
+		var delta: int = int(inc.get(rid, 0))
 		if lbl != null:
-			lbl.text = "%d (%+d)" % [int(res.get(rid, 0)), int(inc.get(rid, 0))]
+			lbl.text = "%d (%+d)" % [amt, delta]
+			if (rid == "food" or rid == "production") and amt >= int(float(max_stock) * 0.92):
+				lbl.modulate = Color(0.95, 0.78, 0.38, 1.0)
+			elif delta < 0:
+				lbl.modulate = Color(0.92, 0.48, 0.44, 1.0)
+			elif delta > 0:
+				lbl.modulate = Color(0.62, 0.88, 0.68, 1.0)
+			else:
+				lbl.modulate = Color(0.94, 0.90, 0.82, 1.0)
+		if hb != null:
+			var r_data: Dictionary = GameData.get_primary_resource(rid)
+			var cap_note: String = "\nСклад: %d / %d" % [amt, max_stock] if (rid == "food" or rid == "production") else ""
+			hb.tooltip_text = "%s: %d (%+d/ход)%s\n%s" % [
+				str(r_data.get("name", rid)), amt, delta, cap_note, str(r_data.get("description", ""))
+			]
+
+
+func _on_end_turn_pressed() -> void:
+	if _is_ai_playback_active:
+		return
+	if next_turn_btn != null:
+		next_turn_btn.disabled = true
+	GameState.end_player_turn()
+	_play_ai_turn_sequence()
+
+
+func _play_ai_turn_sequence() -> void:
+	var acts: Array[Dictionary] = GameState.ai_turn_actions
+	if acts.is_empty() or not GameState.is_game_active:
+		_finish_ai_playback()
+		return
+	_is_ai_playback_active = true
+	_skip_ai_playback = false
+	_ai_actions_queue = acts.duplicate()
+	_ai_actions_idx = 0
+	if _ai_turn_banner != null:
+		_ai_turn_banner.visible = true
+		UIAnimator.animate_panel_in.call_deferred(_ai_turn_banner, Vector2.ZERO, 0.16)
+	_advance_ai_playback()
+
+
+func _advance_ai_playback() -> void:
+	if _skip_ai_playback or not is_inside_tree() or _ai_actions_idx >= _ai_actions_queue.size():
+		_finish_ai_playback()
+		return
+	var act: Dictionary = _ai_actions_queue[_ai_actions_idx]
+	var cid: String = str(act.get("country_id", ""))
+	var cname: String = str(act.get("country_name", cid))
+	var nid: int = int(act.get("numeric_id", 0))
+	var summary: String = str(act.get("action_summary", "Развивает владения"))
+
+	territory_manager.set_ai_active_territory_id(nid)
+	if _ai_banner_flag != null:
+		_ai_banner_flag.texture = GameAssets.get_country_flag(cid)
+	if _ai_banner_title != null:
+		_ai_banner_title.text = "Ход ИИ (%d / %d): %s" % [_ai_actions_idx + 1, _ai_actions_queue.size(), cname]
+	if _ai_banner_sub != null:
+		_ai_banner_sub.text = summary
+	if _ai_banner_pb != null:
+		_ai_banner_pb.max_value = float(maxi(1, _ai_actions_queue.size()))
+		_ai_banner_pb.value = float(_ai_actions_idx + 1)
+
+	# Animate visible explored AI troop marches smoothly along terrain roads
+	if army_manager != null:
+		var moves_arr: Variant = act.get("army_moves", [])
+		if typeof(moves_arr) == TYPE_ARRAY:
+			for mv_var in (moves_arr as Array):
+				if typeof(mv_var) != TYPE_DICTIONARY:
+					continue
+				var mv: Dictionary = mv_var
+				var pts_arr: Array = mv.get("waypoints", [])
+				if pts_arr.size() >= 2:
+					var pts_vec: Array[Vector2] = []
+					for pv in pts_arr:
+						pts_vec.append(pv as Vector2)
+					army_manager.animate_army_along_points(str(mv.get("army_id", "")), pts_vec)
+
+	_ai_actions_idx += 1
+	if _ai_playback_tween != null and _ai_playback_tween.is_valid():
+		_ai_playback_tween.kill()
+	_ai_playback_tween = create_tween()
+	_ai_playback_tween.tween_interval(0.32)
+	_ai_playback_tween.tween_callback(_advance_ai_playback)
+
+
+func _finish_ai_playback() -> void:
+	_is_ai_playback_active = false
+	if _ai_playback_tween != null and _ai_playback_tween.is_valid():
+		_ai_playback_tween.kill()
+	territory_manager.set_ai_active_territory_id(0)
+	if _ai_turn_banner != null and _ai_turn_banner.visible:
+		_ai_turn_banner.visible = false
+	if next_turn_btn != null:
+		next_turn_btn.disabled = false
+
+
+func _on_viewport_resized() -> void:
+	if not is_inside_tree() or get_viewport() == null:
+		return
+	var vp := get_viewport().get_visible_rect().size
+	if vp.x <= 0.0:
+		return
+	if resources_row != null:
+		resources_row.add_theme_constant_override("separation", 8 if vp.x < 1420.0 else 16)
+	if side_panel != null:
+		var max_r: float = clampf(610.0, 440.0, maxf(460.0, vp.x - 310.0))
+		side_panel.offset_right = max_r
+	if foreign_panel != null:
+		foreign_panel.offset_right = clampf(536.0, 440.0, maxf(440.0, vp.x - 310.0))
+	if _toast_stack != null:
+		var tw: float = minf(500.0, vp.x - 420.0)
+		_toast_stack.offset_left = -tw * 0.5
+		_toast_stack.offset_right = tw * 0.5
+	if _ai_turn_banner != null:
+		var bw: float = clampf(480.0, 340.0, vp.x - 420.0)
+		_ai_turn_banner.offset_left = -bw * 0.5
+		_ai_turn_banner.offset_right = bw * 0.5
+
+
+func _on_box_selection_updated(rect: Rect2, active: bool) -> void:
+	if _selection_box_overlay == null:
+		return
+	_selection_box_overlay.visible = active
+	if active:
+		_selection_box_overlay.position = rect.position
+		_selection_box_overlay.size = rect.size
+
+
+func _on_box_selection_finished(rect: Rect2, additive: bool) -> void:
+	if army_manager == null:
+		return
+	var in_box: Array[String] = army_manager.get_armies_in_screen_rect(rect, true)
+	if in_box.is_empty():
+		return
+	if additive:
+		var combined: Array[String] = army_manager.selected_army_ids.duplicate()
+		for aid in in_box:
+			if not combined.has(aid):
+				combined.append(aid)
+		army_manager.set_selected_armies(combined)
+	else:
+		army_manager.set_selected_armies(in_box)
+	if in_box.size() > 1:
+		_show_toast("Выбрано отрядов рамкой: %d (ПКМ по карте — марш)" % in_box.size())
+	elif in_box.size() == 1:
+		var a: Dictionary = GameState.armies.get(in_box[0], {})
+		_show_toast("Выбрана армия: %s" % str(a.get("name", "")))
+
+
+func _on_army_hover_uv(uv: Vector2) -> void:
+	if army_manager == null:
+		return
+	if uv.x < 0.0:
+		army_manager.set_hovered_army("")
+	else:
+		army_manager.set_hovered_army(army_manager.pick_army_near_uv(uv, 0.022))
 
 
 func _on_province_hovered(prov: Dictionary) -> void:
@@ -681,11 +1043,12 @@ func _on_subprovince_hovered(sub: Dictionary) -> void:
 	var bio_id: String = str(sub.get("dominant_biome", "mediterranean_hills"))
 	var bio: Dictionary = GameData.get_biome(bio_id)
 	var req_t: int = GameState.get_subprovince_capture_required(sid)
-	var cap_tag: String = "★ Столица (%d х.)" % req_t if bool(sub.get("is_capital", false)) else "Область (%d х.)" % req_t
+	var cap_tag: String = "Столица (%d х.)" % req_t if bool(sub.get("is_capital", false)) else "Область (%d х.)" % req_t
 
 	var path_hint: String = ""
-	if _army_hud_ctrl.has_player_army_selected() and road_network != null:
-		var army: Dictionary = GameState.armies.get(army_manager.selected_army_id, {})
+	var sel_army_ids: Array[String] = army_manager.get_selected_player_armies() if army_manager != null else ([] as Array[String])
+	if not sel_army_ids.is_empty() and road_network != null:
+		var army: Dictionary = GameState.armies.get(sel_army_ids[0], {})
 		var from_sub: String = str(army.get("subprovince_id", ""))
 		if not from_sub.is_empty() and from_sub != sid:
 			var pcost: Dictionary = road_network.get_path_turn_cost(from_sub, sid, int(army.get("moves_left", 0)), int(army.get("max_moves", 2)))
@@ -726,9 +1089,17 @@ func _try_pick_army_at_uv(uv: Vector2) -> bool:
 	var a: Dictionary = GameState.armies.get(picked_aid, {})
 	if a.is_empty():
 		return false
-	army_manager.set_selected_army(picked_aid)
-	if str(a.get("country_id", "")) == GameState.player_country_id:
-		_show_toast("Выбрана армия: %s (ПКМ по карте — марш по дороге)" % str(a.get("name", "")))
+	var is_mine: bool = str(a.get("country_id", "")) == GameState.player_country_id
+	if is_mine and territory_selector.last_click_shift:
+		army_manager.toggle_army_selection(picked_aid)
+	else:
+		army_manager.set_selected_army(picked_aid)
+	if is_mine:
+		var cnt: int = army_manager.get_selected_player_armies().size()
+		if cnt > 1:
+			_show_toast("Выбрано отрядов: %d (ПКМ по карте — марш)" % cnt)
+		else:
+			_show_toast("Выбрана армия: %s (ПКМ по карте — марш по дороге)" % str(a.get("name", "")))
 	else:
 		var cname: String = str(GameData.get_province(str(a.get("country_id", ""))).get("country_name", ""))
 		_show_toast("Осмотр армии (%s): %d воинов" % [cname, int(a.get("strength", 0))])
@@ -774,23 +1145,36 @@ func _on_move_order_requested(uv: Vector2, _hit_world: Vector3) -> void:
 func _issue_army_march_to(target_sub_id: String) -> void:
 	if not _army_hud_ctrl.has_player_army_selected() or target_sub_id.is_empty():
 		return
-	var aid: String = army_manager.selected_army_id
-	var res: Dictionary = GameState.order_army_move(aid, target_sub_id, road_network)
-	if not bool(res.get("ok", false)):
-		_show_toast(str(res.get("reason", "Нельзя переместить армию")), true)
+	var sel_army_ids: Array[String] = army_manager.get_selected_player_armies()
+	if sel_army_ids.is_empty():
 		return
-	var pts: Array = res.get("waypoints", [])
-	var pts_vec: Array[Vector2] = []
-	for p_var in pts:
-		pts_vec.append(p_var as Vector2)
-	if pts_vec.size() >= 2:
-		army_manager.animate_army_along_points(aid, pts_vec)
 	var dest_name: String = str(GameData.get_subprovince(target_sub_id).get("name", target_sub_id))
-	var rem: int = int(res.get("remaining", 0))
-	if rem > 0:
-		_show_toast("Армия выступила к «%s» (осталось этапов пути: %d)" % [dest_name, rem])
+	var moved_cnt: int = 0
+	var max_rem: int = 0
+	var last_err: String = ""
+	for aid in sel_army_ids:
+		var res: Dictionary = GameState.order_army_move(aid, target_sub_id, road_network)
+		if bool(res.get("ok", false)):
+			moved_cnt += 1
+			max_rem = maxi(max_rem, int(res.get("remaining", 0)))
+			var pts: Array = res.get("waypoints", [])
+			var pts_vec: Array[Vector2] = []
+			for p_var in pts:
+				pts_vec.append(p_var as Vector2)
+			if pts_vec.size() >= 2:
+				army_manager.animate_army_along_points(aid, pts_vec)
+		else:
+			last_err = str(res.get("reason", "Нельзя переместить армию"))
+
+	if moved_cnt == 0:
+		_show_toast(last_err, true)
+	elif moved_cnt == 1:
+		if max_rem > 0:
+			_show_toast("Армия выступила к «%s» (осталось этапов пути: %d)" % [dest_name, max_rem])
+		else:
+			_show_toast("Армия прибыла в «%s»" % dest_name)
 	else:
-		_show_toast("Армия прибыла в «%s»" % dest_name)
+		_show_toast("Отправлено отрядов к «%s»: %d" % [dest_name, moved_cnt])
 	_army_hud_ctrl.refresh()
 
 

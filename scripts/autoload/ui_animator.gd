@@ -92,12 +92,24 @@ func _on_btn_up(btn: BaseButton) -> void:
 	)
 
 
-## Smoothly fades and slides a UI panel into its resting position.
-func animate_panel_in(ctrl: Control, slide_offset: Vector2 = Vector2(0.0, 12.0), duration: float = 0.28, delay: float = 0.0) -> void:
+func _kill_panel_tween(ctrl: Control) -> void:
+	if ctrl.has_meta("_ui_panel_tween"):
+		var old_tw: Variant = ctrl.get_meta("_ui_panel_tween")
+		if old_tw is Tween and (old_tw as Tween).is_valid():
+			(old_tw as Tween).kill()
+
+
+## Smoothly fades and scales a UI panel into view without mutating container-managed position.
+func animate_panel_in(ctrl: Control, _slide_offset: Vector2 = Vector2.ZERO, duration: float = 0.22, delay: float = 0.0) -> void:
 	if not is_instance_valid(ctrl) or not ctrl.is_inside_tree():
 		return
-	var target_pos := ctrl.position
-	ctrl.position = target_pos + slide_offset
+	_kill_panel_tween(ctrl)
+	var use_scale := ctrl.size.x >= 4.0 and ctrl.size.y >= 4.0
+	if use_scale:
+		ctrl.pivot_offset = ctrl.size * 0.5
+		ctrl.scale = Vector2(0.965, 0.965)
+	else:
+		ctrl.scale = Vector2.ONE
 	ctrl.modulate.a = 0.0
 
 	var tw := ctrl.create_tween()
@@ -106,5 +118,48 @@ func animate_panel_in(ctrl: Control, slide_offset: Vector2 = Vector2(0.0, 12.0),
 	tw.set_parallel(true)
 	tw.set_trans(Tween.TRANS_CUBIC)
 	tw.set_ease(Tween.EASE_OUT)
-	tw.tween_property(ctrl, "position", target_pos, duration)
 	tw.tween_property(ctrl, "modulate:a", 1.0, duration)
+	if use_scale:
+		tw.tween_property(ctrl, "scale", Vector2.ONE, duration)
+	ctrl.set_meta("_ui_panel_tween", tw)
+
+
+## Smoothly fades and shrinks a UI panel out of view, then hides it and resets transform.
+func animate_panel_out(ctrl: Control, duration: float = 0.14) -> void:
+	if not is_instance_valid(ctrl) or not ctrl.is_inside_tree():
+		return
+	_kill_panel_tween(ctrl)
+	var use_scale := ctrl.size.x >= 4.0 and ctrl.size.y >= 4.0
+	if use_scale:
+		ctrl.pivot_offset = ctrl.size * 0.5
+
+	var tw := ctrl.create_tween()
+	tw.set_parallel(true)
+	tw.set_trans(Tween.TRANS_CUBIC)
+	tw.set_ease(Tween.EASE_IN)
+	tw.tween_property(ctrl, "modulate:a", 0.0, duration)
+	if use_scale:
+		tw.tween_property(ctrl, "scale", Vector2(0.97, 0.97), duration)
+	tw.chain().tween_callback(func() -> void:
+		if is_instance_valid(ctrl):
+			ctrl.hide()
+			ctrl.modulate.a = 1.0
+			ctrl.scale = Vector2.ONE
+	)
+	ctrl.set_meta("_ui_panel_tween", tw)
+
+
+## Brief celebratory or warning highlight flash on a control.
+func pulse_flash(ctrl: Control, flash_color: Color = Color(1.25, 1.15, 0.85, 1.0), duration: float = 0.35) -> void:
+	if not is_instance_valid(ctrl) or not ctrl.is_inside_tree():
+		return
+	if ctrl.has_meta("_ui_flash_tween"):
+		var old_ftw: Variant = ctrl.get_meta("_ui_flash_tween")
+		if old_ftw is Tween and (old_ftw as Tween).is_valid():
+			(old_ftw as Tween).kill()
+	ctrl.modulate = flash_color
+	var tw := ctrl.create_tween()
+	tw.set_trans(Tween.TRANS_QUAD)
+	tw.set_ease(Tween.EASE_OUT)
+	tw.tween_property(ctrl, "modulate", Color.WHITE, duration)
+	ctrl.set_meta("_ui_flash_tween", tw)

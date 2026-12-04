@@ -77,7 +77,7 @@ size_flags_vertical = 3
 theme_override_constants/separation = 16
 
 [node name="CountryListPanel" type="PanelContainer" parent="RootMargin/RootVBox/ContentHBox"]
-custom_minimum_size = Vector2(360, 0)
+custom_minimum_size = Vector2(260, 0)
 layout_mode = 2
 
 [node name="Margin" type="MarginContainer" parent="RootMargin/RootVBox/ContentHBox/CountryListPanel"]
@@ -185,7 +185,7 @@ layout_mode = 2
 text = "Афины"
 
 [node name="DossierPanel" type="PanelContainer" parent="RootMargin/RootVBox/ContentHBox"]
-custom_minimum_size = Vector2(440, 0)
+custom_minimum_size = Vector2(320, 0)
 layout_mode = 2
 
 [node name="Margin" type="MarginContainer" parent="RootMargin/RootVBox/ContentHBox/DossierPanel"]

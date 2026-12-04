@@ -2,10 +2,21 @@ extends Control
 
 const TARGET_SCENE := "res://scenes/map/world_map.tscn"
 
+const TIPS := [
+	"Совет: удерживайте ЛКМ на карте и тяните рамку, чтобы выбрать сразу несколько армий.",
+	"Совет: назначайте полководцев в нижней панели войска — их черты усиливают атаку, оборону и марш.",
+	"Совет: следите за настроением Буле (Сената) и завоёвывайте монополию >= 90% по 12 товарам.",
+	"Совет: правый клик по провинции прокладывает марш выбранным отрядам по дорогам и морским путям.",
+	"Совет: удерживайте СКМ, ПКМ или Alt + ЛКМ для панорамирования, Shift + ПКМ для наклона камеры.",
+]
+
+@onready var backdrop_map: TextureRect = $BackdropMap
+@onready var card: PanelContainer = $Center/Card
 @onready var flag_rect: TextureRect = $Center/Card/Margin/VBox/TopRow/Flag
 @onready var country_label: Label = $Center/Card/Margin/VBox/TopRow/TitleVBox/CountryLabel
 @onready var status_label: Label = $Center/Card/Margin/VBox/StatusLabel
 @onready var progress_bar: ProgressBar = $Center/Card/Margin/VBox/Progress
+@onready var tip_label: Label = $Center/Card/Margin/VBox/TipLabel
 
 var _progress_arr: Array = []
 var _visual_pct: float = 0.0
@@ -13,6 +24,16 @@ var _done: bool = false
 
 
 func _ready() -> void:
+	if backdrop_map != null and FileAccess.file_exists("res://assets/map/albedo_relief.png"):
+		var img := Image.load_from_file(ProjectSettings.globalize_path("res://assets/map/albedo_relief.png"))
+		if img != null:
+			img.generate_mipmaps()
+			backdrop_map.texture = ImageTexture.create_from_image(img)
+	if card != null:
+		var vp_w: float = get_viewport_rect().size.x
+		if vp_w > 0.0:
+			card.custom_minimum_size.x = clampf(560.0, 360.0, vp_w - 48.0)
+
 	var pid: String = GameState.player_country_id
 	if pid.is_empty():
 		pid = "attica"
@@ -21,6 +42,8 @@ func _ready() -> void:
 		flag_rect.texture = GameAssets.get_country_flag(pid)
 	if country_label != null:
 		country_label.text = str(prov.get("country_name", pid))
+	if tip_label != null and not TIPS.is_empty():
+		tip_label.text = TIPS[randi() % TIPS.size()]
 
 	ResourceLoader.load_threaded_request(TARGET_SCENE)
 

@@ -79,13 +79,17 @@ func _build_ui() -> void:
 	row.add_child(_confirm_btn)
 
 
-func ask(title: String, message: String, callback: Callable, confirm_label: String = "Подтвердить") -> void:
+func ask(title: String, message: String, callback: Callable, confirm_label: String = "Подтвердить", is_danger: bool = true) -> void:
 	_title_lbl.text = title
 	_msg_lbl.text = message
 	_confirm_btn.text = confirm_label
+	_confirm_btn.theme_type_variation = &"DangerButton" if is_danger else &"PrimaryButton"
+	var vp_w: float = get_viewport_rect().size.x
+	if vp_w > 0.0:
+		_panel.custom_minimum_size.x = minf(440.0, vp_w - 40.0)
 	_on_confirm = callback
 	visible = true
-	UIAnimator.animate_panel_in.call_deferred(_panel, Vector2(0.0, 10.0), 0.16)
+	UIAnimator.animate_panel_in.call_deferred(_panel, Vector2.ZERO, 0.18)
 
 
 func close() -> void:

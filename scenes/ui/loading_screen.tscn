@@ -20,6 +20,26 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.04, 0.047, 0.062, 1)
 
+[node name="BackdropMap" type="TextureRect" parent="."]
+modulate = Color(1, 1, 1, 0.26)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Vignette" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.03, 0.038, 0.052, 0.68)
+
 [node name="Center" type="CenterContainer" parent="."]
 layout_mode = 1
 anchors_preset = 15

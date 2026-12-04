@@ -65,22 +65,22 @@ static func render(body: VBoxContainer) -> void:
 	var slave_pen: float = float(inc.get("slave_penalty", 0.0))
 	var slave_warn: String = ""
 	if slave_pen > 0.01:
-		slave_warn = "\n[color=#d96b64]⚠ Избыток рабов снижает эффективность: -%.0f%%[/color]" % (slave_pen * 100.0)
+		slave_warn = "\n[color=%s]Внимание: избыток рабов снижает эффективность: -%.0f%%[/color]" % [UiText.COL_DANGER, slave_pen * 100.0]
 
 	var ctrl_lbl := RichTextLabel.new()
 	ctrl_lbl.bbcode_enabled = true
 	ctrl_lbl.fit_content = true
 	ctrl_lbl.text = (
 		"[b]Контроль территорий и население[/b]\n"
-		+ "Провинции: [color=#e8c97e]%d / %d[/color]   •   Области: [color=#e8c97e]%d / %d[/color]   •   Разведано: [color=#759bd6]%d / %d[/color]\n" % [
-			owned.size(), total_provs, owned_subs, total_subs, explored_cnt, total_provs
+		+ "Провинции: [color=%s]%d / %d[/color]   •   Области: [color=%s]%d / %d[/color]   •   Разведано: [color=%s]%d / %d[/color]\n" % [
+			UiText.COL_GOLD, owned.size(), total_provs, UiText.COL_GOLD, owned_subs, total_subs, UiText.COL_INFO, explored_cnt, total_provs
 		]
-		+ "Городов: [color=#e8c97e]%d[/color] (слотов: %d / %d)   •   Военная мощь: [color=#5cba86]%.1f[/color]\n" % [
-			int(st.get("cities", 1)), int(st.get("used_slots", 0)), int(st.get("total_slots", 0)), float(st.get("military", 0.0))
+		+ "Городов: [color=%s]%d[/color] (слотов: %d / %d)   •   Военная мощь: [color=%s]%.1f[/color]\n" % [
+			UiText.COL_GOLD, int(st.get("cities", 1)), int(st.get("used_slots", 0)), int(st.get("total_slots", 0)), UiText.COL_GOOD, float(st.get("military", 0.0))
 		]
-		+ "Граждане: [color=#e8c97e]%d[/color] (%+d/х.) | Сенаторы: [color=#759bd6]%d[/color] | Рабы: %d (ассим. %d/х.)%s" % [
-			int(st.get("citizens", 0)), int(inc.get("citizen_growth", 0)),
-			int(st.get("senators", 0)), int(st.get("slaves", 0)), int(inc.get("assimilated", 0)), slave_warn
+		+ "Граждане: [color=%s]%d[/color] (%+d/х.) | Сенаторы: [color=%s]%d[/color] | Рабы: %d (ассим. %d/х.)%s" % [
+			UiText.COL_GOLD, int(st.get("citizens", 0)), int(inc.get("citizen_growth", 0)),
+			UiText.COL_INFO, int(st.get("senators", 0)), int(st.get("slaves", 0)), int(inc.get("assimilated", 0)), slave_warn
 		]
 	)
 	ctrl_vb.add_child(ctrl_lbl)
@@ -128,6 +128,25 @@ static func render(body: VBoxContainer) -> void:
 	]
 	inc_vb.add_child(det)
 	body.add_child(inc_card)
+
+	# Senate & Generals quick overview card
+	var sen: Dictionary = GameState.ensure_country_senate(cid)
+	var facs: Dictionary = sen.get("factions", {})
+	var sen_mood: float = float(sen.get("mood", 65.0))
+	var mods: Dictionary = ModifierEngine.compute_country_modifiers(cid, GameState)
+	var gen_cnt: int = GameState.get_country_generals(cid).size()
+	var sg_card := PanelContainer.new()
+	sg_card.theme_type_variation = &"CardPanel"
+	var sg_rt := RichTextLabel.new()
+	sg_rt.bbcode_enabled = true
+	sg_rt.fit_content = true
+	var mood_col: String = UiText.COL_GOOD if sen_mood >= 60.0 else (UiText.COL_WARN if sen_mood >= 40.0 else UiText.COL_DANGER)
+	sg_rt.text = "[b]Буле и командование[/b]\nСогласие совета: [color=%s]%.0f%%[/color] (Эвпатриды: %d | Полемархи: %d | Философы: %d) • Отдача: %+.1f%%\nНа службе полководцев: [color=%s]%d[/color]" % [
+		mood_col, sen_mood, int(facs.get("aristocrats", 0)), int(facs.get("polemarchs", 0)), int(facs.get("philosophers", 0)),
+		float(mods.get("senator_effective_bonus", 0.0)) * 100.0, UiText.COL_GOLD, gen_cnt
+	]
+	sg_card.add_child(sg_rt)
+	body.add_child(sg_card)
 
 	var allies: Array = country.get("allies", [])
 	var vassals: Array = country.get("vassals", [])

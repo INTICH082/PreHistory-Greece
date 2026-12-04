@@ -62,7 +62,8 @@ func _build_ui() -> void:
 	hdr.add_child(_title_lbl)
 
 	var x_btn := Button.new()
-	x_btn.text = "✕"
+	x_btn.text = "X"
+	x_btn.custom_minimum_size = Vector2(32, 32)
 	x_btn.pressed.connect(close)
 	hdr.add_child(x_btn)
 
@@ -108,9 +109,12 @@ func open(allow_save: bool) -> void:
 	_title_lbl.text = "Сохранение и загрузка" if allow_save else "Загрузить кампанию"
 	if allow_save:
 		_slot_input.text = "%s_t%d" % [GameState.player_country_id, GameState.current_turn]
+	var vp := get_viewport_rect().size
+	if vp.x > 0.0 and vp.y > 0.0:
+		_panel.custom_minimum_size = Vector2(clampf(620.0, 420.0, vp.x - 48.0), clampf(460.0, 320.0, vp.y - 64.0))
 	_refresh_list()
 	visible = true
-	UIAnimator.animate_panel_in.call_deferred(_panel, Vector2(0.0, 12.0), 0.18)
+	UIAnimator.animate_panel_in.call_deferred(_panel, Vector2.ZERO, 0.20)
 
 
 func close() -> void:
@@ -186,7 +190,8 @@ func _refresh_list() -> void:
 		hb.add_child(load_btn)
 
 		var del_btn := Button.new()
-		del_btn.text = "✕"
+		del_btn.theme_type_variation = &"DangerButton"
+		del_btn.text = "Удалить"
 		del_btn.tooltip_text = "Удалить сохранение"
 		del_btn.pressed.connect(func() -> void:
 			SaveLoadSystem.delete_save(slot)

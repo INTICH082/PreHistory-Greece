@@ -43,21 +43,21 @@ static func render(body: VBoxContainer, emit_toast: Callable, confirm_cb: Callab
 		info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		info.bbcode_enabled = true
 		info.fit_content = true
-		var status_str: String = "[color=#9aa3ad]Покорена[/color]"
+		var status_str: String = "[color=%s]Покорена[/color]" % UiText.COL_MUTED
 		if alive:
 			if at_war:
 				var wscore: int = DiplomacyWarSystem.get_war_score_for(pid, other_id, GameState)
-				status_str = "[color=#d96b64]⚔ Война (счёт: %+d%%)[/color]" % wscore
+				status_str = "[color=%s]Война (счёт: %+d%%)[/color]" % [UiText.COL_DANGER, wscore]
 			elif vassal_of == pid:
-				status_str = "[color=#a855f7]♛ Ваш вассал[/color]"
+				status_str = "[color=%s]Ваш вассал[/color]" % UiText.COL_PURPLE
 			elif not vassal_of.is_empty():
 				var ov_name: String = str(GameData.get_province(vassal_of).get("country_name", vassal_of))
-				status_str = "[color=#a855f7]Вассал (%s)[/color]" % ov_name
+				status_str = "[color=%s]Вассал (%s)[/color]" % [UiText.COL_PURPLE, ov_name]
 			elif allied:
-				status_str = "[color=#5cba86]★ Союз[/color]"
+				status_str = "[color=%s]Союз[/color]" % UiText.COL_GOOD
 			else:
 				status_str = "Мир"
-		var rel_col: String = "#5cba86" if rel >= 20 else ("#d96b64" if rel <= -20 else "#e8c97e")
+		var rel_col: String = UiText.COL_GOOD if rel >= 20 else (UiText.COL_DANGER if rel <= -20 else UiText.COL_GOLD)
 		info.text = "[b]%s[/b] (%s)\n%s • [color=%s]%+d[/color]" % [
 			str(p.get("country_name", other_id)), str(gov.get("name", "")), status_str, rel_col, rel
 		]
@@ -84,18 +84,19 @@ static func render(body: VBoxContainer, emit_toast: Callable, confirm_cb: Callab
 			hb.add_child(ally_btn)
 
 			var war_btn := Button.new()
+			war_btn.theme_type_variation = &"DangerButton"
 			war_btn.text = "Война"
 			war_btn.disabled = at_war or vassal_of == pid
 			war_btn.pressed.connect(func() -> void:
 				var cname: String = str(p.get("country_name", other_id))
+				var on_war := func() -> void:
+					var res: Dictionary = GameState.declare_war(pid, other_id)
+					emit_toast.call("Объявлена война!" if bool(res.get("ok", false)) else str(res.get("reason", "")), not bool(res.get("ok", false)))
+					refresh_cb.call()
 				confirm_cb.call(
 					"Объявление войны",
 					"Вы уверены, что хотите объявить войну державе [b]%s[/b]? Её союзники могут вступить в конфликт!" % cname,
-					func() -> void:
-						var res: Dictionary = GameState.declare_war(pid, other_id)
-						emit_toast.call("Объявлена война!" if bool(res.get("ok", false)) else str(res.get("reason", "")), not bool(res.get("ok", false)))
-						refresh_cb.call()
-					,
+					on_war,
 					"Объявить войну"
 				)
 			)
