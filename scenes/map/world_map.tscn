@@ -11,20 +11,12 @@
 [ext_resource type="Script" path="res://scripts/ui/settings_modal.gd" id="9_settings"]
 [ext_resource type="Script" path="res://scripts/world/army_manager.gd" id="10_army"]
 
-[sub_resource type="ProceduralSkyMaterial" id="SkyMat_1"]
-sky_top_color = Color(0.28, 0.48, 0.72, 1)
-sky_horizon_color = Color(0.68, 0.78, 0.86, 1)
-ground_bottom_color = Color(0.12, 0.22, 0.34, 1)
-ground_horizon_color = Color(0.55, 0.68, 0.78, 1)
-
-[sub_resource type="Sky" id="Sky_1"]
-sky_material = SubResource("SkyMat_1")
-
 [sub_resource type="Environment" id="Env_1"]
-background_mode = 2
-sky = SubResource("Sky_1")
-ambient_light_source = 3
-ambient_light_energy = 0.45
+background_mode = 3
+background_canvas_max_layer = -1
+ambient_light_source = 2
+ambient_light_color = Color(0.86, 0.89, 0.95, 1)
+ambient_light_energy = 0.52
 tonemap_mode = 2
 
 [node name="World" type="Node3D"]
@@ -32,7 +24,7 @@ script = ExtResource("1_world")
 
 [node name="Camera3D" type="Camera3D" parent="."]
 projection = 1
-size = 620.0
+size = 480.0
 near = 1.0
 far = 3500.0
 script = ExtResource("2_cam")
@@ -263,6 +255,12 @@ theme_type_variation = &"NavButton"
 alignment = 0
 text = "Слои карты"
 
+[node name="BtnConstructor" type="Button" parent="UI/LeftNavRail/Margin/NavScroll/NavVBox"]
+layout_mode = 2
+theme_type_variation = &"NavButton"
+alignment = 0
+text = "Конструктор"
+
 [node name="BtnSaveLoad" type="Button" parent="UI/LeftNavRail/Margin/NavScroll/NavVBox"]
 layout_mode = 2
 theme_type_variation = &"NavButton"
@@ -377,8 +375,8 @@ anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
 offset_left = 196.0
-offset_top = -310.0
-offset_right = 510.0
+offset_top = -48.0
+offset_right = 516.0
 offset_bottom = -48.0
 grow_vertical = 0
 
@@ -464,8 +462,8 @@ visible = false
 anchors_preset = 0
 offset_left = 196.0
 offset_top = 64.0
-offset_right = 536.0
-offset_bottom = 420.0
+offset_right = 544.0
+offset_bottom = 64.0
 
 [node name="Margin" type="MarginContainer" parent="UI/ForeignPanel"]
 layout_mode = 2

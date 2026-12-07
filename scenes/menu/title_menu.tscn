@@ -87,6 +87,11 @@ custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
 text = "Загрузить игру"
 
+[node name="ConstructorBtn" type="Button" parent="Center/MenuPanel/Margin/VBox"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+text = "Конструктор карты"
+
 [node name="SettingsBtn" type="Button" parent="Center/MenuPanel/Margin/VBox"]
 custom_minimum_size = Vector2(0, 44)
 layout_mode = 2

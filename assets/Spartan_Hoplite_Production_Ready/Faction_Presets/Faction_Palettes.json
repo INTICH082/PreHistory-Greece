@@ -1,0 +1,47 @@
+{
+  "Sparta": {
+    "cloak": "#8F1717",
+    "crest": "#9E1E1E",
+    "armor": "#9A6A32",
+    "tunic": "#D9CEB1",
+    "shield": "#765B3A",
+    "emblem": "#A8201B",
+    "symbol": "Lambda"
+  },
+  "Athens": {
+    "cloak": "#243D62",
+    "crest": "#243D62",
+    "armor": "#A77A3E",
+    "tunic": "#E5D9BD",
+    "shield": "#A17A45",
+    "emblem": "#D7B45B",
+    "symbol": "Owl / olive"
+  },
+  "Macedonia": {
+    "cloak": "#3D477A",
+    "crest": "#3D477A",
+    "armor": "#B18A4B",
+    "tunic": "#E4D7B9",
+    "shield": "#80623D",
+    "emblem": "#D9B44A",
+    "symbol": "Vergina Sun"
+  },
+  "Thebes": {
+    "cloak": "#7A2636",
+    "crest": "#7A2636",
+    "armor": "#987344",
+    "tunic": "#D8CFB8",
+    "shield": "#70563D",
+    "emblem": "#C9B16D",
+    "symbol": "Boeotian shield"
+  },
+  "Corinth": {
+    "cloak": "#572B59",
+    "crest": "#572B59",
+    "armor": "#A77A43",
+    "tunic": "#E4D6B6",
+    "shield": "#73583C",
+    "emblem": "#C5A65B",
+    "symbol": "Pegasus"
+  }
+}

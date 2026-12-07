@@ -43,6 +43,10 @@ func setup(
 	_minimap_mat.set_shader_parameter("territory_id_tex", load_tex_cb.call(str(assets.get("territory_id_map", ""))))
 	_minimap_mat.set_shader_parameter("territory_palette_tex", territory_manager.palette_texture)
 	_minimap_mat.set_shader_parameter("territory_borders_tex", load_tex_cb.call(str(assets.get("territory_borders", ""))))
+	var clouds_tex: Texture2D = load_tex_cb.call("res://assets/textures/map/fog_clouds.png") as Texture2D
+	if clouds_tex != null:
+		_minimap_mat.set_shader_parameter("fog_clouds_tex", clouds_tex)
+		_minimap_mat.set_shader_parameter("has_fog_clouds", true)
 	_minimap_mat.set_shader_parameter("fog_mask_tex", territory_manager.fog_texture)
 	_minimap_mat.set_shader_parameter("use_fog", true)
 	_minimap_mat.set_shader_parameter("selected_territory_id", 1)
@@ -94,10 +98,10 @@ func refresh_markers() -> void:
 		var a: Dictionary = a_var
 		var acid: String = str(a.get("country_id", ""))
 		var sub_id: String = str(a.get("subprovince_id", ""))
-		var parent_pid: String = str(GameData.get_subprovince(sub_id).get("parent_province_id", ""))
-		if acid != pid and not GameState.is_province_explored(pid, parent_pid):
-			continue
 		var uv_arr: Array = a.get("current_uv", [0.5, 0.5])
+		var a_uv := Vector2(float(uv_arr[0]), float(uv_arr[1]))
+		if acid != pid and not GameState.is_subprovince_explored(pid, sub_id) and not territory_manager.is_uv_visible(a_uv, 0.36):
+			continue
 		var dot := ColorRect.new()
 		dot.size = Vector2(4, 4)
 		dot.mouse_filter = Control.MOUSE_FILTER_IGNORE

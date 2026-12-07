@@ -40,11 +40,12 @@ func _build_shell() -> void:
 	_drawer_panel.anchor_left = 0.0
 	_drawer_panel.anchor_top = 0.0
 	_drawer_panel.anchor_right = 0.0
-	_drawer_panel.anchor_bottom = 1.0
+	_drawer_panel.anchor_bottom = 0.0
 	_drawer_panel.offset_left = 196.0
 	_drawer_panel.offset_top = 64.0
-	_drawer_panel.offset_right = 760.0
-	_drawer_panel.offset_bottom = -46.0
+	_drawer_panel.offset_right = 860.0
+	_drawer_panel.offset_bottom = 600.0
+	_drawer_panel.clip_contents = true
 	_drawer_panel.mouse_filter = Control.MOUSE_FILTER_STOP
 	add_child(_drawer_panel)
 
@@ -86,6 +87,7 @@ func _build_shell() -> void:
 	_body_scroll = ScrollContainer.new()
 	_body_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_body_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_body_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	vbox.add_child(_body_scroll)
 
 	_body_container = VBoxContainer.new()
@@ -130,9 +132,35 @@ func _compute_drawer_width(modal_id: String) -> float:
 	var vp_w: float = get_viewport_rect().size.x
 	if vp_w <= 0.0:
 		vp_w = 1920.0
-	var desired: float = 860.0 if modal_id == "tech" else (760.0 if modal_id in ["statistics", "laws", "diplomacy", "resources", "senate"] else 600.0)
+	var desired: float = 860.0 if modal_id == "tech" else (780.0 if modal_id in ["statistics", "laws", "diplomacy", "resources", "senate"] else (700.0 if modal_id == "government" else 640.0))
+	if _body_container != null:
+		var content_min_w: float = _body_container.get_combined_minimum_size().x + 64.0
+		desired = maxf(desired, content_min_w)
 	var max_safe: float = maxf(460.0, vp_w - 216.0)
 	return clampf(desired, 440.0, max_safe)
+
+
+func _fit_drawer_to_content() -> void:
+	if not visible or _current_modal_id.is_empty() or _current_modal_id == "endgame":
+		return
+	var vp: Vector2 = get_viewport_rect().size
+	if vp.x <= 0.0 or vp.y <= 0.0:
+		return
+	var w: float = _compute_drawer_width(_current_modal_id)
+	var max_h: float = maxf(260.0, vp.y - 114.0)
+	var content_h: float = 360.0
+	if _body_container != null:
+		content_h = _body_container.get_combined_minimum_size().y + 116.0
+	var h: float = clampf(content_h, 220.0, max_h)
+	_drawer_panel.anchor_top = 0.0
+	_drawer_panel.anchor_bottom = 0.0
+	_drawer_panel.offset_top = 64.0
+	_drawer_panel.offset_bottom = 64.0 + h
+	if _drawer_tween == null or not _drawer_tween.is_running():
+		_drawer_panel.offset_left = 196.0
+		_drawer_panel.offset_right = 196.0 + w
+	else:
+		_drawer_panel.offset_right = _drawer_panel.offset_left + w
 
 
 func _on_viewport_resized() -> void:
@@ -141,19 +169,19 @@ func _on_viewport_resized() -> void:
 	if _current_modal_id == "endgame":
 		_apply_endgame_layout()
 	else:
-		var w: float = _compute_drawer_width(_current_modal_id)
-		_drawer_panel.offset_left = 196.0
-		_drawer_panel.offset_right = 196.0 + w
 		_render_current_modal()
+		_fit_drawer_to_content.call_deferred()
 
 
 func _apply_drawer_anchors() -> void:
+	var vp: Vector2 = get_viewport_rect().size
+	var max_h: float = maxf(260.0, vp.y - 114.0) if vp.y > 0.0 else 720.0
 	_drawer_panel.anchor_left = 0.0
 	_drawer_panel.anchor_top = 0.0
 	_drawer_panel.anchor_right = 0.0
-	_drawer_panel.anchor_bottom = 1.0
+	_drawer_panel.anchor_bottom = 0.0
 	_drawer_panel.offset_top = 64.0
-	_drawer_panel.offset_bottom = -46.0
+	_drawer_panel.offset_bottom = 64.0 + minf(680.0, max_h)
 
 
 func _apply_endgame_layout() -> void:
@@ -182,11 +210,11 @@ func open_modal(modal_id: String) -> void:
 		_drawer_tween.kill()
 
 	_apply_drawer_anchors()
+	_render_current_modal()
 	var width: float = _compute_drawer_width(modal_id)
 	_drawer_panel.offset_left = 176.0
 	_drawer_panel.offset_right = 176.0 + width
 	_drawer_panel.modulate.a = 0.0
-	_render_current_modal()
 
 	_drawer_tween = _drawer_panel.create_tween()
 	_drawer_tween.set_parallel(true)
@@ -195,6 +223,8 @@ func open_modal(modal_id: String) -> void:
 	_drawer_tween.tween_property(_drawer_panel, "offset_left", 196.0, 0.22)
 	_drawer_tween.tween_property(_drawer_panel, "offset_right", 196.0 + width, 0.22)
 	_drawer_tween.tween_property(_drawer_panel, "modulate:a", 1.0, 0.20)
+	_drawer_tween.finished.connect(_fit_drawer_to_content)
+	_fit_drawer_to_content.call_deferred()
 
 
 func close_modal() -> void:
@@ -275,6 +305,8 @@ func _render_current_modal() -> void:
 		"reports":
 			_title_label.text = "События хода и битвы"
 			TurnReportsView.render(_body_container)
+
+	_fit_drawer_to_content.call_deferred()
 
 
 func _on_game_ended(result_type: String, details: Dictionary) -> void:

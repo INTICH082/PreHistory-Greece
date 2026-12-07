@@ -572,7 +572,7 @@
     },
     {
       "id": "chalcidice_thrace_4",
-      "name": "Халкидика и Фракия (4)",
+      "name": "Фракия (4)",
       "parent_province_id": "chalcidice_thrace",
       "is_capital": false,
       "uv": [
@@ -582,7 +582,7 @@
     },
     {
       "id": "chalcidice_thrace_5",
-      "name": "Халкидика и Фракия (5)",
+      "name": "Фракия (5)",
       "parent_province_id": "chalcidice_thrace",
       "is_capital": false,
       "uv": [
@@ -592,7 +592,7 @@
     },
     {
       "id": "chalcidice_thrace_6",
-      "name": "Халкидика и Фракия (6)",
+      "name": "Фракия (6)",
       "parent_province_id": "chalcidice_thrace",
       "is_capital": false,
       "uv": [

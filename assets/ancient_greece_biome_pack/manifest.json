@@ -1,0 +1,103 @@
+{
+  "pack": "Ancient Greece Biome Material Pack",
+  "texture_resolution": [
+    1024,
+    1024
+  ],
+  "biomes": [
+    {
+      "folder": "01_Plains",
+      "maps": [
+        "Albedo.png",
+        "Normal.png",
+        "Roughness.png",
+        "Height.png"
+      ]
+    },
+    {
+      "folder": "02_Sandy_Coast",
+      "maps": [
+        "Albedo.png",
+        "Normal.png",
+        "Roughness.png",
+        "Height.png"
+      ]
+    },
+    {
+      "folder": "03_Forested_Highlands",
+      "maps": [
+        "Albedo.png",
+        "Normal.png",
+        "Roughness.png",
+        "Height.png"
+      ]
+    },
+    {
+      "folder": "04_Olive_Groves",
+      "maps": [
+        "Albedo.png",
+        "Normal.png",
+        "Roughness.png",
+        "Height.png"
+      ]
+    },
+    {
+      "folder": "05_Mountains",
+      "maps": [
+        "Albedo.png",
+        "Normal.png",
+        "Roughness.png",
+        "Height.png"
+      ]
+    },
+    {
+      "folder": "06_Hills",
+      "maps": [
+        "Albedo.png",
+        "Normal.png",
+        "Roughness.png",
+        "Height.png"
+      ]
+    }
+  ],
+  "props": [
+    {
+      "file": "Mediterranean_Pine_Tree.png",
+      "type": "transparent_billboard_sprite"
+    },
+    {
+      "file": "Olive_Tree.png",
+      "type": "transparent_billboard_sprite"
+    },
+    {
+      "file": "Fruit_Tree.png",
+      "type": "transparent_billboard_sprite"
+    },
+    {
+      "file": "Oak_Tree.png",
+      "type": "transparent_billboard_sprite"
+    },
+    {
+      "file": "Low_Shrub.png",
+      "type": "transparent_billboard_sprite"
+    },
+    {
+      "file": "Rock_Boulder.png",
+      "type": "transparent_billboard_sprite"
+    },
+    {
+      "file": "Grass_Clump.png",
+      "type": "transparent_billboard_sprite"
+    },
+    {
+      "file": "Small_Stones.png",
+      "type": "transparent_billboard_sprite"
+    },
+    {
+      "file": "Dry_Scrub.png",
+      "type": "transparent_billboard_sprite"
+    }
+  ],
+  "normal_format": "Tangent-space RGB, OpenGL convention (+Y)",
+  "notes": "Procedural stylized textures; inspect/import settings in target engine."
+}

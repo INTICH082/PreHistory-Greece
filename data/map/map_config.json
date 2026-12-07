@@ -55,6 +55,7 @@
     "territory_borders": "res://assets/map/territory_borders.png",
     "territory_palette": "res://assets/map/territory_palette.png",
     "subprovince_id_map": "res://assets/map/subprovince_id_map.png",
-    "subprovince_borders": "res://assets/map/subprovince_borders.png"
+    "subprovince_borders": "res://assets/map/subprovince_borders.png",
+    "water_data": "res://assets/map/water_data.png"
   }
 }

@@ -178,3 +178,17 @@ func refresh() -> void:
 		btn_open_dip.text = "Мирные переговоры / Дипломатия" if at_war else "Открыть Дипломатию"
 	if foreign_march_btn != null:
 		foreign_march_btn.visible = bool(_has_player_army_selected.call()) and not selected_subprovince_id.is_empty()
+	_refit_panel.call_deferred()
+
+
+func _refit_panel() -> void:
+	if foreign_panel == null or not foreign_panel.visible:
+		return
+	var min_sz: Vector2 = foreign_panel.get_combined_minimum_size()
+	var vp: Vector2 = foreign_panel.get_viewport_rect().size
+	var target_w: float = clampf(maxf(360.0, min_sz.x + 8.0), 340.0, maxf(380.0, vp.x - 320.0))
+	var target_h: float = clampf(min_sz.y + 4.0, 220.0, maxf(260.0, vp.y - 120.0))
+	foreign_panel.offset_left = 196.0
+	foreign_panel.offset_right = 196.0 + target_w
+	foreign_panel.offset_top = 64.0
+	foreign_panel.offset_bottom = 64.0 + target_h

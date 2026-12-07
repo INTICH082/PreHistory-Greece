@@ -5,6 +5,7 @@ extends Control
 @onready var continue_btn: Button = $Center/MenuPanel/Margin/VBox/ContinueBtn
 @onready var play_btn: Button = $Center/MenuPanel/Margin/VBox/PlayBtn
 @onready var load_btn: Button = $Center/MenuPanel/Margin/VBox/LoadBtn
+@onready var constructor_btn: Button = $Center/MenuPanel/Margin/VBox/ConstructorBtn
 @onready var settings_btn: Button = $Center/MenuPanel/Margin/VBox/SettingsBtn
 @onready var exit_btn: Button = $Center/MenuPanel/Margin/VBox/ExitBtn
 @onready var settings_modal: SettingsModal = $SettingsModal
@@ -54,7 +55,15 @@ func _ready() -> void:
 
 	if play_btn != null:
 		play_btn.pressed.connect(func() -> void:
+			GameState.launch_constructor_mode = false
 			get_tree().change_scene_to_file("res://scenes/main.tscn")
+		)
+	if constructor_btn != null:
+		constructor_btn.pressed.connect(func() -> void:
+			GameState.launch_constructor_mode = true
+			if not GameState.is_game_active:
+				GameState.start_new_game("attica")
+			get_tree().change_scene_to_file("res://scenes/map/world_map.tscn")
 		)
 	if settings_btn != null and settings_modal != null:
 		settings_btn.pressed.connect(func() -> void:

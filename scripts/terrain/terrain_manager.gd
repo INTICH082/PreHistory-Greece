@@ -221,3 +221,124 @@ func _build_chunk_mesh(u0: float, v0: float, u1: float, v1: float, verts_per_sid
 	var mesh := ArrayMesh.new()
 	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
 	return mesh
+
+
+func sculpt_brush(uv: Vector2, mode: String, radius_uv: float, strength_m: float, flatten_target_m: float = 0.0) -> void:
+	if _raw_heights.is_empty() or coords == null:
+		return
+	var gw := coords.grid_width
+	var gh := coords.grid_height
+	var cx := uv.x * float(gw - 1)
+	var cy := uv.y * float(gh - 1)
+	var r_px := maxf(2.0, radius_uv * float(gw - 1))
+	var r_sq := r_px * r_px
+
+	var x0 := clampi(int(floor(cx - r_px)), 1, gw - 2)
+	var x1 := clampi(int(ceil(cx + r_px)), 1, gw - 2)
+	var y0 := clampi(int(floor(cy - r_px)), 1, gh - 2)
+	var y1 := clampi(int(ceil(cy + r_px)), 1, gh - 2)
+
+	if mode == "smooth":
+		var snap := PackedFloat32Array()
+		var bw := x1 - x0 + 3
+		var bh := y1 - y0 + 3
+		snap.resize(bw * bh)
+		for sy in range(bh):
+			var gy := clampi(y0 - 1 + sy, 0, gh - 1)
+			for sx in range(bw):
+				var gx := clampi(x0 - 1 + sx, 0, gw - 1)
+				snap[sy * bw + sx] = _raw_heights[gy * gw + gx]
+		var alpha := clampf(absf(strength_m) / 120.0, 0.08, 0.75)
+		for py in range(y0, y1 + 1):
+			var dy := float(py) - cy
+			var sy := py - (y0 - 1)
+			for px in range(x0, x1 + 1):
+				var dx := float(px) - cx
+				var d_sq := dx * dx + dy * dy
+				if d_sq > r_sq:
+					continue
+				var falloff := 1.0 - sqrt(d_sq) / r_px
+				var sx := px - (x0 - 1)
+				var avg := (
+					snap[(sy - 1) * bw + sx] + snap[(sy + 1) * bw + sx] +
+					snap[sy * bw + (sx - 1)] + snap[sy * bw + (sx + 1)] +
+					snap[sy * bw + sx]
+				) * 0.2
+				var idx := py * gw + px
+				_raw_heights[idx] = lerpf(_raw_heights[idx], avg, alpha * falloff)
+	else:
+		var flat_alpha := clampf(absf(strength_m) / 140.0, 0.08, 0.70)
+		for py in range(y0, y1 + 1):
+			var dy := float(py) - cy
+			for px in range(x0, x1 + 1):
+				var dx := float(px) - cx
+				var d_sq := dx * dx + dy * dy
+				if d_sq > r_sq:
+					continue
+				var d_norm := sqrt(d_sq) / r_px
+				var falloff := 1.0 - d_norm * d_norm * (3.0 - 2.0 * d_norm)
+				var idx := py * gw + px
+				if mode == "raise":
+					_raw_heights[idx] = clampf(_raw_heights[idx] + strength_m * falloff, -4500.0, 3600.0)
+				elif mode == "lower":
+					_raw_heights[idx] = clampf(_raw_heights[idx] - strength_m * falloff, -4500.0, 3600.0)
+				elif mode == "flatten":
+					_raw_heights[idx] = lerpf(_raw_heights[idx], flatten_target_m, flat_alpha * falloff)
+
+	rebuild_chunks_in_uv_rect(
+		clampf(uv.x - radius_uv, 0.0, 1.0),
+		clampf(uv.y - radius_uv, 0.0, 1.0),
+		clampf(uv.x + radius_uv, 0.0, 1.0),
+		clampf(uv.y + radius_uv, 0.0, 1.0)
+	)
+
+
+func rebuild_chunks_in_uv_rect(u_min: float, v_min: float, u_max: float, v_max: float) -> void:
+	if chunk_nodes.is_empty():
+		return
+	var lod0_v := mini(base_chunk_vertices, 129)
+	var lod1_v := 65
+	var lod2_v := 33
+	var pad := 0.004
+	for cy in range(chunk_grid_y):
+		var v0 := float(cy) / float(chunk_grid_y)
+		var v1 := float(cy + 1) / float(chunk_grid_y)
+		if v1 + pad < v_min or v0 - pad > v_max:
+			continue
+		for cx in range(chunk_grid_x):
+			var u0 := float(cx) / float(chunk_grid_x)
+			var u1 := float(cx + 1) / float(chunk_grid_x)
+			if u1 + pad < u_min or u0 - pad > u_max:
+				continue
+			var i := cy * chunk_grid_x + cx
+			if i < 0 or i >= chunk_lod_meshes.size():
+				continue
+			var m0 := _build_chunk_mesh(u0, v0, u1, v1, lod0_v)
+			var m1 := _build_chunk_mesh(u0, v0, u1, v1, lod1_v)
+			var m2 := _build_chunk_mesh(u0, v0, u1, v1, lod2_v)
+			var info: Dictionary = chunk_lod_meshes[i]
+			info["lod0"] = m0
+			info["lod1"] = m1
+			info["lod2"] = m2
+			var cur_lod := int(info.get("current_lod", 1))
+			chunk_nodes[i].mesh = info["lod%d" % cur_lod] as Mesh
+
+
+func save_heightmap_to_dir(dir_path: String) -> bool:
+	if _raw_heights.is_empty():
+		return false
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(dir_path))
+	var f := FileAccess.open(ProjectSettings.globalize_path(dir_path.path_join("heightmap_f32.raw")), FileAccess.WRITE)
+	if f == null:
+		return false
+	f.store_buffer(_raw_heights.to_byte_array())
+	return true
+
+
+func load_heightmap_from_dir(dir_path: String) -> bool:
+	var p := ProjectSettings.globalize_path(dir_path.path_join("heightmap_f32.raw"))
+	if not FileAccess.file_exists(p):
+		return false
+	_load_heightmap_raw(p)
+	_build_terrain_chunks()
+	return true

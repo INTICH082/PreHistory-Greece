@@ -20,6 +20,7 @@ var current_turn: int = 1
 var current_year: int = -800
 var player_country_id: String = ""
 var is_game_active: bool = false
+var launch_constructor_mode: bool = false
 var is_dirty_unsaved: bool = false
 var autosave_enabled: bool = true
 
@@ -49,6 +50,8 @@ var active_wars: Array = []
 var trade_deals: Array = []
 ## Исследованные провинции (туман войны): country_id -> Array[String]
 var explored_provinces: Dictionary = {}
+## Исследованные мини-провинции (умный туман по расстоянию): country_id -> Array[String]
+var explored_subprovinces: Dictionary = {}
 ## Журнал событий последнего хода, отчёты о битвах и действия ИИ за последний ход
 var turn_events_log: Array = []
 var battle_reports: Array = []
@@ -85,6 +88,7 @@ func start_new_game(chosen_country_id: String) -> void:
 	active_wars.clear()
 	trade_deals.clear()
 	explored_provinces.clear()
+	explored_subprovinces.clear()
 	turn_events_log.clear()
 	battle_reports.clear()
 	ai_turn_actions.clear()
@@ -95,12 +99,9 @@ func start_new_game(chosen_country_id: String) -> void:
 		province_owners[cid] = cid
 		province_buildings[cid] = {}
 		countries[cid] = _create_initial_country_state(prov)
-		var exp_list: Array[String] = [cid]
-		for n_var in prov.get("neighbors", []):
-			var nid: String = str(n_var)
-			if not exp_list.has(nid):
-				exp_list.append(nid)
-		explored_provinces[cid] = exp_list
+		# Only own territory is explored at start; distant neighbors remain hidden behind fog of war
+		explored_provinces[cid] = [cid]
+		explored_subprovinces[cid] = []
 
 	for sub_var in GameData.subprovinces:
 		var sub: Dictionary = sub_var
@@ -108,6 +109,10 @@ func start_new_game(chosen_country_id: String) -> void:
 		var parent_pid: String = str(sub.get("parent_province_id", ""))
 		if not sid.is_empty():
 			mini_province_owners[sid] = parent_pid
+			var exp_subs: Array = explored_subprovinces.get(parent_pid, [])
+			if not exp_subs.has(sid):
+				exp_subs.append(sid)
+			explored_subprovinces[parent_pid] = exp_subs
 
 	_init_starting_diplomacy()
 	_init_starting_armies()
@@ -1088,12 +1093,33 @@ func get_victory_progress(country_id: String) -> Dictionary:
 	}
 
 
+func is_subprovince_explored(country_id: String, sub_id: String) -> bool:
+	if sub_id.is_empty():
+		return false
+	if get_subprovince_owner(sub_id) == country_id:
+		return true
+	if explored_subprovinces.has(country_id):
+		var exp_s: Array = explored_subprovinces.get(country_id, [])
+		if exp_s.has(sub_id):
+			return true
+		return false
+	var sub_d: Dictionary = GameData.get_subprovince(sub_id)
+	var parent_pid: String = str(sub_d.get("parent_province_id", ""))
+	var exp: Array = explored_provinces.get(country_id, [])
+	return exp.has(parent_pid)
+
+
 func is_province_explored(country_id: String, province_id: String) -> bool:
 	if str(province_owners.get(province_id, "")) == country_id:
 		return true
 	for s_var in GameData.get_province_subprovinces(province_id):
-		if get_subprovince_owner(str((s_var as Dictionary)["id"])) == country_id:
+		var sid: String = str((s_var as Dictionary)["id"])
+		if get_subprovince_owner(sid) == country_id:
 			return true
+		if explored_subprovinces.has(country_id) and (explored_subprovinces[country_id] as Array).has(sid):
+			return true
+	if explored_subprovinces.has(country_id):
+		return false
 	var exp: Array = explored_provinces.get(country_id, [])
 	return exp.has(province_id)
 
@@ -1102,40 +1128,64 @@ func reveal_province(country_id: String, province_id: String) -> void:
 	if province_id.is_empty():
 		return
 	var exp: Array = explored_provinces.get(country_id, [])
+	var changed: bool = false
 	if not exp.has(province_id):
 		exp.append(province_id)
 		explored_provinces[country_id] = exp
-		if country_id == player_country_id:
-			fog_updated.emit()
-
-
-func reveal_around_province(country_id: String, province_id: String, radius_hops: int = 1) -> void:
-	var exp: Array = explored_provinces.get(country_id, [])
-	var changed: bool = false
-	var frontier: Array[String] = [province_id]
-	var visited: Array[String] = []
-	for _hop in range(radius_hops + 1):
-		var next_frontier: Array[String] = []
-		for pid in frontier:
-			if visited.has(pid):
-				continue
-			visited.append(pid)
-			if not exp.has(pid):
-				exp.append(pid)
-				changed = true
-			var prov: Dictionary = GameData.get_province(pid)
-			for n_var in prov.get("neighbors", []):
-				var nid: String = str(n_var)
-				if not visited.has(nid):
-					next_frontier.append(nid)
-		frontier = next_frontier
-	explored_provinces[country_id] = exp
+		changed = true
+	var exp_s: Array = explored_subprovinces.get(country_id, [])
+	for s_var in GameData.get_province_subprovinces(province_id):
+		var sid: String = str((s_var as Dictionary).get("id", ""))
+		if not sid.is_empty() and not exp_s.has(sid):
+			exp_s.append(sid)
+			changed = true
+	explored_subprovinces[country_id] = exp_s
 	if changed and country_id == player_country_id:
 		fog_updated.emit()
 
 
-func on_army_moved(country_id: String, to_province_id: String) -> void:
-	reveal_around_province(country_id, to_province_id, 1)
+func reveal_subprovinces_near_uv(country_id: String, uv: Vector2, radius_uv: float = 0.036) -> void:
+	var exp_s: Array = explored_subprovinces.get(country_id, [])
+	var exp_p: Array = explored_provinces.get(country_id, [])
+	var changed: bool = false
+	for s_var in GameData.subprovinces:
+		var s: Dictionary = s_var
+		var sid: String = str(s.get("id", ""))
+		var c_arr: Array = s.get("center_uv", [0.5, 0.5])
+		var suv := Vector2(float(c_arr[0]), float(c_arr[1]))
+		if uv.distance_to(suv) <= radius_uv:
+			if not exp_s.has(sid):
+				exp_s.append(sid)
+				changed = true
+			var pid: String = str(s.get("parent_province_id", ""))
+			if not pid.is_empty() and not exp_p.has(pid):
+				exp_p.append(pid)
+	explored_subprovinces[country_id] = exp_s
+	explored_provinces[country_id] = exp_p
+	if changed and country_id == player_country_id:
+		fog_updated.emit()
+
+
+func reveal_around_province(country_id: String, province_id: String, _radius_hops: int = 1) -> void:
+	reveal_province(country_id, province_id)
+
+
+func on_army_moved(country_id: String, to_sub_or_prov_id: String) -> void:
+	var sub: Dictionary = GameData.get_subprovince(to_sub_or_prov_id)
+	if not sub.is_empty():
+		var sid: String = str(sub.get("id", ""))
+		var exp_s: Array = explored_subprovinces.get(country_id, [])
+		var changed: bool = false
+		if not exp_s.has(sid):
+			exp_s.append(sid)
+			explored_subprovinces[country_id] = exp_s
+			changed = true
+		var c_arr: Array = sub.get("center_uv", [0.5, 0.5])
+		reveal_subprovinces_near_uv(country_id, Vector2(float(c_arr[0]), float(c_arr[1])), 0.034)
+		if changed and country_id == player_country_id:
+			fog_updated.emit()
+		return
+	reveal_province(country_id, to_sub_or_prov_id)
 
 
 func get_country_ranks(country_id: String) -> Dictionary:
@@ -1523,9 +1573,8 @@ func order_army_move(army_id: String, target_sub_id: String, road_net: RoadNetwo
 	var spread: Vector2 = Vector2(cos(float(offset_idx) * 2.1), sin(float(offset_idx) * 2.1)) * (0.004 if offset_idx > 1 else 0.0)
 	army["current_uv"] = [float(center_arr[0]) + spread.x, float(center_arr[1]) + spread.y]
 
-	var dest_parent_pid: String = str(dest_sub.get("parent_province_id", ""))
-	if not dest_parent_pid.is_empty():
-		on_army_moved(cid, dest_parent_pid)
+	if not cur_id.is_empty():
+		on_army_moved(cid, cur_id)
 
 	is_dirty_unsaved = true
 	armies_updated.emit()
@@ -1574,9 +1623,8 @@ func _advance_army_marches_and_captures() -> void:
 			var dest_sub: Dictionary = GameData.get_subprovince(cur_id)
 			var c_arr: Array = dest_sub.get("center_uv", [0.5, 0.5])
 			army["current_uv"] = [float(c_arr[0]), float(c_arr[1])]
-			var p_pid: String = str(dest_sub.get("parent_province_id", ""))
-			if not p_pid.is_empty():
-				on_army_moved(cid, p_pid)
+			if not cur_id.is_empty():
+				on_army_moved(cid, cur_id)
 
 		# Apply terrain attrition when outside own territory
 		var stand_sub_id: String = str(army.get("subprovince_id", ""))
@@ -1700,8 +1748,7 @@ func _resolve_subprovince_battles_and_captures() -> void:
 				"defender_post": post_def_str,
 			}
 			battle_reports.append(report)
-			var parent_pid: String = str(sub.get("parent_province_id", ""))
-			if atk_cid == player_country_id or def_cid == player_country_id or is_province_explored(player_country_id, parent_pid):
+			if atk_cid == player_country_id or def_cid == player_country_id or is_subprovince_explored(player_country_id, sub_id):
 				battle_resolved.emit(report)
 				var aname: String = str(GameData.get_province(atk_cid).get("country_name", atk_cid))
 				var dname: String = str(GameData.get_province(def_cid).get("country_name", def_cid))
@@ -1764,3 +1811,54 @@ func _sync_macro_province_ownership(parent_pid: String, candidate_owner: String)
 	var owned_cnt: int = int(counts.get(candidate_owner, 0))
 	if owned_cnt == subs.size() or (cap_owner == candidate_owner and owned_cnt * 2 > subs.size()):
 		province_owners[parent_pid] = candidate_owner
+
+
+func spawn_constructor_army(country_id: String, sub_id: String, uv: Vector2, strength: int, with_general: bool = true) -> Dictionary:
+	var aid: String = "army_%d" % _next_army_seq
+	_next_army_seq += 1
+	var prov := GameData.get_province(country_id)
+	var cname := str(prov.get("country_name", country_id))
+	var entry: Dictionary = {
+		"id": aid,
+		"country_id": country_id,
+		"name": "Фаланга %s #%d" % [cname, _next_army_seq - 1],
+		"subprovince_id": sub_id,
+		"current_uv": [uv.x, uv.y],
+		"strength": maxi(50, strength),
+		"moves_left": 2,
+		"max_moves": 2,
+		"route_nodes": [],
+		"general_id": "",
+	}
+	armies[aid] = entry
+	if with_general:
+		var g_entry: Dictionary = GeneralsSystem.create_starting_general(country_id, _next_general_seq)
+		_next_general_seq += 1
+		generals[str(g_entry["id"])] = g_entry
+		entry["general_id"] = str(g_entry["id"])
+		g_entry["army_id"] = aid
+	armies_updated.emit()
+	return entry
+
+
+func move_army_uv(army_id: String, sub_id: String, uv: Vector2) -> void:
+	if not armies.has(army_id):
+		return
+	var a: Dictionary = armies[army_id]
+	a["current_uv"] = [uv.x, uv.y]
+	if not sub_id.is_empty():
+		a["subprovince_id"] = sub_id
+	a["route_nodes"] = []
+	armies[army_id] = a
+	armies_updated.emit()
+
+
+func remove_constructor_army(army_id: String) -> void:
+	if not armies.has(army_id):
+		return
+	var a: Dictionary = armies[army_id]
+	var gid := str(a.get("general_id", ""))
+	if not gid.is_empty() and generals.has(gid):
+		generals.erase(gid)
+	armies.erase(army_id)
+	armies_updated.emit()

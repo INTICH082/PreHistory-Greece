@@ -4,6 +4,8 @@ extends Node3D
 ## Renders architectural 3D city/landmark markers, tapered flowing rivers, styled roads & sea lanes,
 ## Paradox-style full-territory curved country names, siege badges, and collision-free 2D labels.
 
+const BuildingLibType = preload("res://scripts/world/building_assets_library.gd")
+
 @export var cities_multimesh_path: NodePath = NodePath("../../Objects/Cities")
 @export var secondary_cities_multimesh_path: NodePath = NodePath("../../Objects/SecondaryCities")
 @export var landmarks_multimesh_path: NodePath = NodePath("../../Objects/Landmarks")
@@ -18,6 +20,7 @@ var _territory_manager: TerritoryManager
 var _army_manager: Node
 
 var _label_entries: Array[Dictionary] = []
+var _resource_markers: Array[Dictionary] = []
 var _siege_badges: Dictionary = {}  # sub_id -> { "panel": PanelContainer, "lbl": Label, "world_pos": Vector3, "province_id": String }
 var _country_label_groups: Array[Dictionary] = []  # { "country_id": String, "root": Node3D, "glyphs": Array[Dictionary] }
 var _cap_instances: Array[Dictionary] = []
@@ -25,6 +28,7 @@ var _sec_instances: Array[Dictionary] = []
 var _landmark_instances: Array[Dictionary] = []
 var _fog_ribbon_shader: Shader
 var _river_ribbon_shader: Shader
+var _dirt_road_material: ShaderMaterial
 var _last_owners_hash: int = 0
 
 
@@ -62,10 +66,13 @@ func setup(
 	_build_river_ribbons("res://data/map/rivers.json")
 	_build_strategic_road_network("res://data/map/road_network.json")
 	_build_city_labels(all_cities)
+	_build_resource_markers()
 	rebuild_country_labels()
 
 	if not GameState.fog_updated.is_connected(refresh_fog_visibility):
 		GameState.fog_updated.connect(refresh_fog_visibility)
+	if not GameState.armies_updated.is_connected(refresh_fog_visibility):
+		GameState.armies_updated.connect(refresh_fog_visibility)
 	if not GameState.mini_province_captured.is_connected(_on_borders_changed):
 		GameState.mini_province_captured.connect(_on_borders_changed)
 	if not GameState.turn_changed.is_connected(_on_turn_changed_sieges):
@@ -97,11 +104,11 @@ func _apply_multimesh_fog(mm_path: NodePath, entries: Array[Dictionary]) -> void
 	var hidden_xf := Transform3D(Basis.IDENTITY.scaled(Vector3.ZERO), Vector3(0.0, -500.0, 0.0))
 	for i in range(mini(mm.instance_count, entries.size())):
 		var e: Dictionary = entries[i]
-		var pid: String = str(e.get("province_id", ""))
+		var uv: Vector2 = e.get("uv", Vector2(0.5, 0.5)) as Vector2
 		var visible_inst: bool = (
 			not GameState.is_game_active
-			or pid.is_empty()
-			or GameState.is_province_explored(GameState.player_country_id, pid)
+			or _territory_manager == null
+			or _territory_manager.is_uv_visible(uv, 0.36)
 		)
 		mm.set_instance_transform(i, e["xf"] as Transform3D if visible_inst else hidden_xf)
 
@@ -142,6 +149,31 @@ void fragment() {
 		sm.set_shader_parameter("fog_mask_tex", _territory_manager.fog_texture)
 		sm.set_shader_parameter("use_fog", true)
 	return sm
+
+
+func _load_raw_img_tex(path: String) -> ImageTexture:
+	if not FileAccess.file_exists(path):
+		return null
+	var img: Image = Image.load_from_file(ProjectSettings.globalize_path(path))
+	if img == null:
+		return null
+	img.generate_mipmaps()
+	return ImageTexture.create_from_image(img)
+
+
+func _create_dirt_road_material() -> Material:
+	if _dirt_road_material == null:
+		var sm := ShaderMaterial.new()
+		sm.shader = load("res://shaders/dirt_road_3d.gdshader")
+		sm.set_shader_parameter("road_albedo_tex", _load_raw_img_tex("res://assets/greek_dirt_road_godot_pack/textures/dirt_road_albedo.png"))
+		sm.set_shader_parameter("road_normal_tex", _load_raw_img_tex("res://assets/greek_dirt_road_godot_pack/textures/dirt_road_normal.png"))
+		sm.set_shader_parameter("road_roughness_tex", _load_raw_img_tex("res://assets/greek_dirt_road_godot_pack/textures/dirt_road_roughness.png"))
+		sm.set_shader_parameter("road_strip_tex", _load_raw_img_tex("res://assets/greek_dirt_road_godot_pack/textures/dirt_road_strip.png"))
+		if _territory_manager != null and _territory_manager.fog_texture != null:
+			sm.set_shader_parameter("fog_mask_tex", _territory_manager.fog_texture)
+			sm.set_shader_parameter("use_fog", true)
+		_dirt_road_material = sm
+	return _dirt_road_material
 
 
 func _create_river_material() -> Material:
@@ -263,13 +295,8 @@ func _build_capital_markers(capitals: Array) -> void:
 	if mm_node == null or capitals.is_empty():
 		return
 
-	var mesh_m: ArrayMesh = _build_acropolis_mesh()
-	var mat: StandardMaterial3D = StandardMaterial3D.new()
-	mat.albedo_color = Color(0.95, 0.84, 0.48)
-	mat.emission_enabled = true
-	mat.emission = Color(0.38, 0.29, 0.12)
-	mat.roughness = 0.42
-	mesh_m.surface_set_material(0, mat)
+	var bld_lib := BuildingLibType.new()
+	var mesh_m: ArrayMesh = bld_lib.get_mesh("acropolis")
 
 	var mm: MultiMesh = MultiMesh.new()
 	mm.transform_format = MultiMesh.TRANSFORM_3D
@@ -284,7 +311,7 @@ func _build_capital_markers(capitals: Array) -> void:
 		var wy: float = terrain_manager.sample_world_y(u, v)
 		var xf := Transform3D(Basis.IDENTITY, Vector3(xz.x, wy + 0.15, xz.y))
 		mm.set_instance_transform(i, xf)
-		_cap_instances.append({"xf": xf, "province_id": str(cap.get("province_id", ""))})
+		_cap_instances.append({"xf": xf, "province_id": str(cap.get("province_id", "")), "uv": Vector2(u, v)})
 
 	mm_node.multimesh = mm
 
@@ -295,13 +322,8 @@ func _build_secondary_city_markers(secs: Array) -> void:
 	if mm_node == null or secs.is_empty():
 		return
 
-	var mesh_m: ArrayMesh = _build_polis_mesh()
-	var mat: StandardMaterial3D = StandardMaterial3D.new()
-	mat.albedo_color = Color(0.86, 0.82, 0.74)
-	mat.emission_enabled = true
-	mat.emission = Color(0.14, 0.13, 0.11)
-	mat.roughness = 0.52
-	mesh_m.surface_set_material(0, mat)
+	var bld_lib := BuildingLibType.new()
+	var mesh_m: ArrayMesh = bld_lib.get_mesh("polis_quarter")
 
 	var mm: MultiMesh = MultiMesh.new()
 	mm.transform_format = MultiMesh.TRANSFORM_3D
@@ -316,7 +338,7 @@ func _build_secondary_city_markers(secs: Array) -> void:
 		var wy: float = terrain_manager.sample_world_y(u, v)
 		var xf := Transform3D(Basis.IDENTITY, Vector3(xz.x, wy + 0.1, xz.y))
 		mm.set_instance_transform(i, xf)
-		_sec_instances.append({"xf": xf, "province_id": str(city.get("province_id", ""))})
+		_sec_instances.append({"xf": xf, "province_id": str(city.get("province_id", "")), "uv": Vector2(u, v)})
 
 	mm_node.multimesh = mm
 
@@ -327,11 +349,8 @@ func _build_landmark_markers(sites: Array) -> void:
 	if mm_node == null or sites.is_empty():
 		return
 
-	var mesh_m: ArrayMesh = _build_ruins_mesh()
-	var mat: StandardMaterial3D = StandardMaterial3D.new()
-	mat.albedo_color = Color(0.78, 0.74, 0.66)
-	mat.roughness = 0.68
-	mesh_m.surface_set_material(0, mat)
+	var bld_lib := BuildingLibType.new()
+	var mesh_m: ArrayMesh = bld_lib.get_mesh("monument")
 
 	var mm: MultiMesh = MultiMesh.new()
 	mm.transform_format = MultiMesh.TRANSFORM_3D
@@ -349,7 +368,7 @@ func _build_landmark_markers(sites: Array) -> void:
 		var pid: String = str(s.get("province_id", ""))
 		if pid.is_empty() and _territory_manager != null:
 			pid = str(_territory_manager.get_province_at_uv(Vector2(u, v)).get("id", ""))
-		_landmark_instances.append({"xf": xf, "province_id": pid})
+		_landmark_instances.append({"xf": xf, "province_id": pid, "uv": Vector2(u, v)})
 
 	mm_node.multimesh = mm
 
@@ -511,18 +530,30 @@ func _build_strategic_road_network(json_path: String) -> void:
 				sea_uv2s.append(Vector2(0.0, 0.0)); sea_uv2s.append(Vector2(0.0, 1.0)); sea_uv2s.append(Vector2(1.0, 1.0))
 				sea_uv2s.append(Vector2(0.0, 0.0)); sea_uv2s.append(Vector2(1.0, 1.0)); sea_uv2s.append(Vector2(1.0, 0.0))
 		else:
-			_append_polyline_ribbon(pts, 0.68, 0.68, 0.38, land_verts, land_uvs, land_uv2s)
+			_append_polyline_ribbon(pts, 0.92, 0.92, 0.38, land_verts, land_uvs, land_uv2s)
 
 	if not land_verts.is_empty():
+		var land_norms := PackedVector3Array()
+		var land_tangs := PackedFloat32Array()
+		land_norms.resize(land_verts.size())
+		land_norms.fill(Vector3.UP)
+		land_tangs.resize(land_verts.size() * 4)
+		for ti in range(land_verts.size()):
+			land_tangs[ti * 4] = 1.0
+			land_tangs[ti * 4 + 1] = 0.0
+			land_tangs[ti * 4 + 2] = 0.0
+			land_tangs[ti * 4 + 3] = 1.0
 		var arrays := []
 		arrays.resize(Mesh.ARRAY_MAX)
 		arrays[Mesh.ARRAY_VERTEX] = land_verts
+		arrays[Mesh.ARRAY_NORMAL] = land_norms
+		arrays[Mesh.ARRAY_TANGENT] = land_tangs
 		arrays[Mesh.ARRAY_TEX_UV] = land_uvs
 		arrays[Mesh.ARRAY_TEX_UV2] = land_uv2s
 		var mesh := ArrayMesh.new()
 		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
 		roads_node.mesh = mesh
-		roads_node.material_override = _create_fog_ribbon_material(Color(0.76, 0.61, 0.36, 0.88), false)
+		roads_node.material_override = _create_dirt_road_material()
 
 	for ch in roads_node.get_children():
 		ch.queue_free()
@@ -573,24 +604,27 @@ func rebuild_country_labels() -> void:
 		var perp_uv: Vector2 = lay["perp_uv"]
 		var major_span_uv: float = float(lay["major_span_uv"])
 		var minor_span_uv: float = float(lay["minor_span_uv"])
+		var thickness_uv: float = float(lay.get("thickness_uv", minor_span_uv))
 		var bend_uv: float = float(lay["bend_uv"])
 
 		var char_cnt: int = maxi(1, cname.length())
-		var span_world: float = major_span_uv * coords.world_width * 0.88
-		var minor_world: float = minor_span_uv * coords.world_height * 0.82
-		# Keep letters bold & well-spaced across full territory without overflowing narrow bounds
-		var max_h_by_width: float = (span_world / maxf(float(char_cnt), 2.5)) * 1.45
-		var max_h_by_height: float = minor_world * 0.88
-		var target_letter_h: float = clampf(minf(max_h_by_width, max_h_by_height), 6.5, 42.0)
+		var span_world: float = major_span_uv * coords.world_width * 0.90
+		var minor_world: float = maxf(minor_span_uv, thickness_uv * 1.15) * coords.world_height * 0.88
+		# Bold Paradox-style typography spanning the territory without giant gaps on short names
+		var max_h_by_width: float = span_world / maxf(float(char_cnt) * 0.74, 2.0)
+		var max_h_by_height: float = minor_world * 0.92
+		var target_letter_h: float = clampf(minf(max_h_by_width, max_h_by_height), 7.5, 44.0)
 		var glyph_scale: float = target_letter_h / (96.0 * 0.09)
+		var word_span_world: float = minf(span_world, float(maxi(1, char_cnt - 1)) * target_letter_h * 1.38 + target_letter_h * 0.55)
+		var word_span_uv: float = maxf(0.035, word_span_world / maxf(coords.world_width, 1.0))
 
 		var root := Node3D.new()
 		root.name = "CountryLabelGroup_%s" % cid
 		add_child(root)
 
 		var glyphs_info: Array[Dictionary] = []
-		var p_start: Vector2 = center_uv - dir_uv * (major_span_uv * 0.44)
-		var p_end: Vector2 = center_uv + dir_uv * (major_span_uv * 0.44)
+		var p_start: Vector2 = center_uv - dir_uv * (word_span_uv * 0.5)
+		var p_end: Vector2 = center_uv + dir_uv * (word_span_uv * 0.5)
 		var p_ctrl: Vector2 = center_uv + perp_uv * (bend_uv * 1.35)
 
 		for ci in range(char_cnt):
@@ -629,7 +663,7 @@ func rebuild_country_labels() -> void:
 			root.add_child(lbl3d)
 
 			var home_prov: String = str(_territory_manager.get_province_at_uv(guv).get("id", cid))
-			glyphs_info.append({"node": lbl3d, "home_province_id": home_prov})
+			glyphs_info.append({"node": lbl3d, "home_province_id": home_prov, "uv": guv})
 
 		_country_label_groups.append({
 			"country_id": cid,
@@ -696,6 +730,7 @@ func refresh_siege_badges() -> void:
 				"lbl": lbl,
 				"world_pos": Vector3(xz.x, wy + 7.2, xz.y),
 				"province_id": str(sub.get("parent_province_id", "")),
+				"sub_id": sid,
 			}
 		else:
 			var entry: Dictionary = _siege_badges[sid]
@@ -741,7 +776,78 @@ func _build_city_labels(all_cities: Array) -> void:
 			"label": lbl,
 			"world_pos": Vector3(xz.x, wy + (5.2 if is_cap else 3.4), xz.y),
 			"is_capital": is_cap,
-			"province_id": str(city.get("province_id", ""))
+			"province_id": str(city.get("province_id", "")),
+			"uv": Vector2(u, v),
+		})
+
+
+func _build_resource_markers() -> void:
+	var container: Control = get_node_or_null(labels_container_path) as Control
+	if container == null or _territory_manager == null:
+		return
+	for rm in _resource_markers:
+		var old_p: Control = rm.get("panel") as Control
+		if old_p != null:
+			old_p.queue_free()
+	_resource_markers.clear()
+
+	for m in _territory_manager.get_resource_map_markers():
+		var rid: String = str(m.get("resource_id", ""))
+		var amt: int = int(m.get("amount", 1))
+		var col: Color = m.get("color", Color.WHITE) as Color
+		var uv: Vector2 = m.get("uv", Vector2(0.5, 0.5)) as Vector2
+		var sid: String = str(m.get("sub_id", ""))
+		var pid: String = str(m.get("province_id", ""))
+
+		var panel := PanelContainer.new()
+		panel.visible = false
+		panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var sb := StyleBoxFlat.new()
+		sb.bg_color = Color(0.08, 0.10, 0.14, 0.88)
+		sb.border_color = col
+		sb.set_border_width_all(2)
+		sb.set_corner_radius_all(5)
+		sb.content_margin_left = 5
+		sb.content_margin_right = 6
+		sb.content_margin_top = 3
+		sb.content_margin_bottom = 3
+		panel.add_theme_stylebox_override("panel", sb)
+
+		var hb := HBoxContainer.new()
+		hb.add_theme_constant_override("separation", 4)
+		hb.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		panel.add_child(hb)
+
+		var swatch := ColorRect.new()
+		swatch.custom_minimum_size = Vector2(9, 18)
+		swatch.color = col
+		swatch.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		hb.add_child(swatch)
+
+		var ico := TextureRect.new()
+		ico.custom_minimum_size = Vector2(22, 22)
+		ico.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		ico.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		ico.texture = GameAssets.get_resource_icon(rid)
+		ico.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		hb.add_child(ico)
+
+		var lbl := Label.new()
+		lbl.add_theme_font_size_override("font_size", 12)
+		lbl.add_theme_color_override("font_color", Color(0.98, 0.95, 0.88))
+		lbl.text = "×%d" % amt
+		lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		hb.add_child(lbl)
+
+		container.add_child(panel)
+		var xz: Vector2 = coords.uv_to_world_xz(uv.x, uv.y)
+		var wy: float = maxf(terrain_manager.sample_world_y(uv.x, uv.y), 0.0)
+		_resource_markers.append({
+			"panel": panel,
+			"world_pos": Vector3(xz.x, wy + 2.6, xz.y),
+			"sub_id": sid,
+			"province_id": pid,
+			"uv": uv,
 		})
 
 
@@ -763,11 +869,11 @@ func _process(_delta: float) -> void:
 			var lbl3d: Label3D = g.get("node") as Label3D
 			if lbl3d == null:
 				continue
-			var hpid: String = str(g.get("home_province_id", ""))
+			var guv: Vector2 = g.get("uv", Vector2(0.5, 0.5)) as Vector2
 			var is_exp: bool = (
 				not GameState.is_game_active
-				or hpid.is_empty()
-				or GameState.is_province_explored(GameState.player_country_id, hpid)
+				or _territory_manager == null
+				or _territory_manager.is_uv_visible(guv, 0.36)
 			)
 			lbl3d.visible = is_exp
 			if is_exp:
@@ -793,8 +899,8 @@ func _layout_all_2d_labels() -> void:
 		var panel: Control = sb_entry.get("panel") as Control
 		if panel == null:
 			continue
-		var pid: String = str(sb_entry.get("province_id", ""))
-		if GameState.is_game_active and not pid.is_empty() and not GameState.is_province_explored(GameState.player_country_id, pid):
+		var sub_id: String = str(sb_entry.get("sub_id", str(sid_var)))
+		if GameState.is_game_active and _territory_manager != null and not _territory_manager.is_subprovince_visible(sub_id):
 			panel.visible = false
 			continue
 		var wp: Vector3 = sb_entry["world_pos"]
@@ -812,13 +918,41 @@ func _layout_all_2d_labels() -> void:
 			"force_visible": true,
 		})
 
+	# 2.5 Resource map icons (visible only in "resources" map mode)
+	var is_res_mode: bool = (_territory_manager != null and _territory_manager.current_map_mode == "resources")
+	for rm in _resource_markers:
+		var rpanel: Control = rm.get("panel") as Control
+		if rpanel == null:
+			continue
+		if not is_res_mode:
+			rpanel.visible = false
+			continue
+		var rsub_id: String = str(rm.get("sub_id", ""))
+		if GameState.is_game_active and _territory_manager != null and not _territory_manager.is_subprovince_visible(rsub_id):
+			rpanel.visible = false
+			continue
+		var rwp: Vector3 = rm["world_pos"]
+		if camera.is_position_behind(rwp):
+			rpanel.visible = false
+			continue
+		var rsp: Vector2 = camera.unproject_position(rwp)
+		if rsp.x < -80.0 or rsp.x > vp_size.x + 80.0 or rsp.y < -40.0 or rsp.y > vp_size.y + 40.0:
+			rpanel.visible = false
+			continue
+		candidates.append({
+			"control": rpanel,
+			"anchor": rsp,
+			"priority": 94,
+			"force_visible": true,
+		})
+
 	# 3. City labels (capitals + secondary cities)
 	var show_secondary_labels: bool = camera.size < 470.0
 	for entry in _label_entries:
 		var lbl: Label = entry["label"]
 		var is_cap: bool = bool(entry["is_capital"])
-		var pid: String = str(entry.get("province_id", ""))
-		if GameState.is_game_active and not pid.is_empty() and not GameState.is_province_explored(GameState.player_country_id, pid):
+		var cuv: Vector2 = entry.get("uv", Vector2(0.5, 0.5)) as Vector2
+		if GameState.is_game_active and _territory_manager != null and not _territory_manager.is_uv_visible(cuv, 0.36):
 			lbl.visible = false
 			continue
 		if not is_cap and not show_secondary_labels:

@@ -5,6 +5,10 @@ extends Node3D
 
 const ArmyManagerType = preload("res://scripts/world/army_manager.gd")
 const RoadNetworkType = preload("res://scripts/world/road_network.gd")
+const BiomePackType = preload("res://scripts/terrain/biome_material_pack.gd")
+const PropScatterType = preload("res://scripts/terrain/prop_scatter_manager.gd")
+const PlacedBuildingsType = preload("res://scripts/world/placed_buildings_manager.gd")
+const MapConstructorType = preload("res://scripts/editor/map_constructor.gd")
 
 @onready var camera: MapCamera = $Camera3D
 @onready var terrain_manager: TerrainManager = $Terrain/TerrainManager
@@ -35,6 +39,7 @@ const RoadNetworkType = preload("res://scripts/world/road_network.gd")
 @onready var btn_stats: Button = $UI/LeftNavRail/Margin/NavScroll/NavVBox/BtnStats
 @onready var btn_reports: Button = $UI/LeftNavRail/Margin/NavScroll/NavVBox/BtnReports
 @onready var btn_layers: Button = $UI/LeftNavRail/Margin/NavScroll/NavVBox/BtnLayers
+@onready var btn_constructor: Button = $UI/LeftNavRail/Margin/NavScroll/NavVBox/BtnConstructor
 @onready var btn_save_load: Button = $UI/LeftNavRail/Margin/NavScroll/NavVBox/BtnSaveLoad
 @onready var btn_settings: Button = $UI/LeftNavRail/Margin/NavScroll/NavVBox/BtnSettings
 @onready var btn_menu: Button = $UI/LeftNavRail/Margin/NavScroll/NavVBox/BtnMenu
@@ -81,6 +86,9 @@ const RoadNetworkType = preload("res://scripts/world/road_network.gd")
 @onready var legend_label: RichTextLabel = $UI/BottomRightDock/MapModesPanel/Margin/VBox/LegendLabel
 @onready var minimap_rect: TextureRect = $UI/BottomRightDock/MinimapPanel/Margin/MinimapAspect/MinimapRect
 @onready var camera_box: ReferenceRect = $UI/BottomRightDock/MinimapPanel/Margin/MinimapAspect/MinimapRect/CameraBox
+@onready var top_bar: PanelContainer = $UI/TopBar
+@onready var bottom_right_dock: VBoxContainer = $UI/BottomRightDock
+@onready var sun_light: DirectionalLight3D = $Lighting/DirectionalLight3D
 @onready var rivers_layer: MeshInstance3D = $MapLayers/Rivers
 @onready var roads_layer: MeshInstance3D = $MapLayers/Roads
 @onready var map_labels_layer: Control = $UI/MapLabels
@@ -116,6 +124,10 @@ var _foreign_ctrl: ForeignPanelController = ForeignPanelController.new()
 var _army_hud_ctrl: ArmyHudController = ArmyHudController.new()
 var _minimap_ctrl: MinimapController = MinimapController.new()
 var _save_load_modal: SaveLoadModal
+var _biome_pack: BiomePackType = BiomePackType.new()
+var _prop_scatter: PropScatterType
+var _placed_buildings: PlacedBuildingsType
+var _map_constructor: MapConstructorType
 
 
 func _ready() -> void:
@@ -134,9 +146,11 @@ func _ready() -> void:
 		GameState.start_new_game("attica")
 
 	_create_materials()
+	_setup_background_desk()
 	terrain_manager.setup(coords, map_config, terrain_material, ocean_material)
 	territory_manager.setup(map_config, terrain_material, ocean_material)
 	history_manager.setup()
+	_setup_biome_pack_and_objects()
 	camera.configure(coords)
 	territory_selector.setup(camera, coords, terrain_manager, territory_manager)
 	territory_selector.intercept_left_click = _try_pick_army_at_uv
@@ -147,6 +161,7 @@ func _ready() -> void:
 	_setup_overlay_widgets()
 	_setup_save_load_modal()
 	_setup_hud_controllers()
+	_setup_map_constructor()
 	_connect_signals()
 	_setup_resources_bar()
 	_setup_nav_rail()
@@ -164,6 +179,10 @@ func _ready() -> void:
 	territory_manager.set_selected_numeric_id(start_nid)
 	_focus_on_player_capital()
 	_animate_hud_intro()
+
+	if GameState.launch_constructor_mode:
+		GameState.launch_constructor_mode = false
+		_open_map_constructor(true)
 
 
 func _setup_overlay_widgets() -> void:
@@ -546,6 +565,10 @@ func _setup_nav_rail() -> void:
 			else:
 				UIAnimator.animate_panel_out(layers_popover, 0.14)
 		)
+	if btn_constructor != null:
+		btn_constructor.pressed.connect(func() -> void:
+			_open_map_constructor(false)
+		)
 	if btn_save_load != null:
 		btn_save_load.pressed.connect(func() -> void:
 			if _save_load_modal != null:
@@ -694,14 +717,37 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		return
 
 	match ke.keycode:
-		KEY_1: territory_manager.set_map_mode("political")
-		KEY_2: territory_manager.set_map_mode("diplomacy")
-		KEY_3: territory_manager.set_map_mode("empire")
-		KEY_4: territory_manager.set_map_mode("resources")
-		KEY_5: territory_manager.set_map_mode("army")
-		KEY_6: territory_manager.set_map_mode("government")
-		KEY_7: territory_manager.set_map_mode("biomes")
+		KEY_F9:
+			if _map_constructor != null:
+				if _map_constructor.is_active:
+					_map_constructor.close()
+				else:
+					_open_map_constructor(false)
+			get_viewport().set_input_as_handled()
+		KEY_1:
+			if _map_constructor == null or not _map_constructor.is_active:
+				territory_manager.set_map_mode("political")
+		KEY_2:
+			if _map_constructor == null or not _map_constructor.is_active:
+				territory_manager.set_map_mode("diplomacy")
+		KEY_3:
+			if _map_constructor == null or not _map_constructor.is_active:
+				territory_manager.set_map_mode("empire")
+		KEY_4:
+			if _map_constructor == null or not _map_constructor.is_active:
+				territory_manager.set_map_mode("resources")
+		KEY_5:
+			if _map_constructor == null or not _map_constructor.is_active:
+				territory_manager.set_map_mode("army")
+		KEY_6:
+			if _map_constructor == null or not _map_constructor.is_active:
+				territory_manager.set_map_mode("government")
+		KEY_7:
+			if _map_constructor == null or not _map_constructor.is_active:
+				territory_manager.set_map_mode("biomes")
 		KEY_SPACE:
+			if _map_constructor != null and _map_constructor.is_active:
+				return
 			if modals_layer == null or not modals_layer.visible:
 				if _is_ai_playback_active:
 					_skip_ai_playback = true
@@ -710,9 +756,15 @@ func _unhandled_key_input(event: InputEvent) -> void:
 					_on_end_turn_pressed()
 				get_viewport().set_input_as_handled()
 		KEY_TAB:
+			if _map_constructor != null and _map_constructor.is_active:
+				return
 			_cycle_next_army()
 			get_viewport().set_input_as_handled()
 		KEY_ESCAPE:
+			if _map_constructor != null and _map_constructor.is_active:
+				_map_constructor.close()
+				get_viewport().set_input_as_handled()
+				return
 			if _is_ai_playback_active:
 				_skip_ai_playback = true
 				_finish_ai_playback()
@@ -751,8 +803,42 @@ func _cycle_next_army() -> void:
 	_show_toast("Армия: %s (ходов: %d)" % [str(picked.get("name", "")), int(picked.get("moves_left", 0))])
 
 
+func _setup_background_desk() -> void:
+	var bg_tex: ImageTexture = _load_tex("res://assets/images/strategiekarte_bg.jpg")
+	if bg_tex == null:
+		return
+	var bg_layer := CanvasLayer.new()
+	bg_layer.name = "BackgroundCanvas"
+	bg_layer.layer = -10
+	add_child(bg_layer)
+	move_child(bg_layer, 0)
+
+	var bg_rect := TextureRect.new()
+	bg_rect.name = "BackgroundDesk"
+	bg_rect.set_anchors_preset(Control.PRESET_FULL_RECT)
+	bg_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	bg_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	bg_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	bg_rect.texture = bg_tex
+
+	var bg_shader: Shader = load("res://shaders/blurred_desk_bg.gdshader") as Shader
+	if bg_shader != null:
+		var sm := ShaderMaterial.new()
+		sm.shader = bg_shader
+		sm.set_shader_parameter("blur_radius", 7.0)
+		sm.set_shader_parameter("darken", 0.18)
+		bg_rect.material = sm
+	bg_layer.add_child(bg_rect)
+
+
 func _create_materials() -> void:
 	var assets: Dictionary = map_config.get("assets", {})
+	var water_data_tex: ImageTexture = _load_tex(str(assets.get("water_data", "res://assets/map/water_data.png")))
+	var fog_clouds_tex: ImageTexture = _load_tex("res://assets/textures/map/fog_clouds.png")
+	var terrain_detail_tex: ImageTexture = _load_tex("res://assets/textures/map/terrain_detail.png")
+	var water_na_tex: ImageTexture = _load_tex("res://assets/textures/map/water_normal_a.png")
+	var water_nb_tex: ImageTexture = _load_tex("res://assets/textures/map/water_normal_b.png")
+	var water_foam_tex: ImageTexture = _load_tex("res://assets/textures/map/water_foam.png")
 
 	terrain_material = ShaderMaterial.new()
 	terrain_material.shader = load("res://shaders/terrain.gdshader")
@@ -760,11 +846,31 @@ func _create_materials() -> void:
 	terrain_material.set_shader_parameter("normal_map_tex", _load_tex(str(assets.get("normal_map", ""))))
 	var b_path: String = str(assets.get("subprovince_borders", assets.get("territory_borders", "")))
 	terrain_material.set_shader_parameter("subprovince_borders_tex", _load_tex(b_path))
+	if water_data_tex != null:
+		terrain_material.set_shader_parameter("water_data_tex", water_data_tex)
+		terrain_material.set_shader_parameter("has_water_data", true)
+	if terrain_detail_tex != null:
+		terrain_material.set_shader_parameter("terrain_detail_tex", terrain_detail_tex)
+		terrain_material.set_shader_parameter("has_terrain_detail", true)
+	if fog_clouds_tex != null:
+		terrain_material.set_shader_parameter("fog_clouds_tex", fog_clouds_tex)
+		terrain_material.set_shader_parameter("has_fog_clouds", true)
 
 	ocean_material = ShaderMaterial.new()
 	ocean_material.shader = load("res://shaders/water.gdshader")
 	ocean_material.set_shader_parameter("water_depth_tex", _load_tex(str(assets.get("water_depth", ""))))
 	ocean_material.set_shader_parameter("land_mask_tex", _load_tex(str(assets.get("land_mask", ""))))
+	if water_data_tex != null:
+		ocean_material.set_shader_parameter("water_data_tex", water_data_tex)
+		ocean_material.set_shader_parameter("has_water_data", true)
+	if water_na_tex != null and water_nb_tex != null and water_foam_tex != null:
+		ocean_material.set_shader_parameter("water_normal_a_tex", water_na_tex)
+		ocean_material.set_shader_parameter("water_normal_b_tex", water_nb_tex)
+		ocean_material.set_shader_parameter("water_foam_tex", water_foam_tex)
+		ocean_material.set_shader_parameter("has_water_textures", true)
+	if fog_clouds_tex != null:
+		ocean_material.set_shader_parameter("fog_clouds_tex", fog_clouds_tex)
+		ocean_material.set_shader_parameter("has_fog_clouds", true)
 
 
 func _load_tex(path: String) -> ImageTexture:
@@ -956,8 +1062,8 @@ func _on_viewport_resized() -> void:
 	if side_panel != null:
 		var max_r: float = clampf(610.0, 440.0, maxf(460.0, vp.x - 310.0))
 		side_panel.offset_right = max_r
-	if foreign_panel != null:
-		foreign_panel.offset_right = clampf(536.0, 440.0, maxf(440.0, vp.x - 310.0))
+	if foreign_panel != null and foreign_panel.visible:
+		_foreign_ctrl._refit_panel.call_deferred()
 	if _toast_stack != null:
 		var tw: float = minf(500.0, vp.x - 420.0)
 		_toast_stack.offset_left = -tw * 0.5
@@ -1032,11 +1138,11 @@ func _on_province_hovered(prov: Dictionary) -> void:
 func _on_subprovince_hovered(sub: Dictionary) -> void:
 	if hover_label == null or sub.is_empty():
 		return
-	var parent_pid: String = str(sub.get("parent_province_id", ""))
-	if not GameState.is_province_explored(GameState.player_country_id, parent_pid):
+	var sid: String = str(sub.get("id", ""))
+	if not territory_manager.is_subprovince_visible(sid):
 		hover_label.text = "Неизведанные земли — отправьте войска для разведки"
 		return
-	var sid: String = str(sub.get("id", ""))
+	var parent_pid: String = str(sub.get("parent_province_id", ""))
 	var owner_id: String = GameState.get_subprovince_owner(sid)
 	var owner_prov: Dictionary = GameData.get_province(owner_id)
 	var prov: Dictionary = GameData.get_province(parent_pid)
@@ -1188,7 +1294,8 @@ func _on_province_selected(prov: Dictionary) -> void:
 	_selected_province_id = pid
 	_minimap_ctrl.set_selected_territory(int(prov.get("numeric_id", 1)))
 
-	if not GameState.is_province_explored(GameState.player_country_id, pid):
+	var is_vis: bool = territory_manager.is_subprovince_visible(_selected_subprovince_id) if not _selected_subprovince_id.is_empty() else GameState.is_province_explored(GameState.player_country_id, pid)
+	if not is_vis:
 		_set_side_panel_open(false)
 		_foreign_ctrl.hide()
 		_show_toast("Неизведанные земли — отправьте войска для разведки", true)
@@ -1211,3 +1318,125 @@ func _on_province_selected(prov: Dictionary) -> void:
 func _on_army_selected(_army_id: String) -> void:
 	_army_hud_ctrl.refresh()
 	_foreign_ctrl.refresh()
+
+
+func _setup_biome_pack_and_objects() -> void:
+	var objects_root: Node3D = $Objects
+	_prop_scatter = PropScatterType.new()
+	_prop_scatter.name = "PropScatterManager"
+	objects_root.add_child(_prop_scatter)
+	_prop_scatter.setup(coords, terrain_manager, territory_manager, map_config)
+
+	_placed_buildings = PlacedBuildingsType.new()
+	_placed_buildings.name = "PlacedBuildingsManager"
+	objects_root.add_child(_placed_buildings)
+	_placed_buildings.setup(coords, terrain_manager, territory_manager)
+
+	var active_dir := ""
+	var ptr_abs := ProjectSettings.globalize_path(MapConstructorType.ACTIVE_MAP_PTR)
+	if FileAccess.file_exists(ptr_abs):
+		var f := FileAccess.open(ptr_abs, FileAccess.READ)
+		if f != null:
+			var mname := f.get_as_text().strip_edges()
+			if not mname.is_empty():
+				var cand := "%s/%s" % [MapConstructorType.CUSTOM_MAPS_DIR, mname]
+				if DirAccess.dir_exists_absolute(ProjectSettings.globalize_path(cand)):
+					active_dir = cand
+
+	if not active_dir.is_empty():
+		terrain_manager.load_heightmap_from_dir(active_dir)
+
+	if _biome_pack.load_pack():
+		if not active_dir.is_empty() and _biome_pack.load_splats_from_dir(active_dir):
+			pass
+		else:
+			_biome_pack.init_splats(terrain_manager, map_config)
+		_biome_pack.apply_to_terrain_material(terrain_material)
+
+	if not active_dir.is_empty():
+		_placed_buildings.load_from_file(active_dir.path_join("buildings.json"))
+		if not _prop_scatter.load_from_file(active_dir.path_join("props.json")):
+			_prop_scatter.auto_scatter_from_splats(_biome_pack, history_manager.cities, 2200)
+	else:
+		if FileAccess.file_exists(ProjectSettings.globalize_path("res://data/map/default_props.json")):
+			_prop_scatter.load_from_file("res://data/map/default_props.json")
+		else:
+			_prop_scatter.auto_scatter_from_splats(_biome_pack, history_manager.cities, 2200)
+
+	if not GameState.fog_updated.is_connected(_on_fog_refresh_world_objects):
+		GameState.fog_updated.connect(_on_fog_refresh_world_objects)
+	if not GameState.armies_updated.is_connected(_on_fog_refresh_world_objects):
+		GameState.armies_updated.connect(_on_fog_refresh_world_objects)
+
+
+func _on_fog_refresh_world_objects() -> void:
+	if _prop_scatter != null:
+		_prop_scatter.rebuild_multimeshes()
+	if _placed_buildings != null:
+		_placed_buildings.refresh_visibility()
+
+
+func _setup_map_constructor() -> void:
+	_map_constructor = MapConstructorType.new()
+	_map_constructor.name = "MapConstructorController"
+	add_child(_map_constructor)
+	_map_constructor.setup({
+		"world_manager": self,
+		"camera": camera,
+		"coords": coords,
+		"terrain_manager": terrain_manager,
+		"territory_manager": territory_manager,
+		"biome_pack": _biome_pack,
+		"prop_scatter": _prop_scatter,
+		"placed_buildings": _placed_buildings,
+		"army_manager": army_manager,
+		"terrain_material": terrain_material,
+		"ocean_material": ocean_material,
+		"sun_light": sun_light,
+		"ui_layer": $UI,
+		"map_config": map_config,
+	})
+	_map_constructor.toast_requested.connect(_show_toast)
+	_map_constructor.constructor_closed.connect(_on_constructor_closed)
+
+
+func _open_map_constructor(from_menu: bool) -> void:
+	if _map_constructor == null:
+		return
+	_set_side_panel_open(false)
+	_foreign_ctrl.hide()
+	if modals_layer != null and modals_layer.visible:
+		modals_layer.close_modal()
+	if layers_popover != null:
+		layers_popover.visible = false
+	if btn_layers != null:
+		btn_layers.set_pressed_no_signal(false)
+	if army_manager != null:
+		army_manager.set_selected_army("")
+
+	if top_bar != null:
+		top_bar.visible = false
+	if left_nav_rail != null:
+		left_nav_rail.visible = false
+	if bottom_right_dock != null:
+		bottom_right_dock.visible = false
+	if territory_selector != null:
+		territory_selector.disabled = true
+
+	_map_constructor.open(from_menu)
+
+
+func _on_constructor_closed(return_to_menu: bool) -> void:
+	if return_to_menu:
+		get_tree().change_scene_to_file("res://scenes/menu/title_menu.tscn")
+		return
+	if top_bar != null:
+		top_bar.visible = true
+	if left_nav_rail != null:
+		left_nav_rail.visible = true
+	if bottom_right_dock != null:
+		bottom_right_dock.visible = true
+	if territory_selector != null:
+		territory_selector.disabled = false
+	_army_hud_ctrl.refresh()
+	_update_header(GameState.current_turn, GameState.current_year)

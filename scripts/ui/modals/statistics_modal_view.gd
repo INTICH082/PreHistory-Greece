@@ -41,6 +41,7 @@ static func render(
 		var rlbl := RichTextLabel.new()
 		rlbl.bbcode_enabled = true
 		rlbl.fit_content = true
+		rlbl.scroll_active = false
 		var rk: int = int(ranks.get(str(ri["key"]), 1))
 		var rcol: String = "#e8c97e" if rk <= 3 else ("#5cba86" if rk <= 7 else "#9aa3ad")
 		rlbl.text = "[color=#9aa3ad]%s[/color]\n[b][color=%s]#%d место[/color][/b]" % [str(ri["label"]), rcol, rk]
@@ -142,6 +143,7 @@ static func render(
 
 		var metrics := Label.new()
 		metrics.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		metrics.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		metrics.text = "Пров: %d | Города: %d | Мощь: %.1f | Казна: %d | Гражд: %d | Наука: %d" % [
 			int(r["provinces"]), int(r["cities"]), float(r["military"]),
 			int(r["treasury"]), int(r["citizens"]), int(r["techs"])

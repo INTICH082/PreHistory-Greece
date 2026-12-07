@@ -35,17 +35,20 @@ static func render_government(body: VBoxContainer, emit_toast: Callable) -> void
 
 		var hdr := Label.new()
 		hdr.theme_type_variation = &"SectionHeader"
+		hdr.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		hdr.text = str(g.get("name", gid)) + ("  [Действует]" if is_active else "")
 		info_v.add_child(hdr)
 
 		var fx_lbl := RichTextLabel.new()
 		fx_lbl.bbcode_enabled = true
 		fx_lbl.fit_content = true
+		fx_lbl.scroll_active = false
 		fx_lbl.text = format_modifiers_bbcode(g.get("buffs", {}), g.get("debuffs", {}))
 		info_v.add_child(fx_lbl)
 
 		var btn := Button.new()
-		btn.custom_minimum_size = Vector2(130, 32)
+		btn.custom_minimum_size = Vector2(148, 36)
+		btn.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		if is_active:
 			btn.text = "Действует"
 			btn.disabled = true
@@ -132,6 +135,7 @@ static func render_laws(body: VBoxContainer, emit_toast: Callable) -> void:
 			var fx := RichTextLabel.new()
 			fx.bbcode_enabled = true
 			fx.fit_content = true
+			fx.scroll_active = false
 			fx.text = format_modifiers_bbcode(opt.get("buffs", {}), opt.get("debuffs", {}))
 			ov.add_child(fx)
 

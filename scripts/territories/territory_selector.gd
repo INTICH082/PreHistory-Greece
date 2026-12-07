@@ -17,6 +17,7 @@ var terrain_manager: TerrainManager
 var territory_manager: TerritoryManager
 var intercept_left_click: Callable = Callable()
 var last_click_shift: bool = false
+var disabled: bool = false
 
 var _press_pos: Vector2 = Vector2.ZERO
 var _is_left_down: bool = false
@@ -50,7 +51,7 @@ func _make_rect(a: Vector2, b: Vector2) -> Rect2:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if camera == null or coords == null or territory_manager == null:
+	if disabled or camera == null or coords == null or territory_manager == null:
 		return
 
 	if event is InputEventMouseMotion:

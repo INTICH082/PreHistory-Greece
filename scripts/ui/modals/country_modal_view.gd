@@ -33,6 +33,7 @@ static func render(body: VBoxContainer) -> void:
 
 	var cname := Label.new()
 	cname.theme_type_variation = &"SectionHeader"
+	cname.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	cname.text = "%s  (Столица: %s)" % [str(prov.get("country_name", cid)), str(prov.get("capital", ""))]
 	hv.add_child(cname)
 
@@ -70,6 +71,7 @@ static func render(body: VBoxContainer) -> void:
 	var ctrl_lbl := RichTextLabel.new()
 	ctrl_lbl.bbcode_enabled = true
 	ctrl_lbl.fit_content = true
+	ctrl_lbl.scroll_active = false
 	ctrl_lbl.text = (
 		"[b]Контроль территорий и население[/b]\n"
 		+ "Провинции: [color=%s]%d / %d[/color]   •   Области: [color=%s]%d / %d[/color]   •   Разведано: [color=%s]%d / %d[/color]\n" % [
@@ -123,6 +125,7 @@ static func render(body: VBoxContainer) -> void:
 
 	var det := Label.new()
 	det.theme_type_variation = &"MutedLabel"
+	det.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	det.text = "Торговля: +%d  |  Содержание армии: -%d  |  Постройки: -%d" % [
 		int(inc.get("trade_income", 0)), int(inc.get("army_upkeep", 0)), int(inc.get("buildings_upkeep", 0))
 	]
@@ -140,6 +143,7 @@ static func render(body: VBoxContainer) -> void:
 	var sg_rt := RichTextLabel.new()
 	sg_rt.bbcode_enabled = true
 	sg_rt.fit_content = true
+	sg_rt.scroll_active = false
 	var mood_col: String = UiText.COL_GOOD if sen_mood >= 60.0 else (UiText.COL_WARN if sen_mood >= 40.0 else UiText.COL_DANGER)
 	sg_rt.text = "[b]Буле и командование[/b]\nСогласие совета: [color=%s]%.0f%%[/color] (Эвпатриды: %d | Полемархи: %d | Философы: %d) • Отдача: %+.1f%%\nНа службе полководцев: [color=%s]%d[/color]" % [
 		mood_col, sen_mood, int(facs.get("aristocrats", 0)), int(facs.get("polemarchs", 0)), int(facs.get("philosophers", 0)),

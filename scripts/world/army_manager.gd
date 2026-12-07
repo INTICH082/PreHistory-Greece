@@ -5,6 +5,7 @@ extends Node3D
 ## animated ribbon march previews, and provides collision-aware badge candidates.
 
 const RoadNetworkType = preload("res://scripts/world/road_network.gd")
+const HopliteLibType = preload("res://scripts/world/hoplite_model_library.gd")
 
 signal army_selected(army_id: String)
 signal selection_changed(selected_ids: Array[String])
@@ -26,6 +27,8 @@ var _path_ribbon_shader: Shader
 var _aura_shader: Shader
 var _ring_mesh: ArrayMesh
 var _aura_mesh: ArrayMesh
+var hoplite_lib: HopliteLibType = HopliteLibType.new()
+var _ignore_fog: bool = false
 
 
 func setup(
@@ -41,6 +44,7 @@ func setup(
 	camera = p_camera
 	labels_parent = p_labels_parent
 
+	hoplite_lib.ensure_loaded()
 	_ring_mesh = _build_ring_mesh(2.5, 3.6, 28)
 	_aura_mesh = _build_ring_mesh(0.2, 4.8, 28)
 
@@ -212,11 +216,10 @@ func pick_army_near_uv(uv: Vector2, max_dist_uv: float = 0.025) -> String:
 		var army: Dictionary = GameState.armies[aid]
 		var acid: String = str(army.get("country_id", ""))
 		var sub_id: String = str(army.get("subprovince_id", ""))
-		var parent_pid: String = str(GameData.get_subprovince(sub_id).get("parent_province_id", ""))
-		if GameState.is_game_active and acid != GameState.player_country_id and not GameState.is_province_explored(GameState.player_country_id, parent_pid):
-			continue
 		var uv_arr: Array = army.get("current_uv", [0.5, 0.5])
 		var a_uv: Vector2 = Vector2(float(uv_arr[0]), float(uv_arr[1]))
+		if GameState.is_game_active and acid != GameState.player_country_id and not _is_army_visible_to_player(sub_id, a_uv):
+			continue
 		var d: float = uv.distance_to(a_uv)
 		var is_p: bool = (acid == GameState.player_country_id)
 		if d < max_dist_uv:
@@ -318,71 +321,42 @@ func _create_army_token(aid: String, country_id: String, strength: int, uv: Vect
 	aura_mi.material_override = _create_aura_material(Color(0.95, 0.78, 0.34, 0.45), false)
 	root_n.add_child(aura_mi)
 
-	# Pedestal + Hoplite body + Aspis shield + Bronze spear + Strategos crest
+	# Tactical faction pedestal + 3D Modular UV PBR Hoplite Phalanx formation
 	var base_m := CylinderMesh.new()
-	base_m.top_radius = 1.95
-	base_m.bottom_radius = 2.35
-	base_m.height = 0.8
+	base_m.top_radius = 2.05
+	base_m.bottom_radius = 2.38
+	base_m.height = 0.34
 	var base_mi := MeshInstance3D.new()
 	base_mi.mesh = base_m
-	base_mi.position = Vector3(0.0, 0.4, 0.0)
+	base_mi.position = Vector3(0.0, 0.17, 0.0)
 	base_mi.material_override = mat
 	root_n.add_child(base_mi)
 
-	var body_m := CapsuleMesh.new()
-	body_m.radius = 0.88
-	body_m.height = 3.5
-	var body_mi := MeshInstance3D.new()
-	body_mi.mesh = body_m
-	body_mi.position = Vector3(0.0, 2.4, 0.0)
-	body_mi.material_override = mat
-	root_n.add_child(body_mi)
-
-	# Corinthian helmet dome + Strategos crest (visible when general is assigned)
-	var helm_m := SphereMesh.new()
-	helm_m.radius = 0.72
-	helm_m.height = 1.35
-	var helm_mi := MeshInstance3D.new()
-	helm_mi.mesh = helm_m
-	helm_mi.position = Vector3(0.0, 4.15, 0.0)
-	helm_mi.material_override = bronze_mat
-	root_n.add_child(helm_mi)
-
-	var crest_m := BoxMesh.new()
-	crest_m.size = Vector3(0.32, 0.9, 1.75)
-	var crest_mat := StandardMaterial3D.new()
-	crest_mat.albedo_color = Color(0.88, 0.22, 0.20)
-	crest_mat.emission_enabled = true
-	crest_mat.emission = Color(0.45, 0.12, 0.08)
-	var crest_mi := MeshInstance3D.new()
-	crest_mi.mesh = crest_m
-	crest_mi.position = Vector3(0.0, 4.95, 0.0)
-	crest_mi.material_override = crest_mat
-	crest_mi.visible = not gen.is_empty()
-	root_n.add_child(crest_mi)
-
-	# Bronze Aspis Shield
-	var shield_m := CylinderMesh.new()
-	shield_m.top_radius = 1.15
-	shield_m.bottom_radius = 1.15
-	shield_m.height = 0.25
-	var shield_mi := MeshInstance3D.new()
-	shield_mi.mesh = shield_m
-	shield_mi.position = Vector3(-0.95, 2.55, 0.35)
-	shield_mi.rotation = Vector3(0.0, 0.3, PI * 0.5)
-	shield_mi.material_override = bronze_mat
-	root_n.add_child(shield_mi)
-
-	# Bronze Spear
-	var spear_m := CylinderMesh.new()
-	spear_m.top_radius = 0.12
-	spear_m.bottom_radius = 0.15
-	spear_m.height = 6.4
-	var spear_mi := MeshInstance3D.new()
-	spear_mi.mesh = spear_m
-	spear_mi.position = Vector3(1.15, 3.3, 0.0)
-	spear_mi.material_override = bronze_mat
-	root_n.add_child(spear_mi)
+	var phalanx_node: Node3D = null
+	var crest_mi: MeshInstance3D = null
+	if hoplite_lib.is_loaded:
+		phalanx_node = hoplite_lib.create_hoplite_unit_node(country_id, not gen.is_empty(), 1.95)
+		phalanx_node.position = Vector3(0.0, 0.32, 0.0)
+		root_n.add_child(phalanx_node)
+		crest_mi = phalanx_node.get_node_or_null("Soldier_0/Crest") as MeshInstance3D
+	else:
+		# Fallback stylized token if GLB missing
+		var body_m := CapsuleMesh.new()
+		body_m.radius = 0.88
+		body_m.height = 3.5
+		var body_mi := MeshInstance3D.new()
+		body_mi.mesh = body_m
+		body_mi.position = Vector3(0.0, 2.4, 0.0)
+		body_mi.material_override = mat
+		root_n.add_child(body_mi)
+		var crest_m := BoxMesh.new()
+		crest_m.size = Vector3(0.32, 0.9, 1.75)
+		crest_mi = MeshInstance3D.new()
+		crest_mi.mesh = crest_m
+		crest_mi.position = Vector3(0.0, 4.95, 0.0)
+		crest_mi.material_override = bronze_mat
+		crest_mi.visible = not gen.is_empty()
+		root_n.add_child(crest_mi)
 
 	# Floating troop strength & general medallion badge
 	var badge := PanelContainer.new()
@@ -425,6 +399,7 @@ func _create_army_token(aid: String, country_id: String, strength: int, uv: Vect
 
 	return {
 		"root": root_n,
+		"phalanx": phalanx_node,
 		"crest": crest_mi,
 		"ring": ring_mi,
 		"aura": aura_mi,
@@ -439,6 +414,10 @@ func _create_army_token(aid: String, country_id: String, strength: int, uv: Vect
 	}
 
 
+func set_ignore_fog(ignore: bool) -> void:
+	_ignore_fog = ignore
+
+
 func _get_country_color_hex(country_id: String) -> String:
 	var tm_map: Dictionary = {
 		"attica": "#3B82F6", "sparta": "#DC2626", "laconia": "#EA580C",
@@ -448,6 +427,15 @@ func _get_country_color_hex(country_id: String) -> String:
 		"rhodes": "#14B8A6", "phocis": "#EAB308", "chalcidice_thrace": "#D97706",
 	}
 	return str(tm_map.get(country_id, "#EAB308"))
+
+
+func _is_army_visible_to_player(sub_id: String, a_uv: Vector2) -> bool:
+	if GameState.is_subprovince_explored(GameState.player_country_id, sub_id):
+		return true
+	var tm: Node = get_node_or_null("../../MapLayers/TerritoryManager")
+	if tm != null and tm.has_method("is_uv_visible"):
+		return bool(tm.call("is_uv_visible", a_uv, 0.36))
+	return false
 
 
 func _uv_to_world_pos(uv: Vector2) -> Vector3:
@@ -618,13 +606,15 @@ func _process(delta: float) -> void:
 			continue
 
 		var army: Dictionary = GameState.armies.get(aid, {})
+		var acid: String = str(army.get("country_id", ""))
 		var sub_id: String = str(army.get("subprovince_id", ""))
-		var sub_data: Dictionary = GameData.get_subprovince(sub_id)
-		var parent_pid: String = str(sub_data.get("parent_province_id", ""))
+		var uv_arr: Array = army.get("current_uv", [0.5, 0.5])
+		var a_uv: Vector2 = Vector2(float(uv_arr[0]), float(uv_arr[1]))
 		var explored: bool = (
-			not GameState.is_game_active
-			or parent_pid.is_empty()
-			or GameState.is_province_explored(GameState.player_country_id, parent_pid)
+			_ignore_fog
+			or not GameState.is_game_active
+			or acid == GameState.player_country_id
+			or _is_army_visible_to_player(sub_id, a_uv)
 		)
 		root_n.visible = explored
 		if not explored:
@@ -647,6 +637,7 @@ func _process(delta: float) -> void:
 				ring_mi.scale = Vector3(0.92, 1.0, 0.92)
 
 		# Smooth march along road polyline waypoints
+		var phalanx_n: Node3D = vis.get("phalanx") as Node3D
 		var anim_pts: Array = vis.get("anim_pts", [])
 		if anim_pts.size() >= 2:
 			var idx: int = int(vis.get("anim_idx", 0))
@@ -663,9 +654,19 @@ func _process(delta: float) -> void:
 					vis["anim_pts"] = []
 					var last_pt: Vector2 = anim_pts[anim_pts.size() - 1]
 					root_n.position = _uv_to_world_pos(last_pt)
+					if phalanx_n != null:
+						phalanx_n.position.y = 0.32
+						phalanx_n.rotation.y = 0.0
 				else:
 					var cur_uv: Vector2 = (anim_pts[idx] as Vector2).lerp(anim_pts[idx + 1] as Vector2, t)
 					root_n.position = _uv_to_world_pos(cur_uv)
+					if phalanx_n != null:
+						var wp0 := coords.uv_to_world_xz((anim_pts[idx] as Vector2).x, (anim_pts[idx] as Vector2).y)
+						var wp1 := coords.uv_to_world_xz((anim_pts[idx + 1] as Vector2).x, (anim_pts[idx + 1] as Vector2).y)
+						var dir_xz := wp1 - wp0
+						if dir_xz.length_squared() > 0.0001:
+							phalanx_n.rotation.y = atan2(dir_xz.x, dir_xz.y)
+						phalanx_n.position.y = 0.32 + absf(sin(t_now * 11.0)) * 0.16
 					vis["anim_idx"] = idx
 					vis["anim_t"] = t
 			else:

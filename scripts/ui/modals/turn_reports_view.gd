@@ -43,6 +43,7 @@ static func render(body: VBoxContainer) -> void:
 			info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			info.bbcode_enabled = true
 			info.fit_content = true
+			info.scroll_active = false
 			info.text = (
 				"[b]Сражение при «%s»[/b] (%s)\n" % [str(rep.get("subprovince_name", "")), str(bio.get("name", ""))]
 				+ "Атака (%s): %d → [color=#e8c97e]%d[/color]  |  Оборона (%s): %d → [color=#e8c97e]%d[/color]\n" % [

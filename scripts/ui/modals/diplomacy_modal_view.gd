@@ -43,6 +43,7 @@ static func render(body: VBoxContainer, emit_toast: Callable, confirm_cb: Callab
 		info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		info.bbcode_enabled = true
 		info.fit_content = true
+		info.scroll_active = false
 		var status_str: String = "[color=%s]Покорена[/color]" % UiText.COL_MUTED
 		if alive:
 			if at_war:

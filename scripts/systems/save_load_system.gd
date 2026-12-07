@@ -60,6 +60,7 @@ static func save_game(slot_name: String, state: Node) -> Dictionary:
 		"active_wars": state.get("active_wars"),
 		"trade_deals": state.get("trade_deals"),
 		"explored_provinces": state.get("explored_provinces"),
+		"explored_subprovinces": state.get("explored_subprovinces"),
 		"turn_events_log": state.get("turn_events_log"),
 		"battle_reports": state.get("battle_reports"),
 	}
@@ -113,6 +114,16 @@ static func load_game(slot_name: String, state: Node) -> Dictionary:
 			arr.append(str(item))
 		exp_clean[str(k_var)] = arr
 	state.set("explored_provinces", exp_clean)
+
+	var exp_sub_raw: Variant = data.get("explored_subprovinces", null)
+	var exp_sub_clean: Dictionary = {}
+	if typeof(exp_sub_raw) == TYPE_DICTIONARY:
+		for k_var in (exp_sub_raw as Dictionary).keys():
+			var sarr: Array[String] = []
+			for item in ((exp_sub_raw as Dictionary)[k_var] as Array):
+				sarr.append(str(item))
+			exp_sub_clean[str(k_var)] = sarr
+	state.set("explored_subprovinces", exp_sub_clean)
 
 	state.set("turn_events_log", (data.get("turn_events_log", []) as Array).duplicate(true))
 	state.set("battle_reports", (data.get("battle_reports", []) as Array).duplicate(true))

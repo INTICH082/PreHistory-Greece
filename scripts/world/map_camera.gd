@@ -5,23 +5,23 @@ extends Camera3D
 
 signal view_changed(focus_pos: Vector3, ortho_size: float)
 
-@export var min_ortho_size: float = 28.0
-@export var max_ortho_size: float = 980.0
-@export var default_ortho_size: float = 620.0
+@export var min_ortho_size: float = 36.0
+@export var max_ortho_size: float = 700.0
+@export var default_ortho_size: float = 480.0
 @export var pan_speed: float = 1.0
 @export var zoom_factor: float = 0.12
 @export var inertia_damping: float = 10.0
 
 var focus_point: Vector3 = Vector3.ZERO
 var target_focus: Vector3 = Vector3.ZERO
-var target_size: float = 620.0
+var target_size: float = 480.0
 var yaw_deg: float = 0.0
 var target_yaw_deg: float = 0.0
 var pitch_deg: float = -58.0
 var target_pitch_deg: float = -58.0
 
-var half_bound_x: float = 480.0
-var half_bound_z: float = 480.0
+var half_bound_x: float = 430.0
+var half_bound_z: float = 430.0
 
 var _is_panning: bool = false
 var _is_alt_panning: bool = false
@@ -31,9 +31,9 @@ var _last_mouse_pos: Vector2 = Vector2.ZERO
 
 func configure(coords: MapCoordinates) -> void:
 	projection = PROJECTION_ORTHOGONAL
-	half_bound_x = coords.world_width * 0.52
-	half_bound_z = coords.world_height * 0.52
-	max_ortho_size = maxf(coords.world_width, coords.world_height) * 1.05
+	half_bound_x = coords.world_width * 0.45
+	half_bound_z = coords.world_height * 0.45
+	max_ortho_size = minf(maxf(coords.world_width, coords.world_height) * 0.72, 710.0)
 	target_size = clampf(default_ortho_size, min_ortho_size, max_ortho_size)
 	size = target_size
 	near = 1.0

@@ -77,8 +77,10 @@ func _init() -> void:
 	var picked_sparta: Dictionary = tm.get_province_at_uv(Vector2(float(sparta_uv[0]), float(sparta_uv[1])))
 	if str(picked_sparta.get("id", "")) != "sparta":
 		push_error("Expected sparta at Sparta UV")
+		tm.free()
 		quit(1)
 		return
 
+	tm.free()
 	print("Godot map data & 37-cities test PASSED.")
 	quit(0)
